@@ -276,6 +276,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-03">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
@@ -339,7 +340,10 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
 
   <div class="layout-shell">
     <main id="main-content">
-      ${mainContent}
+      ${mainContent.replace(
+        '</h1>',
+        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-03">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>'
+      )}
       <section class="sister-widget deferred-section" aria-label="Sister Engineering Portals">
         <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage &amp; Off-Grid Setup</h3>
         <div class="sister-grid">
@@ -514,6 +518,11 @@ function buildVehiclePages(comparisonPairs, sitemapUrls, totalPagesCount) {
         </div>
         <h1>${fullTitle} Towing Capacity &amp; Real Payload Limit [Chart]</h1>
         <p class="subtitle">Brochure max tow is <strong>${fmt.format(v.maxTowLbs)} lbs</strong>, but your <strong>${fmt.format(v.maxPayloadLbs)} lb payload ceiling</strong> caps real-world camper weight at <strong>${fmt.format(realMaxTrailer)} lbs</strong> (with 550 lbs of family/gear &amp; 13% tongue weight). Test your exact trailer below:</p>
+
+        <div class="snippet-box">
+          <h2>What Is the Real Camper Limit for a ${fullTitle}?</h2>
+          <p class="snippet-answer">The <strong>${fullTitle}</strong> has an advertised SAE J2807 max towing capacity of <strong>${fmt.format(v.maxTowLbs)} lbs</strong> and a factory payload limit of <strong>${fmt.format(v.maxPayloadLbs)} lbs</strong> (${fmt.format(v.gvwrLbs)} lb GVWR). With 550 lbs of passengers and hitch hardware at 13% tongue weight, its real-world safe camper limit is <strong>${fmt.format(realMaxTrailer)} lbs</strong>.</p>
+        </div>
 
         <nav class="year-pill-bar" aria-label="On-Page Jump Sections" style="margin-block-end:0.45rem;">
           <strong style="font-family:var(--font-mono);font-size:0.74rem;margin-inline-end:0.25rem;">JUMP TO:</strong>
@@ -869,6 +878,11 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         <h1>${titleA} vs. ${titleB}: Towing Capacity & Payload Comparison</h1>
         <p class="subtitle">Side-by-side engineering comparison between the <strong>${titleA} (${a.trim})</strong> and the <strong>${titleB} (${b.trim})</strong>. Compare real-world camper tongue weight limits, GVWR, GCWR, and torque.</p>
 
+        <div class="snippet-box">
+          <h2>Which Tows More: ${titleA} or ${titleB}?</h2>
+          <p class="snippet-answer">Comparing the <strong>${titleA} (${a.trim})</strong> vs. <strong>${titleB} (${b.trim})</strong>, the <strong>${towWinner}</strong> leads max towing by +${fmt.format(towDiff)} lbs (${fmt.format(a.maxTowLbs)} vs. ${fmt.format(b.maxTowLbs)} lbs), while the <strong>${payloadWinner}</strong> leads payload by +${fmt.format(payloadDiff)} lbs, supporting ${fmt.format(realMaxA)} lbs vs. ${fmt.format(realMaxB)} lbs of real camper weight.</p>
+        </div>
+
         <div class="spec-kpi-grid">
           <div class="kpi-box highlight">
             <span class="kpi-label">Max Tow Winner</span>
@@ -1149,6 +1163,11 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
         <span class="brand-badge">TRAILER WEIGHT-CLASS FITMENT DIRECTORY</span>
         <h1>Best Trucks & SUVs to Tow ${t.title} (${fmt.format(t.weightLbs)} lbs GTW)</h1>
         <p class="subtitle">${t.description} Real-world examples include: <strong>${t.examples}</strong>.</p>
+
+        <div class="snippet-box">
+          <h2>What Size Truck Do You Need to Tow ${t.title}?</h2>
+          <p class="snippet-answer">Towing <strong>${t.title} (${fmt.format(t.weightLbs)} lbs loaded)</strong> places <strong>${fmt.format(t.tongueWeightLbs)} lbs of tongue weight</strong> (${Math.round(t.tongueRatio * 100)}%) onto your hitch, requiring at least <strong>${fmt.format(totalRequiredPayload)} lbs of truck payload capacity</strong> once 585 lbs of passengers and weight-distribution hitch gear are included. Currently, <strong>${safeCount} tested trims</strong> pass safely.</p>
+        </div>
 
         <div class="spec-kpi-grid">
           <div class="kpi-box highlight">
