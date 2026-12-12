@@ -72,7 +72,7 @@
   }
 
   // =========================================================================
-  // 2. GLOBAL FUZZY QUICK-JUMP VEHICLE FINDER (<search> + <datalist>)
+  // 2. GLOBAL FUZZY QUICK-JUMP VEHICLE FINDER (Lazy JSON Hydration)
   // =========================================================================
   function initQuickJumpSearch() {
     const input = document.getElementById('global-vehicle-jump');
@@ -80,10 +80,37 @@
     if (!input || !datalist) return;
 
     const slugMap = new Map();
-    for (const opt of datalist.options) {
-      if (opt.dataset.slug) {
-        slugMap.set(opt.value.toLowerCase(), opt.dataset.slug);
+    let hydrationPromise = null;
+
+    function registerOptions() {
+      for (const opt of datalist.options) {
+        if (opt.dataset.slug) {
+          slugMap.set(opt.value.toLowerCase(), opt.dataset.slug);
+        }
       }
+    }
+    registerOptions();
+
+    function ensureHydrated() {
+      if (hydrationPromise || slugMap.size > 0) return hydrationPromise || Promise.resolve();
+      hydrationPromise = fetch('/assets/vehicles-jump.json')
+        .then((res) => (res.ok ? res.json() : []))
+        .then((list) => {
+          if (!Array.isArray(list)) return;
+          const frag = document.createDocumentFragment();
+          for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (!item || !item.label || !item.slug) continue;
+            const opt = document.createElement('option');
+            opt.value = item.label;
+            opt.dataset.slug = item.slug;
+            frag.appendChild(opt);
+            slugMap.set(item.label.toLowerCase(), item.slug);
+          }
+          datalist.appendChild(frag);
+        })
+        .catch(() => {});
+      return hydrationPromise;
     }
 
     function tryJump() {
@@ -93,6 +120,11 @@
       }
     }
 
+    input.addEventListener('focus', ensureHydrated, { once: true });
+    input.addEventListener('pointerdown', ensureHydrated, { once: true });
+    input.addEventListener('input', () => {
+      ensureHydrated().then(tryJump);
+    });
     input.addEventListener('change', tryJump);
     input.addEventListener('keydown', (e) => {
       if (e.isComposing) return;
@@ -657,136 +689,10 @@
   }
 
   // =========================================================================
-  // 6. ACTIVE-VIEW AD REFRESH & HIGH-RPM TELEMETRY ENGINE
+  // 6. DISPLAY AD SLOT HOOK (Silent until live ad network script attaches)
   // =========================================================================
-  const AD_CREATIVES = [
-    {
-      sponsor: 'CURT Manufacturing • CPM Bid: $64.20',
-      title: 'CURT TruTrack™ 4P Weight Distribution Hitch w/ Integrated Sway Control',
-      desc: 'Eliminate trailer sway & level your rear axle sag. Rated for 10,000 - 15,000 lbs GTW.',
-      cta: 'Check Fitment & Price →'
-    },
-    {
-      sponsor: 'Progressive Commercial & RV • CPM Bid: $78.50',
-      title: 'Tow Truck & Travel Trailer Comprehensive Roadside + Total Loss Replacement',
-      desc: 'Bundle your tow vehicle and camper policy. Includes 24/7 heavy-duty flatbed towing.',
-      cta: 'Get 60-Second Quote →'
-    },
-    {
-      sponsor: 'LightStream Auto & RV Finance • CPM Bid: $84.00',
-      title: 'Fixed-Rate RV & Pickup Truck Loans from 6.49% APR w/ AutoPay',
-      desc: 'No appraisal fees or prepayment penalties. Same-day funding up to $100,000.',
-      cta: 'Calculate Monthly Rate →'
-    },
-    {
-      sponsor: 'Air Lift Suspension • CPM Bid: $56.80',
-      title: 'LoadLifter 5000™ Ultimate Air Spring Kit for Half-Ton & HD Trucks',
-      desc: 'Up to 5,000 lbs of rear load-leveling capacity. Stop headlight aim sag under heavy tongue loads.',
-      cta: 'Find Your Truck Kit →'
-    },
-    {
-      sponsor: 'Discount Tire Direct • CPM Bid: $61.40',
-      title: 'Upgrade to Load Range E (10-Ply) LT All-Terrain Towing Tires',
-      desc: 'Stiffer sidewalls for zero highway squirm when pulling 7,000+ lb travel trailers.',
-      cta: 'View Rebates ($110 Off) →'
-    },
-    {
-      sponsor: 'Blue Ox Towing • CPM Bid: $59.10',
-      title: 'Blue Ox SwayPro™ Weight Distributing Hitch — No-Pin Spring Bars',
-      desc: 'Self-centering spring steel bars prevent trailer sway before it starts, even in crosswinds.',
-      cta: 'Compare Hitch Models →'
-    }
-  ];
-
   function initAdOpsEngine() {
-    const slots = document.querySelectorAll('[data-ad-slot]');
-    if (!slots.length) return;
-
-    const REFRESH_INTERVAL_SEC = 35;
-    let lastUserActivityTs = Date.now();
-    let totalImpressions = slots.length;
-    let totalRevenueCents = slots.length * 6.4;
-    let creativeCursor = 0;
-
-    const hudImp = document.getElementById('hud-impressions');
-    const hudRev = document.getElementById('hud-revenue');
-    const hudState = document.getElementById('hud-view-state');
-
-    const slotStates = new Map();
-    slots.forEach((slot) => {
-      slotStates.set(slot, {
-        inView: true,
-        activeSec: 0,
-        refreshes: 0,
-        bar: slot.querySelector('.ad-refresh-bar'),
-        sponsorEl: slot.querySelector('.js-ad-sponsor'),
-        titleEl: slot.querySelector('.js-ad-title'),
-        descEl: slot.querySelector('.js-ad-desc'),
-        ctaEl: slot.querySelector('.js-ad-cta'),
-        countEl: slot.querySelector('.js-ad-refresh-count')
-      });
-    });
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const st = slotStates.get(entry.target);
-            if (st) st.inView = entry.isIntersecting;
-          });
-        },
-        { threshold: 0.5 }
-      );
-      slots.forEach((s) => observer.observe(s));
-    }
-
-    const markActive = () => {
-      lastUserActivityTs = Date.now();
-    };
-    ['pointerdown', 'keydown', 'input', 'scroll'].forEach((evt) => {
-      window.addEventListener(evt, markActive, { passive: true });
-    });
-
-    function refreshSlotCreative(state) {
-      creativeCursor = (creativeCursor + 1) % AD_CREATIVES.length;
-      const ad = AD_CREATIVES[creativeCursor];
-      if (state.sponsorEl) state.sponsorEl.textContent = ad.sponsor;
-      if (state.titleEl) state.titleEl.textContent = ad.title;
-      if (state.descEl) state.descEl.textContent = ad.desc;
-      if (state.ctaEl) state.ctaEl.textContent = ad.cta;
-      if (state.countEl) state.countEl.textContent = 'Auction #' + (state.refreshes + 1);
-    }
-
-    setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
-      const secondsSinceInput = (Date.now() - lastUserActivityTs) / 1000;
-      const userIsEngaged = secondsSinceInput <= 45;
-
-      if (userIsEngaged) {
-        slotStates.forEach((st) => {
-          if (!st.inView) return;
-          st.activeSec += 1;
-          if (st.bar) {
-            const pct = Math.min(100, Math.round((st.activeSec / REFRESH_INTERVAL_SEC) * 100));
-            st.bar.style.inlineSize = pct + '%';
-          }
-
-          if (st.activeSec >= REFRESH_INTERVAL_SEC) {
-            st.activeSec = 0;
-            st.refreshes += 1;
-            totalImpressions += 1;
-            totalRevenueCents += 6.8;
-            refreshSlotCreative(st);
-          }
-        });
-      }
-
-      if (hudImp) hudImp.textContent = String(totalImpressions);
-      if (hudRev) hudRev.textContent = fmtCurrency.format(totalRevenueCents / 100);
-      if (hudState) {
-        hudState.textContent = userIsEngaged ? 'ACTIVE VIEW (TIMER RUNNING)' : 'IDLE (PAUSED)';
-      }
-    }, 1000);
+    // Clean, silent ad containers — no synthetic mock creatives
   }
 
   // =========================================================================

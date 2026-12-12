@@ -33,17 +33,21 @@ function minifyJs(js) {
 }
 
 const criticalCss = minifyCss(rawCss);
+const cssHash = crypto.createHash('sha256').update(criticalCss).digest('hex').slice(0, 8);
+const hashedCssFilename = `styles.${cssHash}.css`;
 const minifiedJs = minifyJs(rawJs);
 const jsHash = crypto.createHash('sha256').update(minifiedJs).digest('hex').slice(0, 8);
 const hashedJsFilename = `app.${jsHash}.js`;
 
 const fmt = new Intl.NumberFormat('en-US');
 
-// Pre-build a compact global datalist for the header Quick-Jump <search> bar
-const quickJumpOptionsHtml = vehicles
-  .filter((v) => v.year === 2024 || v.year === 2025 || v.year === 2020 || v.year === 2018)
-  .map((v) => `<option value="${v.year} ${v.brand} ${v.model} (${v.trim})" data-slug="${v.slug}"></option>`)
-  .join('');
+// Pre-build JSON payload for lazy-hydrated header Quick-Jump <search> bar (zero inline HTML bloat)
+const quickJumpJson = JSON.stringify(
+  vehicles.map((v) => ({
+    label: `${v.year} ${v.brand} ${v.model} (${v.trim})`,
+    slug: v.slug
+  }))
+);
 
 function ensureDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
@@ -128,47 +132,9 @@ function renderRigBlueprintSvg(v, defaultTrailer, defaultTongueLbs) {
   </div>`;
 }
 
-function renderAdUnit(slotType, slotId, initialCreativeIdx = 0) {
-  const creatives = [
-    {
-      sponsor: 'CURT Manufacturing • CPM Bid: $64.20',
-      title: 'CURT TruTrack™ 4P Weight Distribution Hitch w/ Active Sway Control',
-      desc: 'Stop trailer sway and level rear axle sag. Heavy-duty 10,000 - 15,000 lb GTW ratings.',
-      cta: 'Check Truck Fitment →'
-    },
-    {
-      sponsor: 'LightStream Auto & RV Finance • CPM Bid: $84.00',
-      title: 'Fixed-Rate RV, Camper & Pickup Loans from 6.49% APR w/ AutoPay',
-      desc: 'Zero appraisal fees. Fund up to $100,000 directly into your bank account today.',
-      cta: 'Calculate Payment →'
-    },
-    {
-      sponsor: 'Progressive Commercial & RV • CPM Bid: $78.50',
-      title: 'Truck & Travel Trailer Combined Policy + 24/7 Heavy-Duty Roadside',
-      desc: 'Covers emergency hitch extraction, tire blowouts, and full RV replacement cost.',
-      cta: 'Get 60-Sec Rate →'
-    },
-    {
-      sponsor: 'Air Lift Suspension • CPM Bid: $56.80',
-      title: 'LoadLifter 5000™ Ultimate Air Spring Kit for Half-Ton & HD Pickups',
-      desc: 'Eliminate squat and restore steering axle weight when towing heavy tongue loads.',
-      cta: 'Find Your Kit →'
-    }
-  ];
-  const ad = creatives[initialCreativeIdx % creatives.length];
-
+function renderAdUnit(slotType, slotId) {
   if (slotType === 'anchor') {
-    return `
-  <aside class="ad-slot-anchor" data-ad-slot="${slotId}" aria-label="Sponsored Advertisement">
-    <div style="max-inline-size:1280px;inline-size:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:#f8fafc;font-size:0.82rem;">
-      <div>
-        <span style="background:#0284c7;color:#fff;font-family:var(--font-mono);font-size:0.68rem;padding:0.1rem 0.35rem;font-weight:700;margin-inline-end:0.5rem;">AD • <span class="js-ad-refresh-count">Auction #1</span></span>
-        <strong class="js-ad-title" style="color:#fff;">${ad.title}</strong>
-        <span class="js-ad-desc" style="color:#cbd5e1;margin-inline-start:0.5rem;">${ad.desc}</span>
-      </div>
-      <a href="#rig-calculator" class="ad-creative-cta js-ad-cta" style="white-space:nowrap;background:#38bdf8;color:#0f172a;">${ad.cta}</a>
-    </div>
-  </aside>`;
+    return '';
   }
 
   const sizeClass =
@@ -178,37 +144,10 @@ function renderAdUnit(slotType, slotId, initialCreativeIdx = 0) {
       ? 'ad-slot-skyscraper'
       : 'ad-slot-midtool';
 
-  const dimLabel =
-    slotType === 'leaderboard'
-      ? '728x90 / Resp Leaderboard'
-      : slotType === 'skyscraper'
-      ? '300x600 Sticky Rail'
-      : '300x250 Action Unit';
-
-  return `
-  <aside class="ad-container ${sizeClass}" data-ad-slot="${slotId}" aria-label="Advertisement">
-    <div class="ad-label-bar">
-      <span>Sponsored • ${dimLabel} (Zero-CLS)</span>
-      <span class="js-ad-refresh-count">Auction #1</span>
-    </div>
-    <div class="ad-creative-mock">
-      <div>
-        <div class="ad-creative-header">
-          <span class="js-ad-sponsor">${ad.sponsor}</span>
-          <span>IAB Active-View</span>
-        </div>
-        <div class="ad-creative-title js-ad-title">${ad.title}</div>
-        <p class="ad-creative-desc js-ad-desc">${ad.desc}</p>
-      </div>
-      <a href="#rig-calculator" class="ad-creative-cta js-ad-cta">${ad.cta}</a>
-    </div>
-    <div class="ad-refresh-progress" title="35s Active-View Ad Refresh Timer">
-      <div class="ad-refresh-bar"></div>
-    </div>
-  </aside>`;
+  return `<div class="ad-slot ${sizeClass}" data-ad-slot="${slotId}" aria-hidden="true"></div>`;
 }
 
-function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJson, mainContent, sidebarLinks = [], totalPagesCount = 2000 }) {
+function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJson, mainContent, sidebarLinks = [], totalPagesCount = 2000, noindex = false }) {
   const canonicalUrl = canonicalPath ? `${SITE_URL}/${canonicalPath.replace(/^\/+|\/+$/g, '')}/` : `${SITE_URL}/`;
 
   const breadcrumbHtml = breadcrumbs && breadcrumbs.length
@@ -276,30 +215,15 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
-  <meta property="article:modified_time" content="2026-12-03">
+  <meta property="article:modified_time" content="2026-12-12">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
-  <link rel="dns-prefetch" href="//securepubads.g.doubleclick.net">
-  <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
-  <style>${criticalCss}</style>
-  <link rel="expect" href="#hero-panel" blocking="render">
+  <link rel="stylesheet" href="/assets/${hashedCssFilename}">
   ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n  ')}
   <script type="speculationrules">${speculationRulesJson}</script>
 </head>
 <body>
-  <div class="adops-bar" role="region" aria-label="Publisher Ad-Ops Telemetry">
-    <div class="adops-inner">
-      <div><strong>AD-OPS ENGINE:</strong> ${fmt.format(totalPagesCount)} Programmatic Pages • Prebid Active-View 35s Refresh</div>
-      <div class="adops-metrics">
-        <span class="adops-pill live-dot">Status: <strong id="hud-view-state">ACTIVE VIEW (TIMER RUNNING)</strong></span>
-        <span class="adops-pill">Impressions: <strong id="hud-impressions">4</strong></span>
-        <span class="adops-pill">RPM: <strong>$64.50</strong></span>
-        <span class="adops-pill">Session Yield: <strong id="hud-revenue">$0.26</strong></span>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand-logo">
@@ -310,7 +234,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
         <search class="quick-search-box" aria-label="Quick Jump to Any Vehicle">
           <label for="global-vehicle-jump" class="visually-hidden">Quick jump to truck or SUV</label>
           <input type="search" id="global-vehicle-jump" list="global-vehicle-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: Type truck/SUV...">
-          <datalist id="global-vehicle-datalist">${quickJumpOptionsHtml}</datalist>
+          <datalist id="global-vehicle-datalist"></datalist>
         </search>
         <nav class="site-nav" aria-label="Primary Navigation">
           <a href="/">All (${vehicles.length})</a>
@@ -342,7 +266,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
     <main id="main-content">
       ${mainContent.replace(
         '</h1>',
-        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-03">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>'
+        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-12">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>'
       )}
       <section class="sister-widget deferred-section" aria-label="Sister Engineering Portals">
         <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage &amp; Off-Grid Setup</h3>
@@ -355,8 +279,8 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       </section>
     </main>
 
-    <aside class="ad-rail-sticky" aria-label="Sidebar Calculations & Sponsored Units">
-      ${renderAdUnit('skyscraper', 'sidebar-skyscraper', 1)}
+    <aside class="ad-rail-sticky" aria-label="Directory Navigation">
+      ${renderAdUnit('skyscraper', 'sidebar-skyscraper')}
       <div class="panel" style="margin:0;">
         <h3 style="margin-block-start:0;">Browse by Model Year</h3>
         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-block-end:0.85rem;">
@@ -388,12 +312,12 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <footer class="site-footer">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
       <div>
-        <strong>${SITE_NAME} — 2015–2026 Programmatic SAE J2807 Towing, Payload & GVWR Matrix</strong>
-        <p style="margin:0.35rem 0 0;">Built with 100% Pure Static HTML, Zero-CLS CSS Containment, Speculation Rules Prerendering, and Client-Side Vanilla JS. Always verify your specific VIN yellow door-jamb sticker before towing.</p>
+        <strong>${SITE_NAME} — 2015–2026 SAE J2807 Towing Capacity, Payload &amp; GVWR Engineering Database</strong>
+        <p style="margin:0.35rem 0 0;">Independent towing, payload, tongue-weight, and CAT Scale axle reference across ${vehicles.length} truck and SUV configurations. Always verify your vehicle's physical yellow door-jamb Tire and Loading Information sticker before towing.</p>
       </div>
       <div style="font-family:var(--font-mono);font-size:0.76rem;">
-        <div>Total Indexed Matrix Pages: <strong>${fmt.format(totalPagesCount)} Static HTML Endpoints</strong></div>
-        <div><a href="/about/">Methodology & SAE J2807</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms & Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+        <div>Database Coverage: <strong>2015–2026 OEM Towing Guides (${vehicles.length} Trims)</strong></div>
+        <div><a href="/about/">Methodology &amp; SAE J2807</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
       </div>
     </div>
   </footer>
@@ -839,7 +763,7 @@ Payload-Limited Max Trailer Weight  = Available Payload for Tongue Weight ÷ 0.1
 
     const html = renderLayout({
       title: `${fullTitle} Towing Capacity & Real Payload Limit [Chart]`,
-      description: `Brochure max tow is ${fmt.format(v.maxTowLbs)} lbs, but ${fmt.format(v.maxPayloadLbs)} lb payload caps safe camper weight at ${fmt.format(realMaxTrailer)} lbs! Test your trailer tongue weight, door-jamb sticker & CAT Scale limits →`,
+      description: `${fullTitle}: Brochure max tow is ${fmt.format(v.maxTowLbs)} lbs, but ${fmt.format(v.maxPayloadLbs)} lb payload caps safe camper weight at ${fmt.format(realMaxTrailer)} lbs. Test tongue weight & door-jamb limits →`,
       canonicalPath: `towing/${v.slug}`,
       breadcrumbs: [
         { label: 'Home', url: '/' },
@@ -849,10 +773,13 @@ Payload-Limited Max Trailer Weight  = Available Payload for Tongue Weight ÷ 0.1
       ],
       schemaJson: faqSchema,
       mainContent,
-      sidebarLinks: myComparisons.map((p) => ({
-        url: `/compare/${p.slug}/`,
-        label: `${v.year} ${v.model} vs ${(p.a.slug === v.slug ? p.b : p.a).brand} ${(p.a.slug === v.slug ? p.b : p.a).model}`
-      })),
+      sidebarLinks: myComparisons.map((p) => {
+        const rival = p.a.slug === v.slug ? p.b : p.a;
+        return {
+          url: `/compare/${p.slug}/`,
+          label: `${v.year} ${v.model} (${v.trim}) vs ${rival.year !== v.year ? rival.year + ' ' : ''}${rival.brand} ${rival.model} (${rival.trim})`
+        };
+      }),
       totalPagesCount
     });
 
@@ -865,22 +792,26 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
     const { a, b, slug } = pair;
     const titleA = `${a.year} ${a.brand} ${a.model}`;
     const titleB = `${b.year} ${b.brand} ${b.model}`;
+    const fullA = `${titleA} (${a.trim})`;
+    const fullB = `${titleB} (${b.trim})`;
+    const sameModelYear = a.year === b.year && a.brand === b.brand && a.model === b.model;
+    const shortB = sameModelYear ? `${b.model} (${b.trim})` : fullB;
     const realMaxA = calcRealWorldMaxTrailer(a, 550, 0.13);
     const realMaxB = calcRealWorldMaxTrailer(b, 550, 0.13);
     const towDiff = Math.abs(a.maxTowLbs - b.maxTowLbs);
     const payloadDiff = Math.abs(a.maxPayloadLbs - b.maxPayloadLbs);
-    const towWinner = a.maxTowLbs >= b.maxTowLbs ? titleA : titleB;
-    const payloadWinner = a.maxPayloadLbs >= b.maxPayloadLbs ? titleA : titleB;
+    const towWinner = a.maxTowLbs >= b.maxTowLbs ? fullA : fullB;
+    const payloadWinner = a.maxPayloadLbs >= b.maxPayloadLbs ? fullA : fullB;
 
     const mainContent = `
       <article id="hero-panel" class="panel isolated-widget">
-        <span class="brand-badge">HEAD-TO-HEAD SAE J2807 TOWING & PAYLOAD SHOWDOWN</span>
-        <h1>${titleA} vs. ${titleB}: Towing Capacity & Payload Comparison</h1>
-        <p class="subtitle">Side-by-side engineering comparison between the <strong>${titleA} (${a.trim})</strong> and the <strong>${titleB} (${b.trim})</strong>. Compare real-world camper tongue weight limits, GVWR, GCWR, and torque.</p>
+        <span class="brand-badge">HEAD-TO-HEAD SAE J2807 TOWING &amp; PAYLOAD SHOWDOWN</span>
+        <h1>${fullA} vs. ${fullB}: Towing Capacity &amp; Payload Comparison</h1>
+        <p class="subtitle">Side-by-side engineering comparison between the <strong>${fullA}</strong> and the <strong>${fullB}</strong>. Compare real-world camper tongue weight limits, GVWR, GCWR, and torque.</p>
 
         <div class="snippet-box">
-          <h2>Which Tows More: ${titleA} or ${titleB}?</h2>
-          <p class="snippet-answer">Comparing the <strong>${titleA} (${a.trim})</strong> vs. <strong>${titleB} (${b.trim})</strong>, the <strong>${towWinner}</strong> leads max towing by +${fmt.format(towDiff)} lbs (${fmt.format(a.maxTowLbs)} vs. ${fmt.format(b.maxTowLbs)} lbs), while the <strong>${payloadWinner}</strong> leads payload by +${fmt.format(payloadDiff)} lbs, supporting ${fmt.format(realMaxA)} lbs vs. ${fmt.format(realMaxB)} lbs of real camper weight.</p>
+          <h2>Which Tows More: ${fullA} or ${shortB}?</h2>
+          <p class="snippet-answer">Comparing the <strong>${fullA}</strong> vs. <strong>${fullB}</strong>, the <strong>${towWinner}</strong> leads max towing by +${fmt.format(towDiff)} lbs (${fmt.format(a.maxTowLbs)} vs. ${fmt.format(b.maxTowLbs)} lbs), while the <strong>${payloadWinner}</strong> leads payload by +${fmt.format(payloadDiff)} lbs, supporting ${fmt.format(realMaxA)} lbs vs. ${fmt.format(realMaxB)} lbs of real camper weight.</p>
         </div>
 
         <div class="spec-kpi-grid">
@@ -895,12 +826,12 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
             <span class="kpi-sub">+${fmt.format(payloadDiff)} lbs payload headroom</span>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">${a.model} Real Max Camper</span>
+            <span class="kpi-label">${a.model} (${a.trim}) Max Camper</span>
             <span class="kpi-value">${fmt.format(realMaxA)} lbs</span>
             <span class="kpi-sub">Payload-capped @ 13% tongue</span>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">${b.model} Real Max Camper</span>
+            <span class="kpi-label">${b.model} (${b.trim}) Max Camper</span>
             <span class="kpi-value">${fmt.format(realMaxB)} lbs</span>
             <span class="kpi-sub">Payload-capped @ 13% tongue</span>
           </div>
@@ -914,12 +845,12 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         data-gvwr="${a.gvwrLbs}"
         data-gcwr="${a.gcwrLbs}"
         data-curb-weight="${a.curbWeightLbs}"
-        data-vehicle-name="${titleA}"
+        data-vehicle-name="${fullA}"
         data-max-tow-b="${b.maxTowLbs}"
         data-max-payload-b="${b.maxPayloadLbs}"
         data-gcwr-b="${b.gcwrLbs}"
         data-curb-weight-b="${b.curbWeightLbs}"
-        data-vehicle-name-b="${titleB}">
+        data-vehicle-name-b="${fullB}">
         <h2>Dual-Rig Stress Test: Hook the Same Trailer to Both Trucks</h2>
         <p class="subtitle">Adjust the trailer and cargo sliders below to see how both vehicles handle the exact same load simultaneously:</p>
 
@@ -1002,15 +933,15 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
       </section>
 
       <section class="panel deferred-section">
-        <h2>Full Specification Breakdown: ${titleA} vs. ${titleB}</h2>
+        <h2>Full Specification Breakdown: ${fullA} vs. ${fullB}</h2>
         <div tabindex="0" role="region" aria-labelledby="cmp-table-caption" class="table-wrapper">
           <table style="--label-2:'${a.brand} ${a.model}';--label-3:'${b.brand} ${b.model}';--label-4:'Advantage';">
-            <caption id="cmp-table-caption">Factory Towing, Payload & Powertrain Specifications</caption>
+            <caption id="cmp-table-caption">Factory Towing, Payload &amp; Powertrain Specifications</caption>
             <thead>
               <tr>
                 <th scope="col">Specification Metric</th>
-                <th scope="col"><a href="/towing/${a.slug}/">${titleA}</a></th>
-                <th scope="col"><a href="/towing/${b.slug}/">${titleB}</a></th>
+                <th scope="col"><a href="/towing/${a.slug}/">${fullA}</a></th>
+                <th scope="col"><a href="/towing/${b.slug}/">${fullB}</a></th>
                 <th scope="col">Category Winner</th>
               </tr>
             </thead>
@@ -1031,28 +962,28 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
                 <th scope="row">Payload-Capped Real Camper Limit</th>
                 <td>${fmt.format(realMaxA)} lbs</td>
                 <td>${fmt.format(realMaxB)} lbs</td>
-                <td>${realMaxA >= realMaxB ? titleA : titleB}</td>
+                <td>${realMaxA >= realMaxB ? fullA : fullB}</td>
               </tr>
               <tr>
                 <th scope="row">Gross Vehicle Weight Rating (GVWR)</th>
                 <td>${fmt.format(a.gvwrLbs)} lbs</td>
                 <td>${fmt.format(b.gvwrLbs)} lbs</td>
-                <td>${a.gvwrLbs >= b.gvwrLbs ? titleA : titleB}</td>
+                <td>${a.gvwrLbs >= b.gvwrLbs ? fullA : fullB}</td>
               </tr>
               <tr>
                 <th scope="row">Gross Combined Weight Rating (GCWR)</th>
                 <td>${fmt.format(a.gcwrLbs)} lbs</td>
                 <td>${fmt.format(b.gcwrLbs)} lbs</td>
-                <td>${a.gcwrLbs >= b.gcwrLbs ? titleA : titleB}</td>
+                <td>${a.gcwrLbs >= b.gcwrLbs ? fullA : fullB}</td>
               </tr>
               <tr>
                 <th scope="row">Base Curb Weight</th>
                 <td>${fmt.format(a.curbWeightLbs)} lbs</td>
                 <td>${fmt.format(b.curbWeightLbs)} lbs</td>
-                <td>${a.curbWeightLbs <= b.curbWeightLbs ? titleA + ' (Lighter)' : titleB + ' (Lighter)'}</td>
+                <td>${a.curbWeightLbs <= b.curbWeightLbs ? fullA + ' (Lighter)' : fullB + ' (Lighter)'}</td>
               </tr>
               <tr>
-                <th scope="row">Engine & Powertrain</th>
+                <th scope="row">Engine &amp; Powertrain</th>
                 <td>${a.engine}</td>
                 <td>${b.engine}</td>
                 <td>--</td>
@@ -1061,13 +992,13 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
                 <th scope="row">Peak Torque (lb-ft)</th>
                 <td>${fmt.format(a.torqueLbFt)} lb-ft</td>
                 <td>${fmt.format(b.torqueLbFt)} lb-ft</td>
-                <td>${a.torqueLbFt >= b.torqueLbFt ? titleA : titleB} (+${Math.abs(a.torqueLbFt - b.torqueLbFt)} lb-ft)</td>
+                <td>${a.torqueLbFt >= b.torqueLbFt ? fullA : fullB} (+${Math.abs(a.torqueLbFt - b.torqueLbFt)} lb-ft)</td>
               </tr>
               <tr>
                 <th scope="row">Peak Horsepower</th>
                 <td>${a.horsepower} HP</td>
                 <td>${b.horsepower} HP</td>
-                <td>${a.horsepower >= b.horsepower ? titleA : titleB}</td>
+                <td>${a.horsepower >= b.horsepower ? fullA : fullB}</td>
               </tr>
               <tr>
                 <th scope="row">Rear Axle Ratio</th>
@@ -1115,13 +1046,13 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
     };
 
     const html = renderLayout({
-      title: `${titleA} vs ${titleB}: Towing & Payload Winner [Chart]`,
-      description: `${titleA} (${a.trim}) vs ${titleB} (${b.trim}): ${towWinner} wins max tow (+${fmt.format(towDiff)} lbs), while ${payloadWinner} wins payload (+${fmt.format(payloadDiff)} lbs). See real camper limits →`,
+      title: `${fullA} vs ${sameModelYear ? b.trim : fullB}: Towing & Payload [Chart]`,
+      description: `${fullA} vs ${fullB}: ${towWinner} wins max tow (+${fmt.format(towDiff)} lbs), while ${payloadWinner} wins payload (+${fmt.format(payloadDiff)} lbs). See real camper limits →`,
       canonicalPath: `compare/${slug}`,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: `${a.year} Comparisons`, url: `/years/${a.year}/` },
-        { label: `${titleA} vs ${titleB}`, url: `/compare/${slug}/` }
+        { label: `${fullA} vs ${shortB}`, url: `/compare/${slug}/` }
       ],
       schemaJson: cmpFaqSchema,
       mainContent,
@@ -1244,7 +1175,67 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
           </table>
         </div>
       </section>
+
+      <section class="panel deferred-section">
+        <h2>Hitch Hardware, Tongue Load &amp; Payload Sizing for ${fmt.format(t.weightLbs)} lb Trailers</h2>
+        <p>Safely towing <strong>${t.title} (${fmt.format(t.weightLbs)} lbs loaded GTW, ${t.lengthFt})</strong> requires sizing your tow vehicle around <strong>vertical payload capacity</strong> rather than advertised brochure pulling limits:</p>
+        <ul>
+          <li><strong>Minimum Door-Jamb Payload Target (${fmt.format(totalRequiredPayload)} lbs):</strong> At a realistic ${Math.round(t.tongueRatio * 100)}% loaded tongue/pin ratio (${t.hitchType}), the coupler transfers <strong>${fmt.format(t.tongueWeightLbs)} lbs</strong> directly onto your vehicle's rear suspension. Adding 500 lbs of passengers/gear and 85 lbs of hitch hardware consumes <strong>${fmt.format(totalRequiredPayload)} lbs of truck payload</strong> before any firewood, coolers, or generator cargo is loaded into the bed.</li>
+          <li><strong>Hitch &amp; Sway Control Requirement (${t.hitchType}):</strong> ${
+            t.weightLbs >= 11000
+              ? `At ${fmt.format(t.weightLbs)} lbs, bumper-pull receivers are frequently exceeded or unstable in crosswinds; heavy-duty 3/4-ton (2500) and 1-ton (3500) trucks with factory ${t.hitchType} prep and LT Load Range E tires provide mandatory rear-axle (RAWR) and braking margin.`
+              : t.weightLbs >= 5500
+              ? `Most half-ton and midsize receivers cap dead-weight hitch loads at 500 lbs. Because this trailer exerts ${fmt.format(t.tongueWeightLbs)} lbs on the ball, a 4-point Weight Distribution Hitch (WDH) with integrated active sway control and an integrated trailer brake controller are essential to restore front steer-axle weight.`
+              : `Even under 5,500 lbs, trailers with ${fmt.format(t.tongueWeightLbs)} lbs of tongue weight require a Class III/IV 2-inch receiver, properly adjusted electric trailer brakes, and careful attention to SUV or midsize-truck yellow door-jamb payload stickers.`
+          }</li>
+          <li><strong>Top-Ranked Safe Rigs:</strong> Out of ${rankedVehicles.length} late-model (2020–2026) configurations evaluated above, <strong>${safeCount} vehicles</strong> pass both SAE J2807 max tow and ${fmt.format(totalRequiredPayload)}-lb payload thresholds simultaneously${
+            rankedVehicles[0]
+              ? `, led by the <a href="/towing/${rankedVehicles[0].slug}/">${rankedVehicles[0].year} ${rankedVehicles[0].brand} ${rankedVehicles[0].model} (${rankedVehicles[0].trim})</a> (+${fmt.format(rankedVehicles[0].payloadMargin)} lbs payload headroom)`
+              : ''
+          }.</li>
+        </ul>
+      </section>
     `;
+
+    const trailerSchemas = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: `Best Trucks & SUVs to Tow ${t.title} (${fmt.format(t.weightLbs)} lbs) — Payload & SAE J2807 Compatibility Matrix`,
+        description: `Engineering compatibility ranking of ${rankedVehicles.length} trucks and SUVs tested against a ${fmt.format(t.weightLbs)} lb ${t.title} with ${fmt.format(t.tongueWeightLbs)} lbs of tongue/pin weight.`,
+        url: `${SITE_URL}/trailers/${t.slug}/`,
+        dateModified: '2026-12-12',
+        isAccessibleForFree: true,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        creator: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `How much truck payload is needed to tow ${t.title} (${fmt.format(t.weightLbs)} lbs)?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `Towing a loaded ${fmt.format(t.weightLbs)} lb trailer (${t.title}) places ${fmt.format(t.tongueWeightLbs)} lbs of vertical load (${Math.round(t.tongueRatio * 100)}% ratio via ${t.hitchType}) onto the tow vehicle. With 500 lbs of passengers and 85 lbs of hitch hardware, your truck or SUV needs at least ${fmt.format(totalRequiredPayload)} lbs on its yellow door-jamb payload sticker. ${safeCount} out of ${rankedVehicles.length} tested 2020–2026 vehicles meet both tow and payload requirements.`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `Do I need a Weight Distribution Hitch or heavy-duty truck for a ${fmt.format(t.weightLbs)} lb camper?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: t.weightLbs >= 11000
+                ? `Yes—at ${fmt.format(t.weightLbs)} lbs with ${fmt.format(t.tongueWeightLbs)} lbs of tongue/pin weight, a 3/4-ton (2500) or 1-ton (3500) heavy-duty pickup equipped with ${t.hitchType} hardware is strongly recommended to stay within GVWR and Rear Axle Weight Ratings (RAWR).`
+                : t.weightLbs >= 5500
+                ? `Yes—because ${fmt.format(t.tongueWeightLbs)} lbs of tongue weight exceeds the 500-lb dead-weight receiver limit on most half-ton pickups and SUVs, a Weight Distribution Hitch (WDH) with sway control is required to restore front steering axle load.`
+                : `Check your receiver hitch rating: while ${fmt.format(t.tongueWeightLbs)} lbs of tongue weight fits within many Class III/IV receivers, adding a light Weight Distribution Hitch improves highway stability on shorter-wheelbase SUVs and midsize pickups.`
+            }
+          }
+        ]
+      }
+    ];
 
     const html = renderLayout({
       title: `Best Trucks & SUVs to Tow ${t.title} [Payload Ranked]`,
@@ -1254,7 +1245,7 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
         { label: 'Home', url: '/' },
         { label: t.title, url: `/trailers/${t.slug}/` }
       ],
-      schemaJson: null,
+      schemaJson: trailerSchemas,
       mainContent,
       totalPagesCount
     });
@@ -1263,7 +1254,7 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
   }
 }
 
-function buildBrandPages(sitemapUrls, totalPagesCount) {
+function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
   const brands = [...new Set(vehicles.map((v) => v.brand))];
 
   for (const brand of brands) {
@@ -1274,12 +1265,50 @@ function buildBrandPages(sitemapUrls, totalPagesCount) {
 
     const highestTow = [...brandVehicles].sort((a, b) => b.maxTowLbs - a.maxTowLbs)[0];
     const highestPayload = [...brandVehicles].sort((a, b) => b.maxPayloadLbs - a.maxPayloadLbs)[0];
+    const lowestPayload = [...brandVehicles].sort((a, b) => a.maxPayloadLbs - b.maxPayloadLbs)[0];
+
+    const uniqueModels = [...new Set(brandVehicles.map((v) => v.model))];
+    const uniqueCategories = [...new Set(brandVehicles.map((v) => v.category))];
+    const avgTow = Math.round(brandVehicles.reduce((acc, v) => acc + v.maxTowLbs, 0) / brandVehicles.length);
+    const avgPayload = Math.round(brandVehicles.reduce((acc, v) => acc + v.maxPayloadLbs, 0) / brandVehicles.length);
+    const avgRealCamper = Math.round(
+      brandVehicles.reduce((acc, v) => acc + calcRealWorldMaxTrailer(v, 550, 0.13), 0) / brandVehicles.length
+    );
+    const payloadGapLbs = Math.max(0, avgTow - avgRealCamper);
+    const highestTowRealCamper = calcRealWorldMaxTrailer(highestTow, 550, 0.13);
+
+    // Group distinct model families for editorial engineering breakdown
+    const modelSummaries = uniqueModels.map((m) => {
+      const mList = brandVehicles.filter((v) => v.model === m);
+      const topM = [...mList].sort((a, b) => b.maxTowLbs - a.maxTowLbs)[0];
+      const topMPayload = [...mList].sort((a, b) => b.maxPayloadLbs - a.maxPayloadLbs)[0];
+      const latestM = [...mList].sort((a, b) => b.year - a.year || b.maxTowLbs - a.maxTowLbs)[0];
+      return {
+        model: m,
+        category: topM.category,
+        count: mList.length,
+        maxTow: topM.maxTowLbs,
+        maxPayload: topMPayload.maxPayloadLbs,
+        realCamper: calcRealWorldMaxTrailer(latestM, 550, 0.13),
+        latestSlug: latestM.slug,
+        latestLabel: `${latestM.year} ${brand} ${latestM.model} (${latestM.trim})`
+      };
+    });
+
+    const brandComparisons = comparisonPairs
+      .filter((p) => p.a.brand === brand || p.b.brand === brand)
+      .slice(0, 12);
 
     const mainContent = `
       <article id="hero-panel" class="panel isolated-widget">
-        <span class="brand-badge">MANUFACTURER TOWING & PAYLOAD DIRECTORY (2015–2026)</span>
-        <h1>${brand} Towing Capacity, Payload & GVWR Chart (${brandVehicles.length} Model-Year Trims)</h1>
-        <p class="subtitle">Compare factory SAE J2807 towing ratings, payload capacities, axle ratios, and real-world camper limits across every ${brand} truck and SUV configuration from 2015 to 2026.</p>
+        <span class="brand-badge">MANUFACTURER TOWING &amp; PAYLOAD DIRECTORY (2015–2026)</span>
+        <h1>${brand} Towing Capacity, Payload &amp; GVWR Chart (${brandVehicles.length} Model-Year Trims)</h1>
+        <p class="subtitle">Compare verified SAE J2807 towing ratings, yellow door-jamb payload capacities, GVWR/GCWR ceilings, and real-world travel trailer limits across all ${uniqueModels.length} ${brand} model lines (${uniqueModels.join(', ')}) from 2015 to 2026.</p>
+
+        <div class="snippet-box">
+          <h2>What Is the Highest Towing &amp; Payload Capacity for ${brand} Trucks &amp; SUVs?</h2>
+          <p class="snippet-answer">Across ${brandVehicles.length} tested 2015–2026 ${brand} configurations, maximum towing capacity reaches <strong>${fmt.format(highestTow.maxTowLbs)} lbs</strong> on the <strong>${highestTow.year} ${brand} ${highestTow.model} (${highestTow.trim})</strong>, while peak payload reaches <strong>${fmt.format(highestPayload.maxPayloadLbs)} lbs</strong> on the <strong>${highestPayload.year} ${brand} ${highestPayload.model} (${highestPayload.trim})</strong>. Across the ${brand} lineup, real payload-capped camper capacity averages <strong>${fmt.format(avgRealCamper)} lbs</strong> (${fmt.format(avgPayload)} lbs average payload at 13% tongue weight).</p>
+        </div>
 
         <div class="spec-kpi-grid">
           <div class="kpi-box highlight">
@@ -1292,20 +1321,44 @@ function buildBrandPages(sitemapUrls, totalPagesCount) {
             <span class="kpi-value">${fmt.format(highestPayload.maxPayloadLbs)} lbs</span>
             <span class="kpi-sub">${highestPayload.year} ${highestPayload.model} (${highestPayload.trim})</span>
           </div>
+          <div class="kpi-box">
+            <span class="kpi-label">${brand} Lineup Avg Payload</span>
+            <span class="kpi-value">${fmt.format(avgPayload)} lbs</span>
+            <span class="kpi-sub">Range: ${fmt.format(lowestPayload.maxPayloadLbs)}–${fmt.format(highestPayload.maxPayloadLbs)} lbs</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Avg Brochure vs Real Gap</span>
+            <span class="kpi-value">${payloadGapLbs > 0 ? '-' + fmt.format(payloadGapLbs) : '0'} lbs</span>
+            <span class="kpi-sub">${fmt.format(avgRealCamper)} lb avg safe camper</span>
+          </div>
         </div>
       </article>
 
-      ${renderAdUnit('midtool', 'brand-mid-ad', 2)}
+      ${renderAdUnit('midtool', 'brand-mid-ad')}
 
       <section class="panel">
-        <h2>Sortable ${brand} Towing & Payload Specification Table (2015–2026)</h2>
+        <h2>${brand} Model-Line Breakdown: Brochure Tow vs. Door-Jamb Payload Limits</h2>
+        <p>Buyers cross-shopping ${brand} ${uniqueCategories.join(', ').toLowerCase()} models frequently encounter the <strong>13% tongue-weight payload bottleneck</strong>: factory brochure tow numbers assume an empty base truck with only a 150-lb driver, whereas real-world RV camping adds ~550 lbs of family passengers, bed cargo, and weight-distribution hitch hardware directly against GVWR.</p>
+        <ul>
+          ${modelSummaries
+            .map(
+              (ms) =>
+                `<li><strong>${brand} ${ms.model} (${ms.category} — ${ms.count} Trims Tested):</strong> Rated up to <strong>${fmt.format(ms.maxTow)} lbs</strong> max tow and <strong>${fmt.format(ms.maxPayload)} lbs</strong> peak payload. Latest benchmark: <a href="/towing/${ms.latestSlug}/">${ms.latestLabel}</a> (real payload-capped camper ceiling: <strong>${fmt.format(ms.realCamper)} lbs</strong> with 550 lbs cab/hitch load).</li>`
+            )
+            .join('\n          ')}
+        </ul>
+        <p style="margin-block-end:0;font-size:0.88rem;color:var(--text-muted);"><strong>Dealership Lot Inspection Rule for ${brand} Buyers:</strong> Higher luxury and off-road trims (panoramic sunroofs, power running boards, skid plates, 4WD transfer cases, and hybrid/diesel powertrains) add 300–650 lbs of curb weight, reducing your yellow door-jamb payload sticker pound-for-pound. Click any ${brand} configuration below to enter your exact VIN door-jamb payload number.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Sortable ${brand} Towing &amp; Payload Specification Table (2015–2026)</h2>
         <p id="table-sort-status" role="status" class="visually-hidden"></p>
         <div tabindex="0" role="region" aria-labelledby="brand-table-caption" class="table-wrapper">
           <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';">
-            <caption id="brand-table-caption">${brand} Lineup Sorted by Model Year & Towing Capacity</caption>
+            <caption id="brand-table-caption">${brand} Lineup Sorted by Model Year &amp; Towing Capacity</caption>
             <thead>
               <tr>
-                <th scope="col">${brand} Model & Trim</th>
+                <th scope="col">${brand} Model &amp; Trim</th>
                 <th scope="col" data-type="number" aria-sort="descending">
                   <button type="button" commandfor="brand-spec-table" command="--sort">Year <span class="sort-icon" aria-hidden="true"></span></button>
                 </th>
@@ -1341,17 +1394,80 @@ function buildBrandPages(sitemapUrls, totalPagesCount) {
           </table>
         </div>
       </section>
+
+      ${
+        brandComparisons.length
+          ? `<section class="panel deferred-section">
+        <h2>Popular ${brand} vs. Rival Head-to-Head Towing Matchups</h2>
+        <p class="subtitle">Compare ${brand} trucks and SUVs directly against competing models on our dual-rig payload simulator:</p>
+        <div class="link-cluster-grid">
+          ${brandComparisons
+            .map(
+              (p) => `<a href="/compare/${p.slug}/" class="cluster-card">
+                <span class="cluster-card-title">${p.a.year} ${p.a.brand} ${p.a.model} (${p.a.trim}) vs ${p.b.brand} ${p.b.model} (${p.b.trim})</span>
+                <span class="cluster-card-meta">${fmt.format(p.a.maxTowLbs)} vs ${fmt.format(p.b.maxTowLbs)} lbs Tow • ${fmt.format(p.a.maxPayloadLbs)} vs ${fmt.format(p.b.maxPayloadLbs)} lbs Payload</span>
+              </a>`
+            )
+            .join('')}
+        </div>
+      </section>`
+          : ''
+      }
     `;
+
+    const brandSchemas = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: `${brand} Towing Capacity, Payload & GVWR Chart (2015–2026 SAE J2807 Specifications)`,
+        description: `Complete 2015–2026 ${brand} towing capacity, payload limit, GVWR, GCWR, and real-world travel trailer tongue-weight compatibility dataset across ${brandVehicles.length} configurations (${uniqueModels.join(', ')}).`,
+        url: `${SITE_URL}/brands/${bSlug}/`,
+        dateModified: '2026-12-12',
+        isAccessibleForFree: true,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        creator: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `What is the highest towing capacity for a ${brand} truck or SUV?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The highest SAE J2807 towing capacity in our 2015–2026 ${brand} database is ${fmt.format(highestTow.maxTowLbs)} lbs on the ${highestTow.year} ${brand} ${highestTow.model} (${highestTow.trim}), which carries a ${fmt.format(highestTow.maxPayloadLbs)} lb payload rating (${fmt.format(highestTowRealCamper)} lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware).`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `Which ${brand} model has the highest payload capacity for camper tongue weight?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The ${highestPayload.year} ${brand} ${highestPayload.model} (${highestPayload.trim}) leads ${brand} payload capacity at ${fmt.format(highestPayload.maxPayloadLbs)} lbs (GVWR: ${fmt.format(highestPayload.gvwrLbs)} lbs). Across all ${brandVehicles.length} tested ${brand} trims (${uniqueModels.join(', ')}), payload averages ${fmt.format(avgPayload)} lbs, ranging from ${fmt.format(lowestPayload.maxPayloadLbs)} lbs to ${fmt.format(highestPayload.maxPayloadLbs)} lbs.`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `Why is my ${brand} door-jamb payload lower than the brochure chart?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `Factory ${brand} payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs.`
+            }
+          }
+        ]
+      }
+    ];
 
     const html = renderLayout({
       title: `${brand} Towing Capacity & Real Payload Limit Chart [2015–2026]`,
-      description: `Brochure tow ratings vs real payload-capped camper limits across all ${brandVehicles.length} ${brand} trucks & SUVs (2015–2026). Max tow up to ${fmt.format(highestTow.maxTowLbs)} lbs →`,
+      description: `Brochure tow ratings vs real payload-capped camper limits across all ${brandVehicles.length} ${brand} trucks & SUVs (${uniqueModels.slice(0, 4).join(', ')}). Max tow up to ${fmt.format(highestTow.maxTowLbs)} lbs →`,
       canonicalPath: `brands/${bSlug}`,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: `${brand} Towing Specs`, url: `/brands/${bSlug}/` }
       ],
-      schemaJson: null,
+      schemaJson: brandSchemas,
       mainContent,
       totalPagesCount
     });
@@ -1372,12 +1488,25 @@ function buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount) {
 
     const topTow = yearVehicles[0];
     const topPayload = [...yearVehicles].sort((a, b) => b.maxPayloadLbs - a.maxPayloadLbs)[0];
+    const halfTons = yearVehicles.filter((v) => /half-ton|full-size pickup/i.test(v.category) && !/heavy/i.test(v.category));
+    const topHalfTon = halfTons.length ? halfTons[0] : topTow;
+    const suvs = yearVehicles.filter((v) => /suv/i.test(v.category));
+    const topSuv = suvs.length ? suvs[0] : null;
+    const yearAvgPayload = Math.round(yearVehicles.reduce((s, v) => s + v.maxPayloadLbs, 0) / yearVehicles.length);
+    const yearAvgCamper = Math.round(
+      yearVehicles.reduce((s, v) => s + calcRealWorldMaxTrailer(v, 550, 0.13), 0) / yearVehicles.length
+    );
 
     const mainContent = `
       <article id="hero-panel" class="panel isolated-widget">
-        <span class="brand-badge">${year} MODEL YEAR TOWING & PAYLOAD MATRIX</span>
-        <h1>${year} Truck & SUV Towing Capacity & Payload Comparison Chart (${yearVehicles.length} Trims)</h1>
+        <span class="brand-badge">${year} MODEL YEAR TOWING &amp; PAYLOAD MATRIX</span>
+        <h1>${year} Truck &amp; SUV Towing Capacity &amp; Payload Comparison Chart (${yearVehicles.length} Trims)</h1>
         <p class="subtitle">Shopping for a ${year} pickup truck or SUV? Compare verified SAE J2807 towing capacities, door-jamb payload ratings, GVWR, and real-world travel trailer limits for every ${year} model.</p>
+
+        <div class="snippet-box">
+          <h2>Which ${year} Truck or SUV Has the Highest Towing &amp; Payload Capacity?</h2>
+          <p class="snippet-answer">For the <strong>${year} model year</strong> (${yearVehicles.length} configurations tested), the <strong>${topTow.year} ${topTow.brand} ${topTow.model} (${topTow.trim})</strong> leads overall towing at <strong>${fmt.format(topTow.maxTowLbs)} lbs</strong>, while the <strong>${topPayload.brand} ${topPayload.model} (${topPayload.trim})</strong> leads payload at <strong>${fmt.format(topPayload.maxPayloadLbs)} lbs</strong>. Across all ${year} rigs, average payload is <strong>${fmt.format(yearAvgPayload)} lbs</strong> (${fmt.format(yearAvgCamper)} lbs average payload-capped camper limit).</p>
+        </div>
 
         <div class="year-pill-bar" role="navigation" aria-label="Browse Other Model Years">
           <strong style="font-family:var(--font-mono);font-size:0.74rem;margin-inline-end:0.25rem;">ALL YEARS:</strong>
@@ -1395,27 +1524,56 @@ function buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount) {
           <div class="kpi-box highlight">
             <span class="kpi-label">${year} Max Tow Leader</span>
             <span class="kpi-value">${fmt.format(topTow.maxTowLbs)} lbs</span>
-            <span class="kpi-sub">${topTow.brand} ${topTow.model}</span>
+            <span class="kpi-sub">${topTow.brand} ${topTow.model} (${topTow.trim})</span>
           </div>
           <div class="kpi-box highlight">
             <span class="kpi-label">${year} Payload Leader</span>
             <span class="kpi-value">${fmt.format(topPayload.maxPayloadLbs)} lbs</span>
-            <span class="kpi-sub">${topPayload.brand} ${topPayload.model}</span>
+            <span class="kpi-sub">${topPayload.brand} ${topPayload.model} (${topPayload.trim})</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">${year} Avg Payload</span>
+            <span class="kpi-value">${fmt.format(yearAvgPayload)} lbs</span>
+            <span class="kpi-sub">Across ${yearVehicles.length} trims</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">${year} Avg Real Camper</span>
+            <span class="kpi-value">${fmt.format(yearAvgCamper)} lbs</span>
+            <span class="kpi-sub">@ 13% tongue + 550 lb cab</span>
           </div>
         </div>
       </article>
 
-      ${renderAdUnit('midtool', 'year-mid-ad', 1)}
+      ${renderAdUnit('midtool', 'year-mid-ad')}
 
       <section class="panel">
-        <h2>All ${yearVehicles.length} ${year} Trucks & SUVs Ranked by Towing & Payload</h2>
+        <h2>${year} Model-Year Class Leaders &amp; Payload Inspection Guide</h2>
+        <p>When comparing ${year} trucks and SUVs for travel trailer, boat, or equipment towing, separating heavy-duty, half-ton, and SUV classes prevents costly GVWR overload mistakes:</p>
+        <ul>
+          <li><strong>${year} Overall Heavy-Duty / Max-Tow Leader:</strong> <a href="/towing/${topTow.slug}/">${topTow.year} ${topTow.brand} ${topTow.model} (${topTow.trim})</a> — rated for <strong>${fmt.format(topTow.maxTowLbs)} lbs</strong> max tow, <strong>${fmt.format(topTow.maxPayloadLbs)} lbs</strong> payload, and ${fmt.format(topTow.torqueLbFt)} lb-ft of torque.</li>
+          ${
+            topHalfTon && topHalfTon.slug !== topTow.slug
+              ? `<li><strong>${year} Half-Ton (1500) Benchmark:</strong> <a href="/towing/${topHalfTon.slug}/">${topHalfTon.year} ${topHalfTon.brand} ${topHalfTon.model} (${topHalfTon.trim})</a> — <strong>${fmt.format(topHalfTon.maxTowLbs)} lbs</strong> brochure tow vs. <strong>${fmt.format(calcRealWorldMaxTrailer(topHalfTon, 550, 0.13))} lbs</strong> payload-capped camper capacity (${fmt.format(topHalfTon.maxPayloadLbs)} lb payload).</li>`
+              : ''
+          }
+          ${
+            topSuv
+              ? `<li><strong>${year} SUV Towing Leader:</strong> <a href="/towing/${topSuv.slug}/">${topSuv.year} ${topSuv.brand} ${topSuv.model} (${topSuv.trim})</a> — <strong>${fmt.format(topSuv.maxTowLbs)} lbs</strong> brochure tow and <strong>${fmt.format(topSuv.maxPayloadLbs)} lbs</strong> payload (${fmt.format(calcRealWorldMaxTrailer(topSuv, 550, 0.13))} lbs real camper limit with family cargo).</li>`
+              : ''
+          }
+          <li><strong>${year < 2024 ? 'Used-Truck Buyer Checklist' : 'New-Truck Ordering Note'}:</strong> Always verify the axle ratio code and physical yellow driver-door-jamb payload sticker on any ${year} vehicle—aftermarket lift kits, oversized LT tires, bed liners, and tonneau covers subtract directly from available tongue-weight capacity.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>All ${yearVehicles.length} ${year} Trucks &amp; SUVs Ranked by Towing &amp; Payload</h2>
         <p id="table-sort-status" role="status" class="visually-hidden"></p>
         <div tabindex="0" role="region" aria-labelledby="year-table-caption" class="table-wrapper">
           <table id="year-spec-table" class="sortable-spec-table" style="--label-2:'Class';--label-3:'Max Tow';--label-4:'Payload';--label-5:'Real Max Camper';--label-6:'Torque';">
             <caption id="year-table-caption">${year} Model Year Vehicles Sorted by Maximum Towing Capacity</caption>
             <thead>
               <tr>
-                <th scope="col">${year} Vehicle & Powertrain</th>
+                <th scope="col">${year} Vehicle &amp; Powertrain</th>
                 <th scope="col">Class</th>
                 <th scope="col" data-type="number" aria-sort="descending">
                   <button type="button" commandfor="year-spec-table" command="--sort">Max Tow <span class="sort-icon" aria-hidden="true"></span></button>
@@ -1466,15 +1624,51 @@ function buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount) {
       </section>
     `;
 
+    const yearSchemas = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: `${year} Truck & SUV Towing Capacity, Payload & GVWR Chart (${yearVehicles.length} Trims)`,
+        description: `Complete ${year} model-year SAE J2807 towing capacity, payload limit, GVWR, torque, and real-world travel trailer compatibility chart across ${yearVehicles.length} pickups and SUVs.`,
+        url: `${SITE_URL}/years/${year}/`,
+        dateModified: '2026-12-12',
+        isAccessibleForFree: true,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        creator: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `Which ${year} pickup truck has the highest towing capacity?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `Among ${yearVehicles.length} tested ${year} configurations, the ${topTow.year} ${topTow.brand} ${topTow.model} (${topTow.trim}) leads maximum SAE J2807 towing capacity at ${fmt.format(topTow.maxTowLbs)} lbs (${fmt.format(topTow.torqueLbFt)} lb-ft torque, ${fmt.format(topTow.gvwrLbs)} lbs GVWR).`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `Which ${year} truck or SUV has the highest payload rating?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The ${topPayload.year} ${topPayload.brand} ${topPayload.model} (${topPayload.trim}) leads ${year} payload capacity at ${fmt.format(topPayload.maxPayloadLbs)} lbs. Across all ${yearVehicles.length} ${year} models, average payload is ${fmt.format(yearAvgPayload)} lbs, supporting an average real-world camper weight of ${fmt.format(yearAvgCamper)} lbs.`
+            }
+          }
+        ]
+      }
+    ];
+
     const html = renderLayout({
       title: `${year} Truck & SUV Towing Capacity vs Payload Chart [${yearVehicles.length} Trims]`,
-      description: `Compare ${year} truck and SUV brochure towing capacities vs real payload-capped camper limits across ${yearVehicles.length} tested configurations →`,
+      description: `Compare ${year} truck and SUV brochure towing capacities vs real payload-capped camper limits across ${yearVehicles.length} tested configurations (up to ${fmt.format(topTow.maxTowLbs)} lbs) →`,
       canonicalPath: `years/${year}`,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: `${year} Towing & Payload Directory`, url: `/years/${year}/` }
       ],
-      schemaJson: null,
+      schemaJson: yearSchemas,
       mainContent,
       totalPagesCount
     });
@@ -1618,7 +1812,7 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
           .slice(0, 24)
           .map(
             (p) => `<a href="/compare/${p.slug}/" class="cluster-card">
-              <span class="cluster-card-title">${p.a.year} ${p.a.brand} ${p.a.model} vs. ${p.b.year} ${p.b.brand} ${p.b.model}</span>
+              <span class="cluster-card-title">${p.a.year} ${p.a.brand} ${p.a.model} (${p.a.trim}) vs. ${p.b.year} ${p.b.brand} ${p.b.model} (${p.b.trim})</span>
               <span class="cluster-card-meta">${fmt.format(p.a.maxTowLbs)} vs ${fmt.format(p.b.maxTowLbs)} lbs Tow • ${fmt.format(p.a.maxPayloadLbs)} vs ${fmt.format(p.b.maxPayloadLbs)} lbs Payload</span>
             </a>`
           )
@@ -1706,6 +1900,7 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
     breadcrumbs: [{ label: 'Home', url: '/' }, { label: '404 Not Found', url: '/404/' }],
     schemaJson: null,
     totalPagesCount,
+    noindex: true,
     mainContent: `
       <section id="hero-panel" class="panel isolated-widget">
         <span class="brand-badge">404 • SPECIFICATION ENDPOINT NOT FOUND</span>
@@ -1733,7 +1928,7 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
   const uniqueSitemapUrls = [...new Set(sitemapUrls)];
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-11-26</lastmod></url>`).join('\n')}
+${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-12-12</lastmod></url>`).join('\n')}
 </urlset>`;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
@@ -1828,9 +2023,9 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
       totalPagesCount,
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
-          <span class="brand-badge">LEGAL & ADVERTISING COMPLIANCE</span>
-          <h1>Privacy Policy & Programmatic Advertising Disclosure</h1>
-          <p class="subtitle">Last Updated: November 2026 • Applicable to <strong>${SITE_URL}</strong></p>
+          <span class="brand-badge">LEGAL &amp; PRIVACY COMPLIANCE</span>
+          <h1>Privacy Policy &amp; Cookie Disclosure</h1>
+          <p class="subtitle">Last Updated: December 2026 • Applicable to <strong>${SITE_URL}</strong></p>
           <h2>1. Client-Side Calculation Privacy</h2>
           <p>All towing, payload, and tongue-weight calculations on ${SITE_NAME} execute 100% locally inside your web browser. When you enter your vehicle's yellow door-jamb payload sticker number or cargo weights, that data is never transmitted to or stored on a backend database.</p>
           <h2>2. Google AdSense & Third-Party Advertising Cookies</h2>
@@ -1889,8 +2084,8 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
           <p class="subtitle">Have a yellow door-jamb payload submission, an OEM towing guide update, or an advertising partnership inquiry?</p>
           <h2>1. Specification & Door-Jamb Data Submissions</h2>
           <p>To submit a verified VIN door-jamb payload photo or request an additional truck/SUV trim configuration for our next build release, email our data desk at: <strong>data@townmatrix.com</strong></p>
-          <h2>2. Advertising & Sponsorship Inquiries</h2>
-          <p>For direct sponsorship or programmatic Private Marketplace (PMP) deals on ${SITE_URL}, contact: <strong>ads@townmatrix.com</strong></p>
+          <h2>2. Media &amp; Partnership Inquiries</h2>
+          <p>For editorial press inquiries or direct sponsorship partnerships on ${SITE_URL}, contact: <strong>contact@townmatrix.com</strong></p>
         </article>
       `
     }),
@@ -2111,7 +2306,9 @@ function runBuild() {
   ensureDir(path.join(DIST_DIR, 'assets'));
 
   fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedJsFilename), minifiedJs, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedCssFilename), criticalCss, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', 'styles.css'), criticalCss, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'assets', 'vehicles-jump.json'), quickJumpJson, 'utf8');
 
   const sitemapUrls = [];
   const comparisonPairs = generateComparisonPairs();
@@ -2123,7 +2320,7 @@ function runBuild() {
   buildVehiclePages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildTrailerClassPages(sitemapUrls, totalPagesCount);
-  buildBrandPages(sitemapUrls, totalPagesCount);
+  buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildDedicatedToolPages(sitemapUrls, totalPagesCount);
   buildCompliancePages(sitemapUrls, totalPagesCount);
