@@ -510,14 +510,17 @@
     if (shareBtn) {
       shareBtn.addEventListener('click', () => {
         const url = new URL(window.location.href);
-        url.searchParams.set('trailer', inputTrailer.value);
-        url.searchParams.set('tongue', inputTonguePct.value);
-        url.searchParams.set('pax', inputPassengers.value);
-        url.searchParams.set('cargo', inputCargo.value);
-        url.searchParams.set('hitch', inputHitch.value);
+        url.search = '';
+        const hashParams = new URLSearchParams();
+        hashParams.set('trailer', inputTrailer.value);
+        hashParams.set('tongue', inputTonguePct.value);
+        hashParams.set('pax', inputPassengers.value);
+        hashParams.set('cargo', inputCargo.value);
+        hashParams.set('hitch', inputHitch.value);
         if (inputCustomPayload && inputCustomPayload.value.trim()) {
-          url.searchParams.set('door', inputCustomPayload.value.trim());
+          hashParams.set('door', inputCustomPayload.value.trim());
         }
+        url.hash = hashParams.toString();
         window.history.replaceState({}, '', url.toString());
         if (navigator.clipboard) {
           navigator.clipboard.writeText(url.toString());
