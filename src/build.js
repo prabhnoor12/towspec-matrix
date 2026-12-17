@@ -215,7 +215,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
-  <meta property="article:modified_time" content="2026-12-12">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
+  <meta property="article:modified_time" content="2026-12-17">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
@@ -266,7 +266,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
     <main id="main-content">
       ${mainContent.replace(
         '</h1>',
-        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-12">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>'
+        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>'
       )}
       <section class="sister-widget deferred-section" aria-label="Sister Engineering Portals">
         <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage &amp; Off-Grid Setup</h3>
@@ -1195,6 +1195,25 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
           }.</li>
         </ul>
       </section>
+      <section class="panel deferred-section">
+        <h2>Frequently Asked Questions: Towing a ${fmt.format(t.weightLbs)} lb Trailer</h2>
+        <div style="display:grid;gap:0.75rem;">
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">How much truck payload is needed to tow ${t.title} (${fmt.format(t.weightLbs)} lbs)?</h3>
+            <p style="margin:0;font-size:0.88rem;">Towing a loaded ${fmt.format(t.weightLbs)} lb trailer (${t.title}) places <strong>${fmt.format(t.tongueWeightLbs)} lbs</strong> of vertical load (${Math.round(t.tongueRatio * 100)}% ratio via ${t.hitchType}) onto the tow vehicle. With 500 lbs of passengers and 85 lbs of hitch hardware, your truck or SUV needs at least <strong>${fmt.format(totalRequiredPayload)} lbs</strong> on its yellow door-jamb payload sticker. ${safeCount} out of ${rankedVehicles.length} tested 2020–2026 vehicles meet both tow and payload requirements.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Do I need a Weight Distribution Hitch or heavy-duty truck for a ${fmt.format(t.weightLbs)} lb camper?</h3>
+            <p style="margin:0;font-size:0.88rem;">${
+              t.weightLbs >= 11000
+                ? `Yes—at ${fmt.format(t.weightLbs)} lbs with ${fmt.format(t.tongueWeightLbs)} lbs of tongue/pin weight, a 3/4-ton (2500) or 1-ton (3500) heavy-duty pickup equipped with ${t.hitchType} hardware is strongly recommended to stay within GVWR and Rear Axle Weight Ratings (RAWR).`
+                : t.weightLbs >= 5500
+                ? `Yes—because ${fmt.format(t.tongueWeightLbs)} lbs of tongue weight exceeds the 500-lb dead-weight receiver limit on most half-ton pickups and SUVs, a Weight Distribution Hitch (WDH) with sway control is required to restore front steering axle load.`
+                : `Check your receiver hitch rating: while ${fmt.format(t.tongueWeightLbs)} lbs of tongue weight fits within many Class III/IV receivers, adding a light Weight Distribution Hitch improves highway stability on shorter-wheelbase SUVs and midsize pickups.`
+            }</p>
+          </div>
+        </div>
+      </section>
     `;
 
     const trailerSchemas = [
@@ -1204,7 +1223,7 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
         name: `Best Trucks & SUVs to Tow ${t.title} (${fmt.format(t.weightLbs)} lbs) — Payload & SAE J2807 Compatibility Matrix`,
         description: `Engineering compatibility ranking of ${rankedVehicles.length} trucks and SUVs tested against a ${fmt.format(t.weightLbs)} lb ${t.title} with ${fmt.format(t.tongueWeightLbs)} lbs of tongue/pin weight.`,
         url: `${SITE_URL}/trailers/${t.slug}/`,
-        dateModified: '2026-12-12',
+        dateModified: '2026-12-17',
         isAccessibleForFree: true,
         license: 'https://creativecommons.org/licenses/by/4.0/',
         creator: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
@@ -1254,6 +1273,143 @@ function buildTrailerClassPages(sitemapUrls, totalPagesCount) {
   }
 }
 
+const BRAND_ENGINEERING_GUIDES = {
+  Chevrolet: {
+    heading: 'Chevrolet OEM Trailering Packages, RPO Codes & Powertrain Notes',
+    intro:
+      'Chevrolet towing ratings vary sharply depending on factory RPO option codes printed on the driver-side B-pillar QR sticker and glovebox Service Parts Identification label. Two visually identical Silverado 1500 Crew Cabs can differ by over 3,500 lbs in legal towing capacity.',
+    bullets: [
+      '<strong>Max Trailering Package (RPO NHT):</strong> Required on Silverado 1500 to unlock the 13,300-lb ceiling (3.0L LZ0 Duramax / 6.2L L87 V8) or 11,300-lb ceiling (5.3L L84 V8). NHT upgrades the rear axle to a 9.76-inch ring gear, stiffer rear leaf springs, enhanced cooling radiator, 220-amp alternator, and 3.42/3.73 gearing.',
+      '<strong>Z71 Off-Road &amp; Trail Boss Payload Penalty:</strong> Factory 2-inch lifts, Rancho monotube shocks, skid plates, and Goodyear Wrangler Territory MT tires on Trail Boss and ZR2 trims reduce yellow door-jamb payload by 200–450 lbs and lower max towing ratings compared to equivalent LT/RST street trims.',
+      '<strong>Silverado 2500HD 6.6L Gas (L8T) vs. 6.6L Duramax Diesel (L5P):</strong> The iron-block 6.6L gas V8 typically delivers 300–550 lbs MORE front-axle and door-jamb payload than the heavier Duramax turbo-diesel + Allison 10-speed powertrain, making gas HD trims attractive for heavy slide-in truck campers, while the L5P Duramax dominates 15,000–22,070 lb fifth-wheel pulling.',
+      '<strong>Tahoe &amp; Suburban Independent Rear Suspension (2021–2026):</strong> Switching to IRS improved ride quality and third-row space, but loaded full-size Chevy SUVs frequently carry 1,450–1,750 lbs on their door-jamb sticker—leaving ~750–950 lbs for camper tongue weight once a family of five is seated.'
+    ]
+  },
+  Ford: {
+    heading: 'Ford OEM Towing Packages (53A / 53C), HDPP & Powertrain Engineering Notes',
+    intro:
+      'Ford F-Series and Expedition towing capacities depend heavily on factory tow packages, rear axle gearing, and cab/bed configuration. Checking the axle code on the driver-door Federal Certification Label is mandatory before hooking up a heavy camper.',
+    bullets: [
+      '<strong>Max Trailer Tow Package (53C) vs. Standard Tow (53A):</strong> On F-150 models, 53C adds an upgraded rear bumper, 36-gallon tank, 3.55/3.73 electronic locking rear axle, and heavier-duty rear springs required to hit 13,500–14,000 lbs.',
+      '<strong>PowerBoost Hybrid Payload Trade-Off:</strong> The 3.5L PowerBoost Full Hybrid F-150 adds ~550 lbs of battery and electric motor hardware, often bringing Platinum/Limited Crew Cab door-jamb payload down to 1,350–1,550 lbs despite a 11,200–12,700 lb brochure tow rating.',
+      '<strong>Super Duty F-250 10,000-lb GVWR Package:</strong> Many F-250 6.7L Power Stroke Diesels are derated to a 10,000-lb GVWR for registration classes, capping legal payload around ~2,100–2,400 lbs; upgrading to the High-Capacity Axle Upgrade or an F-350 unlocks 3,500+ lbs for fifth-wheel pin weight.'
+    ]
+  },
+  GMC: {
+    heading: 'GMC ProGrade Trailering, Max Trailering (NHT) & Denali Payload Notes',
+    intro:
+      'GMC shares GM frame and powertrain architecture with Chevrolet, but luxury Denali, Denali Ultimate, and off-road AT4/AT4X trims carry higher base curb weights that directly compress yellow door-jamb payload margins.',
+    bullets: [
+      '<strong>Denali &amp; Denali Ultimate Curb Weight:</strong> Power-retractable assist steps, 22-inch wheels, adaptive Magnetic Ride Control, and Super Cruise hardware typically trim 250–450 lbs off Sierra 1500 and Yukon payload compared to SLE/Elevation trims.',
+      '<strong>Sierra 1500 AT4 / AT4X Off-Road Limits:</strong> Factory 2-inch suspension lifts and Multimatic DSSV dampers cap Sierra AT4X towing at 8,700–8,900 lbs—well below the 13,200-lb Max Trailering (NHT) ceiling on standard 4WD trims.',
+      '<strong>Sierra 2500HD 6.6L Duramax &amp; MultiPro Tailgate:</strong> Always verify hitch clearance when opening the inner MultiPro tailgate with a ball mount installed, and check the RPO NHT / gooseneck prep code (Z6A) for fifth-wheel duty.'
+    ]
+  },
+  Ram: {
+    heading: 'Ram Coil-Spring Rear Suspension, Air Suspension & Powertrain Notes',
+    intro:
+      'Ram 1500 pickups stand out for their multi-link rear coil springs and optional 4-corner air suspension—delivering unmatched unladen ride comfort, but often carrying lower GVWR and rear-axle payload margins than leaf-sprung rivals.',
+    bullets: [
+      '<strong>3.92 vs. 3.21 Rear Axle Ratio:</strong> On Ram 1500 5.7L HEMI and 3.0L Hurricane models, choosing the 3.21 axle cuts maximum towing capacity by 2,500–3,000 lbs compared to the 3.92 axle.',
+      '<strong>Coil-Spring Squat &amp; WDH Tuning:</strong> Because Ram 1500 rear coils are softer than leaf springs, properly dialing in a Weight Distribution Hitch (or Timbren/Air Lift helpers) is critical above 600 lbs of tongue weight.',
+      '<strong>Ram 2500 6.7L Cummins Payload Caveat:</strong> Due to the heavy iron Cummins inline-6 engine and coil-spring rear axle (10,000-lb GVWR class), loaded Ram 2500 Laramie/Limited diesel trims often show only 1,950–2,300 lbs of door-jamb payload—check pin weight carefully before buying a heavy fifth-wheel.'
+    ]
+  },
+  Toyota: {
+    heading: 'Toyota Tow-Tech Packages, i-FORCE MAX Hybrid & Payload Notes',
+    intro:
+      'Toyota was the first automaker to adopt SAE J2807 across its entire truck and SUV lineup, meaning brochure tow numbers are conservatively tested—but loaded TRD Pro, Capstone, and Hybrid trims frequently hit payload limits early.',
+    bullets: [
+      '<strong>Tundra i-FORCE MAX Hybrid Battery Weight:</strong> The NiMH hybrid battery under the rear seat adds ~400 lbs of curb weight, reducing CrewMax 4WD Limited/Platinum/TRD Pro door-jamb payloads to ~1,350–1,550 lbs.',
+      '<strong>Tacoma &amp; 4Runner Midsize Tongue Limits:</strong> While properly equipped Tacomas pull 6,000–6,500 lbs, their 1,100–1,400 lb real-world payload caps most family camping trailers around 4,200–5,200 lbs loaded.',
+      '<strong>Sequoia (2023–2026) Standard Hybrid Architecture:</strong> Every third-generation Sequoia uses the i-FORCE MAX powertrain; verify rear cargo weight carefully alongside its 9,000+ lb brochure tow rating.'
+    ]
+  },
+  Jeep: {
+    heading: 'Jeep Gladiator Max Tow, Wrangler Wheelbase & Grand Cherokee Towing Notes',
+    intro:
+      'Jeep vehicles balance extreme off-road geometry against highway towing stability. Short wheelbases and soft articulation suspension make tongue-weight percentage and sway control critical.',
+    bullets: [
+      '<strong>Gladiator Max Tow Package (4.10 Axles):</strong> Required on Sport/Sport S trims to unlock the 7,650–7,700 lb rating via wider Dana 44 axles, heavy-duty cooling, and 4.10 gears—whereas Rubicon and Mojave trims sit lower due to off-road tires and softer springs.',
+      '<strong>Wrangler Unlimited 4-Door vs. 2-Door:</strong> The 2-door Wrangler is capped at 2,000 lbs due to its short wheelbase; 4-door Unlimited models rate 3,500 lbs (up to 5,000 lbs on 2024+ Rubicon full-float Dana 44 rear axle).',
+      '<strong>Grand Cherokee V6 vs. HEMI V8 &amp; 4xe:</strong> Factory Class IV Tow Prep (heavy-duty cooling + rear load-leveling shocks) is required to move from 3,500 lbs up to 6,200–7,200 lbs.'
+    ]
+  },
+  Nissan: {
+    heading: 'Nissan Titan XD Heavy-Half Architecture, Frontier & Armada Towing Notes',
+    intro:
+      'Nissan trucks and body-on-frame SUVs pair naturally aspirated V6/V8 powertrains with strong standard tow ratings, though high-elevation mountain grades require factoring ~3% atmospheric power loss per 1,000 ft.',
+    bullets: [
+      '<strong>Titan XD Commercial-Grade Frame:</strong> Bridging half-ton and 3/4-ton segments, the Titan XD offers an 8,800-lb GVWR and integrated gooseneck hitch prep for heavier tongue/pin loads.',
+      '<strong>Frontier 3.8L V6 (2022–2026):</strong> Naturally aspirated 310 HP V6 delivers reliable towing up to 6,720–7,150 lbs on 2WD King Cab configs, while loaded PRO-4X Crew Cab 4WD trims trade ~500 lbs of tow/payload for off-road hardware.',
+      '<strong>Armada Body-on-Frame Stability:</strong> Built on the global Patrol ladder frame with standard rear auto-leveling suspension, the Armada handles up to 8,500 lbs with strong highway composure.'
+    ]
+  },
+  Honda: {
+    heading: 'Honda Unibody AWD Cooling, Ridgeline & Pilot TrailSport Towing Notes',
+    intro:
+      'Honda Ridgeline, Pilot, and Passport models use a reinforced unibody chassis with i-VTM4 torque-vectoring AWD and a 3.5L V6—requiring factory ATF cooler hardware to achieve full 5,000-lb ratings.',
+    bullets: [
+      '<strong>5,000-lb AWD Ceiling &amp; 600-lb Tongue Limit:</strong> Always verify the factory transmission cooler and 7-pin wiring harness are installed; FWD trims without AWD cooling drop to 3,500 lbs.',
+      '<strong>No Weight Distribution Hitch (WDH) on Unibody:</strong> Honda generally advises against heavy tensioned WDH bars on unibody frames unless explicitly cleared in the owner manual—keep trailer weights under 4,200 lbs loaded for comfortable safety margins.'
+    ]
+  },
+  Dodge: {
+    heading: 'Dodge Durango Tow N Go, HEMI V8 & Unibody Axle Load Notes',
+    intro:
+      'The Dodge Durango is one of the highest-rated midsize unibody SUVs on the market when equipped with the 5.7L or 6.4L HEMI V8 and factory Trailer Tow Group IV.',
+    bullets: [
+      '<strong>Tow N Go &amp; Trailer Tow Group IV:</strong> Adds heavy-duty engine cooling, rear load-leveling Nivomat shocks, 220-amp alternator, integrated trailer brake controller, and Class IV receiver to reach 8,700 lbs on V8 trims.',
+      '<strong>3.6L Pentastar V6 vs. V8:</strong> V6 Durango trims cap at 6,200 lbs and lose noticeable climb speed on 6%+ mountain grades above 7,000 ft elevation.'
+    ]
+  },
+  Hyundai: {
+    heading: 'Hyundai Palisade, Santa Cruz & Unibody Trailer Brake Requirements',
+    intro:
+      'Hyundai crossovers and the Santa Cruz sport adventure vehicle rely on self-leveling rear suspension and factory 7-pin trailer pre-wiring to reach their 5,000-lb ratings.',
+    bullets: [
+      '<strong>Trailer Brakes Mandatory Above 1,650 lbs:</strong> Hyundai owner manuals strictly cap unbraked trailers at 1,650 lbs; a proportional brake controller and 7-pin harness are required for 3,500–5,000 lb campers.',
+      '<strong>Santa Cruz Turbo (2.5T) vs. Naturally Aspirated:</strong> Only the 2.5L Turbocharged AWD trims achieve the 5,000-lb tow rating; non-turbo trims cap at 3,500 lbs.'
+    ]
+  },
+  Kia: {
+    heading: 'Kia Telluride X-Pro, Sorento & Self-Leveling Rear Suspension Notes',
+    intro:
+      'Kia Telluride and Sorento SUVs share Hyundai unibody engineering and require factory tow mode + self-leveling rear shocks to safely pull pop-up campers, teardrops, and lightweight single-axle trailers.',
+    bullets: [
+      '<strong>Telluride X-Pro 5,500-lb Upgrade:</strong> Heavy-duty cooling and 18-inch all-terrain wheels boost the X-Pro to 5,500 lbs (vs. 5,000 lbs on standard Telluride trims), but watch third-row passenger weight against the ~1,350–1,480 lb payload ceiling.',
+      '<strong>Frontal Wind Area Limit:</strong> Unibody midsize SUVs struggle with tall 8-ft-wide box trailers above 60 MPH; choose low-profile or narrow-body campers under 20 feet.'
+    ]
+  },
+  Subaru: {
+    heading: 'Subaru Ascent, Outback Wilderness & CVT Transmission Cooling Notes',
+    intro:
+      'Subaru Symmetrical AWD vehicles use Lineartronic CVT transmissions that demand conservative tongue-weight ratios (10%–12%) and electric trailer brakes for mountain towing.',
+    bullets: [
+      '<strong>Ascent 5,000-lb vs. Base 2,000-lb Rating:</strong> Base Ascent trims lack the upgraded CVT fluid cooler and cap at 2,000 lbs; Premium, Onyx, Limited, and Touring trims unlock 5,000 lbs with a 500-lb max tongue weight.',
+      '<strong>Outback Wilderness &amp; 2.4L Turbo (XT):</strong> The turbocharged boxer engine maintains strong power at high Rockies elevations, unlocking 3,500 lbs vs. 2,700 lbs on naturally aspirated 2.5L trims.'
+    ]
+  },
+  Rivian: {
+    heading: 'Rivian R1T & R1S Electric Towing, Battery Range Loss & Air Suspension Notes',
+    intro:
+      'Rivian quad-motor and dual-motor electric trucks offer instant torque and automatic self-leveling air suspension, making towing effortless—while aerodynamics dictate real-world highway range.',
+    bullets: [
+      '<strong>50%–60% Aerodynamic Range Reduction:</strong> Pulling a box-shaped travel trailer at 65 MPH typically drops highway range from 300+ miles down to 115–155 miles; plan DC fast-charging stops with pull-through stalls.',
+      '<strong>Instant Regenerative Braking Control:</strong> Rivian built-in trailer brake controller pairs with regen braking on steep mountain descents, reducing brake fade compared to gas trucks.'
+    ]
+  },
+  Tesla: {
+    heading: 'Tesla Cybertruck, Model X Electric Towing & Aerodynamic Efficiency Notes',
+    intro:
+      'Tesla Cybertruck and Model X deliver massive instant torque and air-suspension leveling, with towing endurance governed primarily by trailer frontal drag rather than trailer weight.',
+    bullets: [
+      '<strong>Cybertruck 11,000-lb Class IV Receiver:</strong> Features integrated trailer brake control, blind-spot camera overlays, and rear-wheel steering for tight campsite backing.',
+      '<strong>Model X 5,000-lb Rim &amp; Tire Rule:</strong> Achieving the full 5,000-lb rating on Model X requires factory 20-inch wheels (22-inch wheels lower the official rating to 3,500 lbs).'
+    ]
+  }
+};
+
 function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
   const brands = [...new Set(vehicles.map((v) => v.brand))];
 
@@ -1268,6 +1424,7 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
     const lowestPayload = [...brandVehicles].sort((a, b) => a.maxPayloadLbs - b.maxPayloadLbs)[0];
 
     const uniqueModels = [...new Set(brandVehicles.map((v) => v.model))];
+    const uniqueYears = [...new Set(brandVehicles.map((v) => v.year))].sort((a, b) => b - a);
     const uniqueCategories = [...new Set(brandVehicles.map((v) => v.category))];
     const avgTow = Math.round(brandVehicles.reduce((acc, v) => acc + v.maxTowLbs, 0) / brandVehicles.length);
     const avgPayload = Math.round(brandVehicles.reduce((acc, v) => acc + v.maxPayloadLbs, 0) / brandVehicles.length);
@@ -1276,6 +1433,13 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
     );
     const payloadGapLbs = Math.max(0, avgTow - avgRealCamper);
     const highestTowRealCamper = calcRealWorldMaxTrailer(highestTow, 550, 0.13);
+    const brandGuide = BRAND_ENGINEERING_GUIDES[brand] || {
+      heading: `${brand} OEM Towing Packages & Payload Engineering Notes`,
+      intro: `Factory ${brand} towing capacities depend on axle ratio, cooling packages, and curb weight.`,
+      bullets: [
+        `Always check the yellow driver-side door-jamb Tire and Loading Information sticker on your exact ${brand} VIN before towing.`
+      ]
+    };
 
     // Group distinct model families for editorial engineering breakdown
     const modelSummaries = uniqueModels.map((m) => {
@@ -1298,6 +1462,23 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
     const brandComparisons = comparisonPairs
       .filter((p) => p.a.brand === brand || p.b.brand === brand)
       .slice(0, 12);
+
+    const brandFaqs = [
+      {
+        q: `What is the highest towing capacity for a ${brand} truck or SUV?`,
+        a: `The highest SAE J2807 towing capacity in our 2015–2026 ${brand} database is ${fmt.format(highestTow.maxTowLbs)} lbs on the ${highestTow.year} ${brand} ${highestTow.model} (${highestTow.trim}), which carries a ${fmt.format(highestTow.maxPayloadLbs)} lb payload rating (${fmt.format(highestTowRealCamper)} lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware).`
+      },
+      {
+        q: `Which ${brand} model has the highest payload capacity for camper tongue weight?`,
+        a: `The ${highestPayload.year} ${brand} ${highestPayload.model} (${highestPayload.trim}) leads ${brand} payload capacity at ${fmt.format(highestPayload.maxPayloadLbs)} lbs (GVWR: ${fmt.format(highestPayload.gvwrLbs)} lbs). Across all ${brandVehicles.length} tested ${brand} trims (${uniqueModels.join(', ')}), payload averages ${fmt.format(avgPayload)} lbs, ranging from ${fmt.format(lowestPayload.maxPayloadLbs)} lbs to ${fmt.format(highestPayload.maxPayloadLbs)} lbs.`
+      },
+      {
+        q: `Why is my ${brand} door-jamb payload lower than the brochure chart?`,
+        a: `Factory ${brand} payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs.`
+      }
+    ];
+
+    const defaultMatcherTrailer = Math.min(Math.max(3500, Math.round(avgRealCamper / 500) * 500), highestTow.maxTowLbs);
 
     const mainContent = `
       <article id="hero-panel" class="panel isolated-widget">
@@ -1334,7 +1515,53 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         </div>
       </article>
 
+      <section class="panel isolated-widget" id="brand-matcher" data-brand="${brand}">
+        <h2>Interactive ${brand} Trailer &amp; Payload Matcher</h2>
+        <p class="subtitle">Dial in your loaded camper weight and cab passengers below to instantly test which ${brand} trucks and SUVs pass both towing AND payload limits:</p>
+        <div class="calc-grid">
+          <div class="control-group">
+            <div class="control-header">
+              <label for="bm-trailer">Target Loaded Trailer (13% Tongue)</label>
+              <span id="bm-trailer-val" class="control-readout">${fmt.format(defaultMatcherTrailer)} lbs</span>
+            </div>
+            <input type="range" id="bm-trailer" min="2000" max="${Math.max(10000, Math.min(25000, highestTow.maxTowLbs))}" step="250" value="${defaultMatcherTrailer}">
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="bm-cab">Cab Passengers &amp; Cargo</label>
+              <span id="bm-cab-val" class="control-readout">500 lbs (+85 lb WDH)</span>
+            </div>
+            <input type="range" id="bm-cab" min="150" max="1200" step="50" value="500">
+          </div>
+          <div class="control-group">
+            <label for="bm-model" style="font-weight:700;font-size:0.84rem;display:block;margin-block-end:0.35rem;">Filter ${brand} Model Line</label>
+            <select id="bm-model" style="inline-size:100%;min-block-size:38px;padding:0.35rem 0.5rem;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);">
+              <option value="">All ${brand} Models (${uniqueModels.length})</option>
+              ${uniqueModels.map((m) => `<option value="${m}">${brand} ${m}</option>`).join('')}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="bm-year" style="font-weight:700;font-size:0.84rem;display:block;margin-block-end:0.35rem;">Filter Model Year</label>
+            <select id="bm-year" style="inline-size:100%;min-block-size:38px;padding:0.35rem 0.5rem;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);">
+              <option value="">All Years (2015–2026)</option>
+              ${uniqueYears.map((y) => `<option value="${y}">${y}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="verdict-banner" data-status="safe" role="status" aria-live="polite" style="margin-block-start:0.85rem;margin-block-end:0;">
+          <p id="bm-summary" style="margin:0;font-size:0.88rem;">Adjust sliders above to test all ${brandVehicles.length} ${brand} configurations live.</p>
+        </div>
+      </section>
+
       ${renderAdUnit('midtool', 'brand-mid-ad')}
+
+      <section class="panel">
+        <h2>${brandGuide.heading}</h2>
+        <p>${brandGuide.intro}</p>
+        <ul>
+          ${brandGuide.bullets.map((b) => `<li>${b}</li>`).join('\n          ')}
+        </ul>
+      </section>
 
       <section class="panel">
         <h2>${brand} Model-Line Breakdown: Brochure Tow vs. Door-Jamb Payload Limits</h2>
@@ -1347,14 +1574,13 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
             )
             .join('\n          ')}
         </ul>
-        <p style="margin-block-end:0;font-size:0.88rem;color:var(--text-muted);"><strong>Dealership Lot Inspection Rule for ${brand} Buyers:</strong> Higher luxury and off-road trims (panoramic sunroofs, power running boards, skid plates, 4WD transfer cases, and hybrid/diesel powertrains) add 300–650 lbs of curb weight, reducing your yellow door-jamb payload sticker pound-for-pound. Click any ${brand} configuration below to enter your exact VIN door-jamb payload number.</p>
       </section>
 
       <section class="panel">
         <h2>Sortable ${brand} Towing &amp; Payload Specification Table (2015–2026)</h2>
         <p id="table-sort-status" role="status" class="visually-hidden"></p>
         <div tabindex="0" role="region" aria-labelledby="brand-table-caption" class="table-wrapper">
-          <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';">
+          <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';--label-7:'Live Verdict';">
             <caption id="brand-table-caption">${brand} Lineup Sorted by Model Year &amp; Towing Capacity</caption>
             <thead>
               <tr>
@@ -1374,19 +1600,22 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
                 <th scope="col" data-type="number">
                   <button type="button" commandfor="brand-spec-table" command="--sort">GVWR <span class="sort-icon" aria-hidden="true"></span></button>
                 </th>
+                <th scope="col">Live Verdict</th>
               </tr>
             </thead>
             <tbody>
               ${brandVehicles
                 .map((v) => {
                   const realMax = calcRealWorldMaxTrailer(v, 550, 0.13);
-                  return `<tr>
+                  const initPass = v.maxTowLbs >= defaultMatcherTrailer && v.maxPayloadLbs >= 585 + Math.round(defaultMatcherTrailer * 0.13);
+                  return `<tr data-model="${v.model}" data-year="${v.year}" data-tow="${v.maxTowLbs}" data-payload="${v.maxPayloadLbs}">
                     <th scope="row"><a href="/towing/${v.slug}/">${v.year} ${v.brand} ${v.model} — ${v.trim}</a></th>
                     <td data-value="${v.year}">${v.year}</td>
                     <td data-value="${v.maxTowLbs}"><strong>${fmt.format(v.maxTowLbs)} lbs</strong></td>
                     <td data-value="${v.maxPayloadLbs}">${fmt.format(v.maxPayloadLbs)} lbs</td>
                     <td data-value="${realMax}">${fmt.format(realMax)} lbs</td>
                     <td data-value="${v.gvwrLbs}">${fmt.format(v.gvwrLbs)} lbs</td>
+                    <td class="bm-status-cell"><span class="badge ${initPass ? 'badge-safe' : 'badge-danger'}">${initPass ? 'SAFE' : 'OVER LIMIT'}</span></td>
                   </tr>`;
                 })
                 .join('')}
@@ -1413,6 +1642,20 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
       </section>`
           : ''
       }
+
+      <section class="panel deferred-section">
+        <h2>Frequently Asked Questions: ${brand} Towing &amp; Payload</h2>
+        <div style="display:grid;gap:0.75rem;">
+          ${brandFaqs
+            .map(
+              (faq) => `<div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">${faq.q}</h3>
+            <p style="margin:0;font-size:0.88rem;">${faq.a}</p>
+          </div>`
+            )
+            .join('\n          ')}
+        </div>
+      </section>
     `;
 
     const brandSchemas = [
@@ -1422,7 +1665,7 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         name: `${brand} Towing Capacity, Payload & GVWR Chart (2015–2026 SAE J2807 Specifications)`,
         description: `Complete 2015–2026 ${brand} towing capacity, payload limit, GVWR, GCWR, and real-world travel trailer tongue-weight compatibility dataset across ${brandVehicles.length} configurations (${uniqueModels.join(', ')}).`,
         url: `${SITE_URL}/brands/${bSlug}/`,
-        dateModified: '2026-12-12',
+        dateModified: '2026-12-17',
         isAccessibleForFree: true,
         license: 'https://creativecommons.org/licenses/by/4.0/',
         creator: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
@@ -1430,32 +1673,11 @@ function buildBrandPages(comparisonPairs, sitemapUrls, totalPagesCount) {
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `What is the highest towing capacity for a ${brand} truck or SUV?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `The highest SAE J2807 towing capacity in our 2015–2026 ${brand} database is ${fmt.format(highestTow.maxTowLbs)} lbs on the ${highestTow.year} ${brand} ${highestTow.model} (${highestTow.trim}), which carries a ${fmt.format(highestTow.maxPayloadLbs)} lb payload rating (${fmt.format(highestTowRealCamper)} lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware).`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: `Which ${brand} model has the highest payload capacity for camper tongue weight?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `The ${highestPayload.year} ${brand} ${highestPayload.model} (${highestPayload.trim}) leads ${brand} payload capacity at ${fmt.format(highestPayload.maxPayloadLbs)} lbs (GVWR: ${fmt.format(highestPayload.gvwrLbs)} lbs). Across all ${brandVehicles.length} tested ${brand} trims (${uniqueModels.join(', ')}), payload averages ${fmt.format(avgPayload)} lbs, ranging from ${fmt.format(lowestPayload.maxPayloadLbs)} lbs to ${fmt.format(highestPayload.maxPayloadLbs)} lbs.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: `Why is my ${brand} door-jamb payload lower than the brochure chart?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Factory ${brand} payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs.`
-            }
-          }
-        ]
+        mainEntity: brandFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a }
+        }))
       }
     ];
 
@@ -1622,6 +1844,19 @@ function buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount) {
             .join('')}
         </div>
       </section>
+      <section class="panel deferred-section">
+        <h2>Frequently Asked Questions: ${year} Truck &amp; SUV Towing</h2>
+        <div style="display:grid;gap:0.75rem;">
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Which ${year} pickup truck has the highest towing capacity?</h3>
+            <p style="margin:0;font-size:0.88rem;">Among ${yearVehicles.length} tested ${year} configurations, the <strong>${topTow.year} ${topTow.brand} ${topTow.model} (${topTow.trim})</strong> leads maximum SAE J2807 towing capacity at <strong>${fmt.format(topTow.maxTowLbs)} lbs</strong> (${fmt.format(topTow.torqueLbFt)} lb-ft torque, ${fmt.format(topTow.gvwrLbs)} lbs GVWR).</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Which ${year} truck or SUV has the highest payload rating?</h3>
+            <p style="margin:0;font-size:0.88rem;">The <strong>${topPayload.year} ${topPayload.brand} ${topPayload.model} (${topPayload.trim})</strong> leads ${year} payload capacity at <strong>${fmt.format(topPayload.maxPayloadLbs)} lbs</strong>. Across all ${yearVehicles.length} ${year} models, average payload is ${fmt.format(yearAvgPayload)} lbs, supporting an average real-world camper weight of ${fmt.format(yearAvgCamper)} lbs.</p>
+          </div>
+        </div>
+      </section>
     `;
 
     const yearSchemas = [
@@ -1631,7 +1866,7 @@ function buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         name: `${year} Truck & SUV Towing Capacity, Payload & GVWR Chart (${yearVehicles.length} Trims)`,
         description: `Complete ${year} model-year SAE J2807 towing capacity, payload limit, GVWR, torque, and real-world travel trailer compatibility chart across ${yearVehicles.length} pickups and SUVs.`,
         url: `${SITE_URL}/years/${year}/`,
-        dateModified: '2026-12-12',
+        dateModified: '2026-12-17',
         isAccessibleForFree: true,
         license: 'https://creativecommons.org/licenses/by/4.0/',
         creator: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
@@ -1928,7 +2163,7 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
   const uniqueSitemapUrls = [...new Set(sitemapUrls)];
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-12-12</lastmod></url>`).join('\n')}
+${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-12-17</lastmod></url>`).join('\n')}
 </urlset>`;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 

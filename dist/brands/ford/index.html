@@ -13,13 +13,13 @@
   <meta property="og:description" content="Brochure tow ratings vs real payload-capped camper limits across all 107 Ford trucks & SUVs (F-350 Super Duty, F-250 Super Duty, F-150, F-150 Lightning). Max tow up to 32,900 lbs →">
   <meta property="og:url" content="https://townmatrix.com/brands/ford/">
   <meta property="og:type" content="website">
-  <meta property="article:modified_time" content="2026-12-12">
+  <meta property="article:modified_time" content="2026-12-17">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="https://townmatrix.com/brands/ford/">
   <link rel="stylesheet" href="/assets/styles.4d31c0cb.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"Ford Towing Specs","item":"https://townmatrix.com/brands/ford/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Ford Towing Capacity, Payload & GVWR Chart (2015–2026 SAE J2807 Specifications)","description":"Complete 2015–2026 Ford towing capacity, payload limit, GVWR, GCWR, and real-world travel trailer tongue-weight compatibility dataset across 107 configurations (F-350 Super Duty, F-250 Super Duty, F-150, F-150 Lightning, Expedition, Ranger, Explorer, Maverick).","url":"https://townmatrix.com/brands/ford/","dateModified":"2026-12-12","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Ford Towing Capacity, Payload & GVWR Chart (2015–2026 SAE J2807 Specifications)","description":"Complete 2015–2026 Ford towing capacity, payload limit, GVWR, GCWR, and real-world travel trailer tongue-weight compatibility dataset across 107 configurations (F-350 Super Duty, F-250 Super Duty, F-150, F-150 Lightning, Expedition, Ranger, Explorer, Maverick).","url":"https://townmatrix.com/brands/ford/","dateModified":"2026-12-17","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the highest towing capacity for a Ford truck or SUV?","acceptedAnswer":{"@type":"Answer","text":"The highest SAE J2807 towing capacity in our 2015–2026 Ford database is 32,900 lbs on the 2026 Ford F-350 Super Duty (Crew Cab DRW 6.7L High-Output Diesel 4WD), which carries a 6,210 lb payload rating (32,900 lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware)."}},{"@type":"Question","name":"Which Ford model has the highest payload capacity for camper tongue weight?","acceptedAnswer":{"@type":"Answer","text":"The 2026 Ford F-350 Super Duty (Crew Cab DRW 6.7L High-Output Diesel 4WD) leads Ford payload capacity at 6,210 lbs (GVWR: 14,000 lbs). Across all 107 tested Ford trims (F-350 Super Duty, F-250 Super Duty, F-150, F-150 Lightning, Expedition, Ranger, Explorer, Maverick), payload averages 2,576 lbs, ranging from 1,410 lbs to 6,210 lbs."}},{"@type":"Question","name":"Why is my Ford door-jamb payload lower than the brochure chart?","acceptedAnswer":{"@type":"Answer","text":"Factory Ford payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs."}}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"matrix-prefetch","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sitemap.xml"}}]},"eagerness":"moderate"}],"prerender":[{"tag":"matrix-prerender","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sitemap.xml"}}]},"eagerness":"conservative"}]}</script>
 </head>
@@ -72,7 +72,7 @@
       <article id="hero-panel" class="panel isolated-widget">
         <span class="brand-badge">MANUFACTURER TOWING &amp; PAYLOAD DIRECTORY (2015–2026)</span>
         <h1>Ford Towing Capacity, Payload &amp; GVWR Chart (107 Model-Year Trims)</h1>
-        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-12">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>
+        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>
         <p class="subtitle">Compare verified SAE J2807 towing ratings, yellow door-jamb payload capacities, GVWR/GCWR ceilings, and real-world travel trailer limits across all 8 Ford model lines (F-350 Super Duty, F-250 Super Duty, F-150, F-150 Lightning, Expedition, Ranger, Explorer, Maverick) from 2015 to 2026.</p>
 
         <div class="snippet-box">
@@ -104,7 +104,55 @@
         </div>
       </article>
 
+      <section class="panel isolated-widget" id="brand-matcher" data-brand="Ford">
+        <h2>Interactive Ford Trailer &amp; Payload Matcher</h2>
+        <p class="subtitle">Dial in your loaded camper weight and cab passengers below to instantly test which Ford trucks and SUVs pass both towing AND payload limits:</p>
+        <div class="calc-grid">
+          <div class="control-group">
+            <div class="control-header">
+              <label for="bm-trailer">Target Loaded Trailer (13% Tongue)</label>
+              <span id="bm-trailer-val" class="control-readout">13,000 lbs</span>
+            </div>
+            <input type="range" id="bm-trailer" min="2000" max="25000" step="250" value="13000">
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="bm-cab">Cab Passengers &amp; Cargo</label>
+              <span id="bm-cab-val" class="control-readout">500 lbs (+85 lb WDH)</span>
+            </div>
+            <input type="range" id="bm-cab" min="150" max="1200" step="50" value="500">
+          </div>
+          <div class="control-group">
+            <label for="bm-model" style="font-weight:700;font-size:0.84rem;display:block;margin-block-end:0.35rem;">Filter Ford Model Line</label>
+            <select id="bm-model" style="inline-size:100%;min-block-size:38px;padding:0.35rem 0.5rem;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);">
+              <option value="">All Ford Models (8)</option>
+              <option value="F-350 Super Duty">Ford F-350 Super Duty</option><option value="F-250 Super Duty">Ford F-250 Super Duty</option><option value="F-150">Ford F-150</option><option value="F-150 Lightning">Ford F-150 Lightning</option><option value="Expedition">Ford Expedition</option><option value="Ranger">Ford Ranger</option><option value="Explorer">Ford Explorer</option><option value="Maverick">Ford Maverick</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="bm-year" style="font-weight:700;font-size:0.84rem;display:block;margin-block-end:0.35rem;">Filter Model Year</label>
+            <select id="bm-year" style="inline-size:100%;min-block-size:38px;padding:0.35rem 0.5rem;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);">
+              <option value="">All Years (2015–2026)</option>
+              <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option>
+            </select>
+          </div>
+        </div>
+        <div class="verdict-banner" data-status="safe" role="status" aria-live="polite" style="margin-block-start:0.85rem;margin-block-end:0;">
+          <p id="bm-summary" style="margin:0;font-size:0.88rem;">Adjust sliders above to test all 107 Ford configurations live.</p>
+        </div>
+      </section>
+
       <div class="ad-slot ad-slot-midtool" data-ad-slot="brand-mid-ad" aria-hidden="true"></div>
+
+      <section class="panel">
+        <h2>Ford OEM Towing Packages (53A / 53C), HDPP & Powertrain Engineering Notes</h2>
+        <p>Ford F-Series and Expedition towing capacities depend heavily on factory tow packages, rear axle gearing, and cab/bed configuration. Checking the axle code on the driver-door Federal Certification Label is mandatory before hooking up a heavy camper.</p>
+        <ul>
+          <li><strong>Max Trailer Tow Package (53C) vs. Standard Tow (53A):</strong> On F-150 models, 53C adds an upgraded rear bumper, 36-gallon tank, 3.55/3.73 electronic locking rear axle, and heavier-duty rear springs required to hit 13,500–14,000 lbs.</li>
+          <li><strong>PowerBoost Hybrid Payload Trade-Off:</strong> The 3.5L PowerBoost Full Hybrid F-150 adds ~550 lbs of battery and electric motor hardware, often bringing Platinum/Limited Crew Cab door-jamb payload down to 1,350–1,550 lbs despite a 11,200–12,700 lb brochure tow rating.</li>
+          <li><strong>Super Duty F-250 10,000-lb GVWR Package:</strong> Many F-250 6.7L Power Stroke Diesels are derated to a 10,000-lb GVWR for registration classes, capping legal payload around ~2,100–2,400 lbs; upgrading to the High-Capacity Axle Upgrade or an F-350 unlocks 3,500+ lbs for fifth-wheel pin weight.</li>
+        </ul>
+      </section>
 
       <section class="panel">
         <h2>Ford Model-Line Breakdown: Brochure Tow vs. Door-Jamb Payload Limits</h2>
@@ -119,14 +167,13 @@
           <li><strong>Ford Explorer (Midsize SUV — 7 Trims Tested):</strong> Rated up to <strong>5,600 lbs</strong> max tow and <strong>1,410 lbs</strong> peak payload. Latest benchmark: <a href="/towing/2026-ford-explorer-30l-ecoboost-4wd/">2026 Ford Explorer (3.0L EcoBoost V6 4WD)</a> (real payload-capped camper ceiling: <strong>5,600 lbs</strong> with 550 lbs cab/hitch load).</li>
           <li><strong>Ford Maverick (Midsize Truck — 5 Trims Tested):</strong> Rated up to <strong>4,000 lbs</strong> max tow and <strong>1,500 lbs</strong> peak payload. Latest benchmark: <a href="/towing/2026-ford-maverick-20l-ecoboost-4k-tow/">2026 Ford Maverick (SuperCrew 2.0L EcoBoost AWD (4K Tow Pkg))</a> (real payload-capped camper ceiling: <strong>4,000 lbs</strong> with 550 lbs cab/hitch load).</li>
         </ul>
-        <p style="margin-block-end:0;font-size:0.88rem;color:var(--text-muted);"><strong>Dealership Lot Inspection Rule for Ford Buyers:</strong> Higher luxury and off-road trims (panoramic sunroofs, power running boards, skid plates, 4WD transfer cases, and hybrid/diesel powertrains) add 300–650 lbs of curb weight, reducing your yellow door-jamb payload sticker pound-for-pound. Click any Ford configuration below to enter your exact VIN door-jamb payload number.</p>
       </section>
 
       <section class="panel">
         <h2>Sortable Ford Towing &amp; Payload Specification Table (2015–2026)</h2>
         <p id="table-sort-status" role="status" class="visually-hidden"></p>
         <div tabindex="0" role="region" aria-labelledby="brand-table-caption" class="table-wrapper">
-          <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';">
+          <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';--label-7:'Live Verdict';">
             <caption id="brand-table-caption">Ford Lineup Sorted by Model Year &amp; Towing Capacity</caption>
             <thead>
               <tr>
@@ -146,758 +193,866 @@
                 <th scope="col" data-type="number">
                   <button type="button" commandfor="brand-spec-table" command="--sort">GVWR <span class="sort-icon" aria-hidden="true"></span></button>
                 </th>
+                <th scope="col">Live Verdict</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr data-model="F-350 Super Duty" data-year="2026" data-tow="32900" data-payload="6210">
                     <th scope="row"><a href="/towing/2026-ford-f350-67l-high-output-drw/">2026 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="32900"><strong>32,900 lbs</strong></td>
                     <td data-value="6210">6,210 lbs</td>
                     <td data-value="32900">32,900 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2026" data-tow="22000" data-payload="3470">
                     <th scope="row"><a href="/towing/2026-ford-f250-67l-powerstroke-diesel/">2026 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="22000"><strong>22,000 lbs</strong></td>
                     <td data-value="3470">3,470 lbs</td>
                     <td data-value="22000">22,000 lbs</td>
                     <td data-value="10800">10,800 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2026" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2026-ford-f250-73l-godzilla-v8/">2026 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2026" data-tow="13500" data-payload="2445">
                     <th scope="row"><a href="/towing/2026-ford-f150-35l-ecoboost-4wd/">2026 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="13500"><strong>13,500 lbs</strong></td>
                     <td data-value="2445">2,445 lbs</td>
                     <td data-value="13500">13,500 lbs</td>
                     <td data-value="7100">7,100 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2026" data-tow="12900" data-payload="2230">
                     <th scope="row"><a href="/towing/2026-ford-f150-50l-v8-4wd/">2026 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="12900"><strong>12,900 lbs</strong></td>
                     <td data-value="2230">2,230 lbs</td>
                     <td data-value="12900">12,900 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2026" data-tow="11200" data-payload="1750">
                     <th scope="row"><a href="/towing/2026-ford-f150-powerboost-hybrid-4wd/">2026 Ford F-150 — SuperCrew 3.5L PowerBoost Hybrid 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="11200"><strong>11,200 lbs</strong></td>
                     <td data-value="1750">1,750 lbs</td>
                     <td data-value="9230">9,230 lbs</td>
                     <td data-value="7350">7,350 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150 Lightning" data-year="2026" data-tow="10000" data-payload="1952">
                     <th scope="row"><a href="/towing/2026-ford-f150-lightning-extended-range/">2026 Ford F-150 Lightning — Extended Range Dual-Motor AWD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="10000"><strong>10,000 lbs</strong></td>
                     <td data-value="1952">1,952 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
                     <td data-value="8550">8,550 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2026" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2026-ford-expedition-35l-ecoboost-hd-tow/">2026 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2026" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2026-ford-f150-27l-ecoboost-4wd/">2026 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2026" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2026-ford-ranger-23l-ecoboost-4wd/">2026 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2026" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2026-ford-explorer-30l-ecoboost-4wd/">2026 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Maverick" data-year="2026" data-tow="4000" data-payload="1500">
                     <th scope="row"><a href="/towing/2026-ford-maverick-20l-ecoboost-4k-tow/">2026 Ford Maverick — SuperCrew 2.0L EcoBoost AWD (4K Tow Pkg)</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="4000"><strong>4,000 lbs</strong></td>
                     <td data-value="1500">1,500 lbs</td>
                     <td data-value="4000">4,000 lbs</td>
                     <td data-value="5205">5,205 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2025" data-tow="32900" data-payload="6210">
                     <th scope="row"><a href="/towing/2025-ford-f350-67l-high-output-drw/">2025 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="32900"><strong>32,900 lbs</strong></td>
                     <td data-value="6210">6,210 lbs</td>
                     <td data-value="32900">32,900 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2025" data-tow="22000" data-payload="3470">
                     <th scope="row"><a href="/towing/2025-ford-f250-67l-powerstroke-diesel/">2025 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="22000"><strong>22,000 lbs</strong></td>
                     <td data-value="3470">3,470 lbs</td>
                     <td data-value="22000">22,000 lbs</td>
                     <td data-value="10800">10,800 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2025" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2025-ford-f250-73l-godzilla-v8/">2025 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2025" data-tow="13500" data-payload="2445">
                     <th scope="row"><a href="/towing/2025-ford-f150-35l-ecoboost-4wd/">2025 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="13500"><strong>13,500 lbs</strong></td>
                     <td data-value="2445">2,445 lbs</td>
                     <td data-value="13500">13,500 lbs</td>
                     <td data-value="7100">7,100 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2025" data-tow="12900" data-payload="2230">
                     <th scope="row"><a href="/towing/2025-ford-f150-50l-v8-4wd/">2025 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="12900"><strong>12,900 lbs</strong></td>
                     <td data-value="2230">2,230 lbs</td>
                     <td data-value="12900">12,900 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2025" data-tow="11200" data-payload="1750">
                     <th scope="row"><a href="/towing/2025-ford-f150-powerboost-hybrid-4wd/">2025 Ford F-150 — SuperCrew 3.5L PowerBoost Hybrid 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="11200"><strong>11,200 lbs</strong></td>
                     <td data-value="1750">1,750 lbs</td>
                     <td data-value="9230">9,230 lbs</td>
                     <td data-value="7350">7,350 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150 Lightning" data-year="2025" data-tow="10000" data-payload="1952">
                     <th scope="row"><a href="/towing/2025-ford-f150-lightning-extended-range/">2025 Ford F-150 Lightning — Extended Range Dual-Motor AWD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="10000"><strong>10,000 lbs</strong></td>
                     <td data-value="1952">1,952 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
                     <td data-value="8550">8,550 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2025" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2025-ford-expedition-35l-ecoboost-hd-tow/">2025 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2025" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2025-ford-f150-27l-ecoboost-4wd/">2025 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2025" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2025-ford-ranger-23l-ecoboost-4wd/">2025 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2025" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2025-ford-explorer-30l-ecoboost-4wd/">2025 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Maverick" data-year="2025" data-tow="4000" data-payload="1500">
                     <th scope="row"><a href="/towing/2025-ford-maverick-20l-ecoboost-4k-tow/">2025 Ford Maverick — SuperCrew 2.0L EcoBoost AWD (4K Tow Pkg)</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="4000"><strong>4,000 lbs</strong></td>
                     <td data-value="1500">1,500 lbs</td>
                     <td data-value="4000">4,000 lbs</td>
                     <td data-value="5205">5,205 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2024" data-tow="32900" data-payload="6210">
                     <th scope="row"><a href="/towing/2024-ford-f350-67l-high-output-drw/">2024 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="32900"><strong>32,900 lbs</strong></td>
                     <td data-value="6210">6,210 lbs</td>
                     <td data-value="32900">32,900 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2024" data-tow="22000" data-payload="3470">
                     <th scope="row"><a href="/towing/2024-ford-f250-67l-powerstroke-diesel/">2024 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="22000"><strong>22,000 lbs</strong></td>
                     <td data-value="3470">3,470 lbs</td>
                     <td data-value="22000">22,000 lbs</td>
                     <td data-value="10800">10,800 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2024" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2024-ford-f250-73l-godzilla-v8/">2024 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2024" data-tow="13500" data-payload="2445">
                     <th scope="row"><a href="/towing/2024-ford-f150-35l-ecoboost-4wd/">2024 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="13500"><strong>13,500 lbs</strong></td>
                     <td data-value="2445">2,445 lbs</td>
                     <td data-value="13500">13,500 lbs</td>
                     <td data-value="7100">7,100 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2024" data-tow="12900" data-payload="2230">
                     <th scope="row"><a href="/towing/2024-ford-f150-50l-v8-4wd/">2024 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="12900"><strong>12,900 lbs</strong></td>
                     <td data-value="2230">2,230 lbs</td>
                     <td data-value="12900">12,900 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2024" data-tow="11200" data-payload="1750">
                     <th scope="row"><a href="/towing/2024-ford-f150-powerboost-hybrid-4wd/">2024 Ford F-150 — SuperCrew 3.5L PowerBoost Hybrid 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="11200"><strong>11,200 lbs</strong></td>
                     <td data-value="1750">1,750 lbs</td>
                     <td data-value="9230">9,230 lbs</td>
                     <td data-value="7350">7,350 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150 Lightning" data-year="2024" data-tow="10000" data-payload="1952">
                     <th scope="row"><a href="/towing/2024-ford-f150-lightning-extended-range/">2024 Ford F-150 Lightning — Extended Range Dual-Motor AWD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="10000"><strong>10,000 lbs</strong></td>
                     <td data-value="1952">1,952 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
                     <td data-value="8550">8,550 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2024" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2024-ford-expedition-35l-ecoboost-hd-tow/">2024 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2024" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2024-ford-f150-27l-ecoboost-4wd/">2024 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2024" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2024-ford-ranger-23l-ecoboost-4wd/">2024 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2024" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2024-ford-explorer-30l-ecoboost-4wd/">2024 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Maverick" data-year="2024" data-tow="4000" data-payload="1500">
                     <th scope="row"><a href="/towing/2024-ford-maverick-20l-ecoboost-4k-tow/">2024 Ford Maverick — SuperCrew 2.0L EcoBoost AWD (4K Tow Pkg)</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="4000"><strong>4,000 lbs</strong></td>
                     <td data-value="1500">1,500 lbs</td>
                     <td data-value="4000">4,000 lbs</td>
                     <td data-value="5205">5,205 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2023" data-tow="32900" data-payload="6210">
                     <th scope="row"><a href="/towing/2023-ford-f350-67l-high-output-drw/">2023 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="32900"><strong>32,900 lbs</strong></td>
                     <td data-value="6210">6,210 lbs</td>
                     <td data-value="32900">32,900 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2023" data-tow="22000" data-payload="3470">
                     <th scope="row"><a href="/towing/2023-ford-f250-67l-powerstroke-diesel/">2023 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="22000"><strong>22,000 lbs</strong></td>
                     <td data-value="3470">3,470 lbs</td>
                     <td data-value="22000">22,000 lbs</td>
                     <td data-value="10800">10,800 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2023" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2023-ford-f250-73l-godzilla-v8/">2023 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2023" data-tow="13500" data-payload="2445">
                     <th scope="row"><a href="/towing/2023-ford-f150-35l-ecoboost-4wd/">2023 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="13500"><strong>13,500 lbs</strong></td>
                     <td data-value="2445">2,445 lbs</td>
                     <td data-value="13500">13,500 lbs</td>
                     <td data-value="7100">7,100 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2023" data-tow="12900" data-payload="2230">
                     <th scope="row"><a href="/towing/2023-ford-f150-50l-v8-4wd/">2023 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="12900"><strong>12,900 lbs</strong></td>
                     <td data-value="2230">2,230 lbs</td>
                     <td data-value="12900">12,900 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2023" data-tow="12400" data-payload="1810">
                     <th scope="row"><a href="/towing/2023-ford-f150-powerboost-hybrid-4wd/">2023 Ford F-150 — SuperCrew 3.5L PowerBoost Hybrid 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="12400"><strong>12,400 lbs</strong></td>
                     <td data-value="1810">1,810 lbs</td>
                     <td data-value="9692">9,692 lbs</td>
                     <td data-value="7350">7,350 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150 Lightning" data-year="2023" data-tow="10000" data-payload="1952">
                     <th scope="row"><a href="/towing/2023-ford-f150-lightning-extended-range/">2023 Ford F-150 Lightning — Extended Range Dual-Motor AWD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="10000"><strong>10,000 lbs</strong></td>
                     <td data-value="1952">1,952 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
                     <td data-value="8550">8,550 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2023" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2023-ford-expedition-35l-ecoboost-hd-tow/">2023 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2023" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2023-ford-f150-27l-ecoboost-4wd/">2023 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2023" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2023-ford-ranger-23l-ecoboost-4wd/">2023 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2023" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2023-ford-explorer-30l-ecoboost-4wd/">2023 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Maverick" data-year="2023" data-tow="4000" data-payload="1500">
                     <th scope="row"><a href="/towing/2023-ford-maverick-20l-ecoboost-4k-tow/">2023 Ford Maverick — SuperCrew 2.0L EcoBoost AWD (4K Tow Pkg)</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="4000"><strong>4,000 lbs</strong></td>
                     <td data-value="1500">1,500 lbs</td>
                     <td data-value="4000">4,000 lbs</td>
                     <td data-value="5205">5,205 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2022" data-tow="31200" data-payload="6050">
                     <th scope="row"><a href="/towing/2022-ford-f350-67l-high-output-drw/">2022 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="31200"><strong>31,200 lbs</strong></td>
                     <td data-value="6050">6,050 lbs</td>
                     <td data-value="31200">31,200 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2022" data-tow="20000" data-payload="3390">
                     <th scope="row"><a href="/towing/2022-ford-f250-67l-powerstroke-diesel/">2022 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="20000"><strong>20,000 lbs</strong></td>
                     <td data-value="3390">3,390 lbs</td>
                     <td data-value="20000">20,000 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2022" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2022-ford-f250-73l-godzilla-v8/">2022 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2022" data-tow="13500" data-payload="2445">
                     <th scope="row"><a href="/towing/2022-ford-f150-35l-ecoboost-4wd/">2022 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="13500"><strong>13,500 lbs</strong></td>
                     <td data-value="2445">2,445 lbs</td>
                     <td data-value="13500">13,500 lbs</td>
                     <td data-value="7100">7,100 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2022" data-tow="12900" data-payload="2230">
                     <th scope="row"><a href="/towing/2022-ford-f150-50l-v8-4wd/">2022 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="12900"><strong>12,900 lbs</strong></td>
                     <td data-value="2230">2,230 lbs</td>
                     <td data-value="12900">12,900 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2022" data-tow="12400" data-payload="1810">
                     <th scope="row"><a href="/towing/2022-ford-f150-powerboost-hybrid-4wd/">2022 Ford F-150 — SuperCrew 3.5L PowerBoost Hybrid 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="12400"><strong>12,400 lbs</strong></td>
                     <td data-value="1810">1,810 lbs</td>
                     <td data-value="9692">9,692 lbs</td>
                     <td data-value="7350">7,350 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150 Lightning" data-year="2022" data-tow="10000" data-payload="1952">
                     <th scope="row"><a href="/towing/2022-ford-f150-lightning-extended-range/">2022 Ford F-150 Lightning — Extended Range Dual-Motor AWD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="10000"><strong>10,000 lbs</strong></td>
                     <td data-value="1952">1,952 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
                     <td data-value="8550">8,550 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2022" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2022-ford-expedition-35l-ecoboost-hd-tow/">2022 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2022" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2022-ford-f150-27l-ecoboost-4wd/">2022 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2022" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2022-ford-ranger-23l-ecoboost-4wd/">2022 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2022" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2022-ford-explorer-30l-ecoboost-4wd/">2022 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Maverick" data-year="2022" data-tow="4000" data-payload="1500">
                     <th scope="row"><a href="/towing/2022-ford-maverick-20l-ecoboost-4k-tow/">2022 Ford Maverick — SuperCrew 2.0L EcoBoost AWD (4K Tow Pkg)</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="4000"><strong>4,000 lbs</strong></td>
                     <td data-value="1500">1,500 lbs</td>
                     <td data-value="4000">4,000 lbs</td>
                     <td data-value="5205">5,205 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2021" data-tow="31200" data-payload="6050">
                     <th scope="row"><a href="/towing/2021-ford-f350-67l-high-output-drw/">2021 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="31200"><strong>31,200 lbs</strong></td>
                     <td data-value="6050">6,050 lbs</td>
                     <td data-value="31200">31,200 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2021" data-tow="20000" data-payload="3390">
                     <th scope="row"><a href="/towing/2021-ford-f250-67l-powerstroke-diesel/">2021 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="20000"><strong>20,000 lbs</strong></td>
                     <td data-value="3390">3,390 lbs</td>
                     <td data-value="20000">20,000 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2021" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2021-ford-f250-73l-godzilla-v8/">2021 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2021" data-tow="13500" data-payload="2445">
                     <th scope="row"><a href="/towing/2021-ford-f150-35l-ecoboost-4wd/">2021 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="13500"><strong>13,500 lbs</strong></td>
                     <td data-value="2445">2,445 lbs</td>
                     <td data-value="13500">13,500 lbs</td>
                     <td data-value="7100">7,100 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2021" data-tow="12900" data-payload="2230">
                     <th scope="row"><a href="/towing/2021-ford-f150-50l-v8-4wd/">2021 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="12900"><strong>12,900 lbs</strong></td>
                     <td data-value="2230">2,230 lbs</td>
                     <td data-value="12900">12,900 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2021" data-tow="12400" data-payload="1810">
                     <th scope="row"><a href="/towing/2021-ford-f150-powerboost-hybrid-4wd/">2021 Ford F-150 — SuperCrew 3.5L PowerBoost Hybrid 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="12400"><strong>12,400 lbs</strong></td>
                     <td data-value="1810">1,810 lbs</td>
                     <td data-value="9692">9,692 lbs</td>
                     <td data-value="7350">7,350 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2021" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2021-ford-expedition-35l-ecoboost-hd-tow/">2021 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2021" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2021-ford-f150-27l-ecoboost-4wd/">2021 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2021" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2021-ford-ranger-23l-ecoboost-4wd/">2021 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2021" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2021-ford-explorer-30l-ecoboost-4wd/">2021 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2020" data-tow="31200" data-payload="6050">
                     <th scope="row"><a href="/towing/2020-ford-f350-67l-high-output-drw/">2020 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="31200"><strong>31,200 lbs</strong></td>
                     <td data-value="6050">6,050 lbs</td>
                     <td data-value="31200">31,200 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2020" data-tow="20000" data-payload="3390">
                     <th scope="row"><a href="/towing/2020-ford-f250-67l-powerstroke-diesel/">2020 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="20000"><strong>20,000 lbs</strong></td>
                     <td data-value="3390">3,390 lbs</td>
                     <td data-value="20000">20,000 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2020" data-tow="17200" data-payload="3940">
                     <th scope="row"><a href="/towing/2020-ford-f250-73l-godzilla-v8/">2020 Ford F-250 Super Duty — Crew Cab 7.3L Godzilla Gas V8 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="17200"><strong>17,200 lbs</strong></td>
                     <td data-value="3940">3,940 lbs</td>
                     <td data-value="17200">17,200 lbs</td>
                     <td data-value="10600">10,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2020" data-tow="13200" data-payload="2320">
                     <th scope="row"><a href="/towing/2020-ford-f150-35l-ecoboost-4wd/">2020 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="13200"><strong>13,200 lbs</strong></td>
                     <td data-value="2320">2,320 lbs</td>
                     <td data-value="13200">13,200 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2020" data-tow="11500" data-payload="2210">
                     <th scope="row"><a href="/towing/2020-ford-f150-50l-v8-4wd/">2020 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="11500"><strong>11,500 lbs</strong></td>
                     <td data-value="2210">2,210 lbs</td>
                     <td data-value="11500">11,500 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2020" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2020-ford-expedition-35l-ecoboost-hd-tow/">2020 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2020" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2020-ford-f150-27l-ecoboost-4wd/">2020 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2020" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2020-ford-ranger-23l-ecoboost-4wd/">2020 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Explorer" data-year="2020" data-tow="5600" data-payload="1410">
                     <th scope="row"><a href="/towing/2020-ford-explorer-30l-ecoboost-4wd/">2020 Ford Explorer — 3.0L EcoBoost V6 4WD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="5600"><strong>5,600 lbs</strong></td>
                     <td data-value="1410">1,410 lbs</td>
                     <td data-value="5600">5,600 lbs</td>
                     <td data-value="6160">6,160 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2019" data-tow="31200" data-payload="6050">
                     <th scope="row"><a href="/towing/2019-ford-f350-67l-high-output-drw/">2019 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="31200"><strong>31,200 lbs</strong></td>
                     <td data-value="6050">6,050 lbs</td>
                     <td data-value="31200">31,200 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2019" data-tow="18000" data-payload="3250">
                     <th scope="row"><a href="/towing/2019-ford-f250-67l-powerstroke-diesel/">2019 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="18000"><strong>18,000 lbs</strong></td>
                     <td data-value="3250">3,250 lbs</td>
                     <td data-value="18000">18,000 lbs</td>
                     <td data-value="10400">10,400 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2019" data-tow="13200" data-payload="2320">
                     <th scope="row"><a href="/towing/2019-ford-f150-35l-ecoboost-4wd/">2019 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="13200"><strong>13,200 lbs</strong></td>
                     <td data-value="2320">2,320 lbs</td>
                     <td data-value="13200">13,200 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2019" data-tow="11500" data-payload="2210">
                     <th scope="row"><a href="/towing/2019-ford-f150-50l-v8-4wd/">2019 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="11500"><strong>11,500 lbs</strong></td>
                     <td data-value="2210">2,210 lbs</td>
                     <td data-value="11500">11,500 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2019" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2019-ford-expedition-35l-ecoboost-hd-tow/">2019 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2019" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2019-ford-f150-27l-ecoboost-4wd/">2019 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Ranger" data-year="2019" data-tow="7500" data-payload="1711">
                     <th scope="row"><a href="/towing/2019-ford-ranger-23l-ecoboost-4wd/">2019 Ford Ranger — SuperCrew 2.3L EcoBoost 4WD</a></th>
                     <td data-value="2019">2019</td>
                     <td data-value="7500"><strong>7,500 lbs</strong></td>
                     <td data-value="1711">1,711 lbs</td>
                     <td data-value="7500">7,500 lbs</td>
                     <td data-value="6170">6,170 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2018" data-tow="31200" data-payload="6050">
                     <th scope="row"><a href="/towing/2018-ford-f350-67l-high-output-drw/">2018 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2018">2018</td>
                     <td data-value="31200"><strong>31,200 lbs</strong></td>
                     <td data-value="6050">6,050 lbs</td>
                     <td data-value="31200">31,200 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2018" data-tow="18000" data-payload="3250">
                     <th scope="row"><a href="/towing/2018-ford-f250-67l-powerstroke-diesel/">2018 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2018">2018</td>
                     <td data-value="18000"><strong>18,000 lbs</strong></td>
                     <td data-value="3250">3,250 lbs</td>
                     <td data-value="18000">18,000 lbs</td>
                     <td data-value="10400">10,400 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2018" data-tow="13200" data-payload="2320">
                     <th scope="row"><a href="/towing/2018-ford-f150-35l-ecoboost-4wd/">2018 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2018">2018</td>
                     <td data-value="13200"><strong>13,200 lbs</strong></td>
                     <td data-value="2320">2,320 lbs</td>
                     <td data-value="13200">13,200 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2018" data-tow="11500" data-payload="2210">
                     <th scope="row"><a href="/towing/2018-ford-f150-50l-v8-4wd/">2018 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2018">2018</td>
                     <td data-value="11500"><strong>11,500 lbs</strong></td>
                     <td data-value="2210">2,210 lbs</td>
                     <td data-value="11500">11,500 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2018" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2018-ford-expedition-35l-ecoboost-hd-tow/">2018 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2018">2018</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2018" data-tow="8400" data-payload="1785">
                     <th scope="row"><a href="/towing/2018-ford-f150-27l-ecoboost-4wd/">2018 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2018">2018</td>
                     <td data-value="8400"><strong>8,400 lbs</strong></td>
                     <td data-value="1785">1,785 lbs</td>
                     <td data-value="8400">8,400 lbs</td>
                     <td data-value="6600">6,600 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-350 Super Duty" data-year="2017" data-tow="31200" data-payload="6050">
                     <th scope="row"><a href="/towing/2017-ford-f350-67l-high-output-drw/">2017 Ford F-350 Super Duty — Crew Cab DRW 6.7L High-Output Diesel 4WD</a></th>
                     <td data-value="2017">2017</td>
                     <td data-value="31200"><strong>31,200 lbs</strong></td>
                     <td data-value="6050">6,050 lbs</td>
                     <td data-value="31200">31,200 lbs</td>
                     <td data-value="14000">14,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2017" data-tow="18000" data-payload="3250">
                     <th scope="row"><a href="/towing/2017-ford-f250-67l-powerstroke-diesel/">2017 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2017">2017</td>
                     <td data-value="18000"><strong>18,000 lbs</strong></td>
                     <td data-value="3250">3,250 lbs</td>
                     <td data-value="18000">18,000 lbs</td>
                     <td data-value="10400">10,400 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2017" data-tow="13200" data-payload="2320">
                     <th scope="row"><a href="/towing/2017-ford-f150-35l-ecoboost-4wd/">2017 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2017">2017</td>
                     <td data-value="13200"><strong>13,200 lbs</strong></td>
                     <td data-value="2320">2,320 lbs</td>
                     <td data-value="13200">13,200 lbs</td>
                     <td data-value="7050">7,050 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2017" data-tow="11100" data-payload="2180">
                     <th scope="row"><a href="/towing/2017-ford-f150-50l-v8-4wd/">2017 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2017">2017</td>
                     <td data-value="11100"><strong>11,100 lbs</strong></td>
                     <td data-value="2180">2,180 lbs</td>
                     <td data-value="11100">11,100 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2017" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2017-ford-expedition-35l-ecoboost-hd-tow/">2017 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2017">2017</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2017" data-tow="8100" data-payload="1710">
                     <th scope="row"><a href="/towing/2017-ford-f150-27l-ecoboost-4wd/">2017 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2017">2017</td>
                     <td data-value="8100"><strong>8,100 lbs</strong></td>
                     <td data-value="1710">1,710 lbs</td>
                     <td data-value="8100">8,100 lbs</td>
                     <td data-value="6500">6,500 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2016" data-tow="16600" data-payload="3040">
                     <th scope="row"><a href="/towing/2016-ford-f250-67l-powerstroke-diesel/">2016 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2016">2016</td>
                     <td data-value="16600"><strong>16,600 lbs</strong></td>
                     <td data-value="3040">3,040 lbs</td>
                     <td data-value="16600">16,600 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2016" data-tow="12200" data-payload="2250">
                     <th scope="row"><a href="/towing/2016-ford-f150-35l-ecoboost-4wd/">2016 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2016">2016</td>
                     <td data-value="12200"><strong>12,200 lbs</strong></td>
                     <td data-value="2250">2,250 lbs</td>
                     <td data-value="12200">12,200 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2016" data-tow="11100" data-payload="2180">
                     <th scope="row"><a href="/towing/2016-ford-f150-50l-v8-4wd/">2016 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2016">2016</td>
                     <td data-value="11100"><strong>11,100 lbs</strong></td>
                     <td data-value="2180">2,180 lbs</td>
                     <td data-value="11100">11,100 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="Expedition" data-year="2016" data-tow="9200" data-payload="1758">
                     <th scope="row"><a href="/towing/2016-ford-expedition-35l-ecoboost-hd-tow/">2016 Ford Expedition — 4WD 3.5L EcoBoost w/ Heavy-Duty Trailer Tow</a></th>
                     <td data-value="2016">2016</td>
                     <td data-value="9200"><strong>9,200 lbs</strong></td>
                     <td data-value="1758">1,758 lbs</td>
                     <td data-value="9200">9,200 lbs</td>
                     <td data-value="7450">7,450 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2016" data-tow="8100" data-payload="1710">
                     <th scope="row"><a href="/towing/2016-ford-f150-27l-ecoboost-4wd/">2016 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2016">2016</td>
                     <td data-value="8100"><strong>8,100 lbs</strong></td>
                     <td data-value="1710">1,710 lbs</td>
                     <td data-value="8100">8,100 lbs</td>
                     <td data-value="6500">6,500 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-250 Super Duty" data-year="2015" data-tow="16600" data-payload="3040">
                     <th scope="row"><a href="/towing/2015-ford-f250-67l-powerstroke-diesel/">2015 Ford F-250 Super Duty — Crew Cab 6.7L Power Stroke Turbo Diesel 4WD</a></th>
                     <td data-value="2015">2015</td>
                     <td data-value="16600"><strong>16,600 lbs</strong></td>
                     <td data-value="3040">3,040 lbs</td>
                     <td data-value="16600">16,600 lbs</td>
                     <td data-value="10000">10,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="F-150" data-year="2015" data-tow="12200" data-payload="2250">
                     <th scope="row"><a href="/towing/2015-ford-f150-35l-ecoboost-4wd/">2015 Ford F-150 — SuperCrew 3.5L EcoBoost V6 4WD</a></th>
                     <td data-value="2015">2015</td>
                     <td data-value="12200"><strong>12,200 lbs</strong></td>
                     <td data-value="2250">2,250 lbs</td>
                     <td data-value="12200">12,200 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2015" data-tow="11100" data-payload="2180">
                     <th scope="row"><a href="/towing/2015-ford-f150-50l-v8-4wd/">2015 Ford F-150 — SuperCrew 5.0L Coyote V8 4WD</a></th>
                     <td data-value="2015">2015</td>
                     <td data-value="11100"><strong>11,100 lbs</strong></td>
                     <td data-value="2180">2,180 lbs</td>
                     <td data-value="11100">11,100 lbs</td>
                     <td data-value="7000">7,000 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
+                  </tr><tr data-model="F-150" data-year="2015" data-tow="8100" data-payload="1710">
                     <th scope="row"><a href="/towing/2015-ford-f150-27l-ecoboost-4wd/">2015 Ford F-150 — SuperCrew 2.7L EcoBoost V6 4WD</a></th>
                     <td data-value="2015">2015</td>
                     <td data-value="8100"><strong>8,100 lbs</strong></td>
                     <td data-value="1710">1,710 lbs</td>
                     <td data-value="8100">8,100 lbs</td>
                     <td data-value="6500">6,500 lbs</td>
+                    <td class="bm-status-cell"><span class="badge badge-danger">OVER LIMIT</span></td>
                   </tr>
             </tbody>
           </table>
@@ -945,6 +1100,24 @@
                 <span class="cluster-card-title">2017 Ford F-150 (SuperCrew 3.5L EcoBoost V6 4WD) vs Ford F-150 (SuperCrew 5.0L Coyote V8 4WD)</span>
                 <span class="cluster-card-meta">13,200 vs 11,100 lbs Tow • 2,320 vs 2,180 lbs Payload</span>
               </a>
+        </div>
+      </section>
+
+      <section class="panel deferred-section">
+        <h2>Frequently Asked Questions: Ford Towing &amp; Payload</h2>
+        <div style="display:grid;gap:0.75rem;">
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">What is the highest towing capacity for a Ford truck or SUV?</h3>
+            <p style="margin:0;font-size:0.88rem;">The highest SAE J2807 towing capacity in our 2015–2026 Ford database is 32,900 lbs on the 2026 Ford F-350 Super Duty (Crew Cab DRW 6.7L High-Output Diesel 4WD), which carries a 6,210 lb payload rating (32,900 lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware).</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Which Ford model has the highest payload capacity for camper tongue weight?</h3>
+            <p style="margin:0;font-size:0.88rem;">The 2026 Ford F-350 Super Duty (Crew Cab DRW 6.7L High-Output Diesel 4WD) leads Ford payload capacity at 6,210 lbs (GVWR: 14,000 lbs). Across all 107 tested Ford trims (F-350 Super Duty, F-250 Super Duty, F-150, F-150 Lightning, Expedition, Ranger, Explorer, Maverick), payload averages 2,576 lbs, ranging from 1,410 lbs to 6,210 lbs.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Why is my Ford door-jamb payload lower than the brochure chart?</h3>
+            <p style="margin:0;font-size:0.88rem;">Factory Ford payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs.</p>
+          </div>
         </div>
       </section>
     
@@ -1003,6 +1176,6 @@
     <div id="garage-items-list"></div>
   </aside>
 
-  <script defer src="/assets/app.2ebd322f.js"></script>
+  <script defer src="/assets/app.0ecd1802.js"></script>
 </body>
 </html>

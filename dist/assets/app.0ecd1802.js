@@ -852,12 +852,78 @@ syncChk();
 syncChk();
 }
 }
+function initBrandMatcher() {
+const root = document.getElementById('brand-matcher');
+const table = document.getElementById('brand-spec-table');
+if (!root || !table || !table.tBodies[0]) return;
+const brandName = root.dataset.brand || 'Brand';
+const slTrailer = document.getElementById('bm-trailer');
+const slCab = document.getElementById('bm-cab');
+const selModel = document.getElementById('bm-model');
+const selYear = document.getElementById('bm-year');
+const outTrailer = document.getElementById('bm-trailer-val');
+const outCab = document.getElementById('bm-cab-val');
+const summaryEl = document.getElementById('bm-summary');
+const rows = [...table.tBodies[0].rows].map((row) => ({
+row,
+model: row.dataset.model || '',
+year: row.dataset.year || '',
+tow: Number(row.dataset.tow || 0),
+payload: Number(row.dataset.payload || 0),
+statusCell: row.querySelector('.bm-status-cell')
+}));
+function updateMatcher() {
+const trailer = Number(slTrailer ? slTrailer.value : 7000);
+const cab = Number(slCab ? slCab.value : 500);
+const modelFilter = selModel ? selModel.value : '';
+const yearFilter = selYear ? selYear.value : '';
+const tongue = Math.round(trailer * 0.13);
+const reqPayload = cab + 85 + tongue;
+if (outTrailer) outTrailer.textContent = fmtNum.format(trailer) + ' lbs (' + fmtNum.format(tongue) + ' lb tongue)';
+if (outCab) outCab.textContent = fmtNum.format(cab) + ' lbs (+85 lb WDH)';
+let visible = 0;
+let passing = 0;
+for (let i = 0; i < rows.length; i++) {
+const r = rows[i];
+const show = (!modelFilter || r.model === modelFilter) && (!yearFilter || r.year === yearFilter);
+r.row.hidden = !show;
+if (!show) continue;
+visible++;
+const payloadMargin = r.payload - reqPayload;
+const towMargin = r.tow - trailer;
+const pass = payloadMargin >= 0 && towMargin >= 0;
+if (pass) passing++;
+if (r.statusCell) {
+if (!pass) {
+const reason = payloadMargin < 0 ? 'OVER PAYLOAD' : 'OVER TOW';
+r.statusCell.innerHTML = '<span class="badge badge-danger">' + reason + '</span>';
+} else if (payloadMargin < 250 || towMargin < 500) {
+r.statusCell.innerHTML = '<span class="badge badge-warn">TIGHT (+' + fmtNum.format(payloadMargin) + ' lb)</span>';
+} else {
+r.statusCell.innerHTML = '<span class="badge badge-safe">SAFE (+' + fmtNum.format(payloadMargin) + ' lb)</span>';
+}
+}
+}
+if (summaryEl) {
+summaryEl.innerHTML =
+'<strong>' + passing + ' of ' + visible + '</strong> ' + brandName +
+' trims safely pass both towing and payload for a <strong>' + fmtNum.format(trailer) +
+' lb camper</strong> (' + fmtNum.format(reqPayload) + ' lbs total payload needed).';
+}
+}
+[slTrailer, slCab, selModel, selYear].forEach((el) => {
+if (el) el.addEventListener('input', updateMatcher);
+if (el) el.addEventListener('change', updateMatcher);
+});
+updateMatcher();
+}
 document.addEventListener('DOMContentLoaded', () => {
 initThemeToggle();
 initQuickJumpSearch();
 initRigCalculator();
 initSortableTables();
 initDirectoryFilter();
+initBrandMatcher();
 initAdOpsEngine();
 initTownRetentionAndTools();
 });

@@ -13,13 +13,13 @@
   <meta property="og:description" content="Brochure tow ratings vs real payload-capped camper limits across all 12 Hyundai trucks & SUVs (Santa Cruz, Palisade). Max tow up to 5,000 lbs →">
   <meta property="og:url" content="https://townmatrix.com/brands/hyundai/">
   <meta property="og:type" content="website">
-  <meta property="article:modified_time" content="2026-12-12">
+  <meta property="article:modified_time" content="2026-12-17">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="https://townmatrix.com/brands/hyundai/">
   <link rel="stylesheet" href="/assets/styles.4d31c0cb.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"Hyundai Towing Specs","item":"https://townmatrix.com/brands/hyundai/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Hyundai Towing Capacity, Payload & GVWR Chart (2015–2026 SAE J2807 Specifications)","description":"Complete 2015–2026 Hyundai towing capacity, payload limit, GVWR, GCWR, and real-world travel trailer tongue-weight compatibility dataset across 12 configurations (Santa Cruz, Palisade).","url":"https://townmatrix.com/brands/hyundai/","dateModified":"2026-12-12","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Hyundai Towing Capacity, Payload & GVWR Chart (2015–2026 SAE J2807 Specifications)","description":"Complete 2015–2026 Hyundai towing capacity, payload limit, GVWR, GCWR, and real-world travel trailer tongue-weight compatibility dataset across 12 configurations (Santa Cruz, Palisade).","url":"https://townmatrix.com/brands/hyundai/","dateModified":"2026-12-17","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the highest towing capacity for a Hyundai truck or SUV?","acceptedAnswer":{"@type":"Answer","text":"The highest SAE J2807 towing capacity in our 2015–2026 Hyundai database is 5,000 lbs on the 2026 Hyundai Santa Cruz (Night / Limited 2.5L Turbo HTRAC AWD), which carries a 1,411 lb payload rating (5,000 lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware)."}},{"@type":"Question","name":"Which Hyundai model has the highest payload capacity for camper tongue weight?","acceptedAnswer":{"@type":"Answer","text":"The 2026 Hyundai Santa Cruz (Night / Limited 2.5L Turbo HTRAC AWD) leads Hyundai payload capacity at 1,411 lbs (GVWR: 5,688 lbs). Across all 12 tested Hyundai trims (Santa Cruz, Palisade), payload averages 1,384 lbs, ranging from 1,365 lbs to 1,411 lbs."}},{"@type":"Question","name":"Why is my Hyundai door-jamb payload lower than the brochure chart?","acceptedAnswer":{"@type":"Answer","text":"Factory Hyundai payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs."}}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"matrix-prefetch","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sitemap.xml"}}]},"eagerness":"moderate"}],"prerender":[{"tag":"matrix-prerender","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sitemap.xml"}}]},"eagerness":"conservative"}]}</script>
 </head>
@@ -72,7 +72,7 @@
       <article id="hero-panel" class="panel isolated-widget">
         <span class="brand-badge">MANUFACTURER TOWING &amp; PAYLOAD DIRECTORY (2015–2026)</span>
         <h1>Hyundai Towing Capacity, Payload &amp; GVWR Chart (12 Model-Year Trims)</h1>
-        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-12">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>
+        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>
         <p class="subtitle">Compare verified SAE J2807 towing ratings, yellow door-jamb payload capacities, GVWR/GCWR ceilings, and real-world travel trailer limits across all 2 Hyundai model lines (Santa Cruz, Palisade) from 2015 to 2026.</p>
 
         <div class="snippet-box">
@@ -104,7 +104,54 @@
         </div>
       </article>
 
+      <section class="panel isolated-widget" id="brand-matcher" data-brand="Hyundai">
+        <h2>Interactive Hyundai Trailer &amp; Payload Matcher</h2>
+        <p class="subtitle">Dial in your loaded camper weight and cab passengers below to instantly test which Hyundai trucks and SUVs pass both towing AND payload limits:</p>
+        <div class="calc-grid">
+          <div class="control-group">
+            <div class="control-header">
+              <label for="bm-trailer">Target Loaded Trailer (13% Tongue)</label>
+              <span id="bm-trailer-val" class="control-readout">5,000 lbs</span>
+            </div>
+            <input type="range" id="bm-trailer" min="2000" max="10000" step="250" value="5000">
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <label for="bm-cab">Cab Passengers &amp; Cargo</label>
+              <span id="bm-cab-val" class="control-readout">500 lbs (+85 lb WDH)</span>
+            </div>
+            <input type="range" id="bm-cab" min="150" max="1200" step="50" value="500">
+          </div>
+          <div class="control-group">
+            <label for="bm-model" style="font-weight:700;font-size:0.84rem;display:block;margin-block-end:0.35rem;">Filter Hyundai Model Line</label>
+            <select id="bm-model" style="inline-size:100%;min-block-size:38px;padding:0.35rem 0.5rem;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);">
+              <option value="">All Hyundai Models (2)</option>
+              <option value="Santa Cruz">Hyundai Santa Cruz</option><option value="Palisade">Hyundai Palisade</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="bm-year" style="font-weight:700;font-size:0.84rem;display:block;margin-block-end:0.35rem;">Filter Model Year</label>
+            <select id="bm-year" style="inline-size:100%;min-block-size:38px;padding:0.35rem 0.5rem;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);">
+              <option value="">All Years (2015–2026)</option>
+              <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option>
+            </select>
+          </div>
+        </div>
+        <div class="verdict-banner" data-status="safe" role="status" aria-live="polite" style="margin-block-start:0.85rem;margin-block-end:0;">
+          <p id="bm-summary" style="margin:0;font-size:0.88rem;">Adjust sliders above to test all 12 Hyundai configurations live.</p>
+        </div>
+      </section>
+
       <div class="ad-slot ad-slot-midtool" data-ad-slot="brand-mid-ad" aria-hidden="true"></div>
+
+      <section class="panel">
+        <h2>Hyundai Palisade, Santa Cruz & Unibody Trailer Brake Requirements</h2>
+        <p>Hyundai crossovers and the Santa Cruz sport adventure vehicle rely on self-leveling rear suspension and factory 7-pin trailer pre-wiring to reach their 5,000-lb ratings.</p>
+        <ul>
+          <li><strong>Trailer Brakes Mandatory Above 1,650 lbs:</strong> Hyundai owner manuals strictly cap unbraked trailers at 1,650 lbs; a proportional brake controller and 7-pin harness are required for 3,500–5,000 lb campers.</li>
+          <li><strong>Santa Cruz Turbo (2.5T) vs. Naturally Aspirated:</strong> Only the 2.5L Turbocharged AWD trims achieve the 5,000-lb tow rating; non-turbo trims cap at 3,500 lbs.</li>
+        </ul>
+      </section>
 
       <section class="panel">
         <h2>Hyundai Model-Line Breakdown: Brochure Tow vs. Door-Jamb Payload Limits</h2>
@@ -113,14 +160,13 @@
           <li><strong>Hyundai Santa Cruz (Midsize Truck — 5 Trims Tested):</strong> Rated up to <strong>5,000 lbs</strong> max tow and <strong>1,411 lbs</strong> peak payload. Latest benchmark: <a href="/towing/2026-hyundai-santa-cruz-25l-turbo-awd/">2026 Hyundai Santa Cruz (Night / Limited 2.5L Turbo HTRAC AWD)</a> (real payload-capped camper ceiling: <strong>5,000 lbs</strong> with 550 lbs cab/hitch load).</li>
           <li><strong>Hyundai Palisade (Midsize SUV — 7 Trims Tested):</strong> Rated up to <strong>5,000 lbs</strong> max tow and <strong>1,365 lbs</strong> peak payload. Latest benchmark: <a href="/towing/2026-hyundai-palisade-38l-v6-awd/">2026 Hyundai Palisade (SEL / Calligraphy 3.8L V6 HTRAC AWD)</a> (real payload-capped camper ceiling: <strong>5,000 lbs</strong> with 550 lbs cab/hitch load).</li>
         </ul>
-        <p style="margin-block-end:0;font-size:0.88rem;color:var(--text-muted);"><strong>Dealership Lot Inspection Rule for Hyundai Buyers:</strong> Higher luxury and off-road trims (panoramic sunroofs, power running boards, skid plates, 4WD transfer cases, and hybrid/diesel powertrains) add 300–650 lbs of curb weight, reducing your yellow door-jamb payload sticker pound-for-pound. Click any Hyundai configuration below to enter your exact VIN door-jamb payload number.</p>
       </section>
 
       <section class="panel">
         <h2>Sortable Hyundai Towing &amp; Payload Specification Table (2015–2026)</h2>
         <p id="table-sort-status" role="status" class="visually-hidden"></p>
         <div tabindex="0" role="region" aria-labelledby="brand-table-caption" class="table-wrapper">
-          <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';">
+          <table id="brand-spec-table" class="sortable-spec-table" style="--label-2:'Year';--label-3:'Max Tow';--label-4:'Max Payload';--label-5:'Real Camper Max';--label-6:'GVWR';--label-7:'Live Verdict';">
             <caption id="brand-table-caption">Hyundai Lineup Sorted by Model Year &amp; Towing Capacity</caption>
             <thead>
               <tr>
@@ -140,93 +186,106 @@
                 <th scope="col" data-type="number">
                   <button type="button" commandfor="brand-spec-table" command="--sort">GVWR <span class="sort-icon" aria-hidden="true"></span></button>
                 </th>
+                <th scope="col">Live Verdict</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr data-model="Santa Cruz" data-year="2026" data-tow="5000" data-payload="1411">
                     <th scope="row"><a href="/towing/2026-hyundai-santa-cruz-25l-turbo-awd/">2026 Hyundai Santa Cruz — Night / Limited 2.5L Turbo HTRAC AWD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1411">1,411 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5688">5,688 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2026" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2026-hyundai-palisade-38l-v6-awd/">2026 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2026">2026</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Santa Cruz" data-year="2025" data-tow="5000" data-payload="1411">
                     <th scope="row"><a href="/towing/2025-hyundai-santa-cruz-25l-turbo-awd/">2025 Hyundai Santa Cruz — Night / Limited 2.5L Turbo HTRAC AWD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1411">1,411 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5688">5,688 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2025" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2025-hyundai-palisade-38l-v6-awd/">2025 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2025">2025</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Santa Cruz" data-year="2024" data-tow="5000" data-payload="1411">
                     <th scope="row"><a href="/towing/2024-hyundai-santa-cruz-25l-turbo-awd/">2024 Hyundai Santa Cruz — Night / Limited 2.5L Turbo HTRAC AWD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1411">1,411 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5688">5,688 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2024" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2024-hyundai-palisade-38l-v6-awd/">2024 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2024">2024</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Santa Cruz" data-year="2023" data-tow="5000" data-payload="1411">
                     <th scope="row"><a href="/towing/2023-hyundai-santa-cruz-25l-turbo-awd/">2023 Hyundai Santa Cruz — Night / Limited 2.5L Turbo HTRAC AWD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1411">1,411 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5688">5,688 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2023" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2023-hyundai-palisade-38l-v6-awd/">2023 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2023">2023</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Santa Cruz" data-year="2022" data-tow="5000" data-payload="1411">
                     <th scope="row"><a href="/towing/2022-hyundai-santa-cruz-25l-turbo-awd/">2022 Hyundai Santa Cruz — Night / Limited 2.5L Turbo HTRAC AWD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1411">1,411 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5688">5,688 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2022" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2022-hyundai-palisade-38l-v6-awd/">2022 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2022">2022</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2021" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2021-hyundai-palisade-38l-v6-awd/">2021 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2021">2021</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
-                  </tr><tr>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
+                  </tr><tr data-model="Palisade" data-year="2020" data-tow="5000" data-payload="1365">
                     <th scope="row"><a href="/towing/2020-hyundai-palisade-38l-v6-awd/">2020 Hyundai Palisade — SEL / Calligraphy 3.8L V6 HTRAC AWD</a></th>
                     <td data-value="2020">2020</td>
                     <td data-value="5000"><strong>5,000 lbs</strong></td>
                     <td data-value="1365">1,365 lbs</td>
                     <td data-value="5000">5,000 lbs</td>
                     <td data-value="5871">5,871 lbs</td>
+                    <td class="bm-status-cell"><span class="badge badge-safe">SAFE</span></td>
                   </tr>
             </tbody>
           </table>
@@ -274,6 +333,24 @@
                 <span class="cluster-card-title">2023 Toyota 4Runner (SR5 / TRD Off-Road 4WD) vs Hyundai Palisade (SEL / Calligraphy 3.8L V6 HTRAC AWD)</span>
                 <span class="cluster-card-meta">5,000 vs 5,000 lbs Tow • 1,550 vs 1,365 lbs Payload</span>
               </a>
+        </div>
+      </section>
+
+      <section class="panel deferred-section">
+        <h2>Frequently Asked Questions: Hyundai Towing &amp; Payload</h2>
+        <div style="display:grid;gap:0.75rem;">
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">What is the highest towing capacity for a Hyundai truck or SUV?</h3>
+            <p style="margin:0;font-size:0.88rem;">The highest SAE J2807 towing capacity in our 2015–2026 Hyundai database is 5,000 lbs on the 2026 Hyundai Santa Cruz (Night / Limited 2.5L Turbo HTRAC AWD), which carries a 1,411 lb payload rating (5,000 lbs payload-capped camper capacity at 13% tongue weight with 550 lbs of passengers and hitch hardware).</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Which Hyundai model has the highest payload capacity for camper tongue weight?</h3>
+            <p style="margin:0;font-size:0.88rem;">The 2026 Hyundai Santa Cruz (Night / Limited 2.5L Turbo HTRAC AWD) leads Hyundai payload capacity at 1,411 lbs (GVWR: 5,688 lbs). Across all 12 tested Hyundai trims (Santa Cruz, Palisade), payload averages 1,384 lbs, ranging from 1,365 lbs to 1,411 lbs.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 0.25rem;font-size:0.95rem;">Why is my Hyundai door-jamb payload lower than the brochure chart?</h3>
+            <p style="margin:0;font-size:0.88rem;">Factory Hyundai payload charts list base-curb-weight configurations. Optional 4WD transfer cases, crew cabs, luxury packages, sunroofs, running boards, and off-road skid plates increase curb weight against the fixed GVWR, lowering the yellow driver-door-jamb Tire and Loading Information sticker by 250 to 650 lbs.</p>
+          </div>
         </div>
       </section>
     
@@ -332,6 +409,6 @@
     <div id="garage-items-list"></div>
   </aside>
 
-  <script defer src="/assets/app.2ebd322f.js"></script>
+  <script defer src="/assets/app.0ecd1802.js"></script>
 </body>
 </html>
