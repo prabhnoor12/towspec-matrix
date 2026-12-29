@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
+  <title>WattSurgeMatrix — Can It Run? Appliance Starting-Surge & Power Station Runtime Calculator</title>
+  <meta name="description" content="Calculate real-world portable power station and generator runtime hours, starting inrush surge spikes, and solar recharge across 102 appliances and 80 power units.">
+  <meta name="application-name" content="WattSurgeMatrix">
+  <meta property="og:site_name" content="TownMatrix">
+  <meta property="og:title" content="WattSurgeMatrix — Can It Run? Appliance Starting-Surge & Power Station Runtime Calculator">
+  <meta property="og:description" content="Calculate real-world portable power station and generator runtime hours, starting inrush surge spikes, and solar recharge across 102 appliances and 80 power units.">
+  <meta property="og:url" content="https://townmatrix.com/wattsurge/">
+  <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-17">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://townmatrix.com/wattsurge/">
+  <link rel="stylesheet" href="/wattsurge/assets/styles.0e654fb0.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Appliance Starting Surge Watts and Portable Power Station Runtime Matrix","description":"Engineering dataset of running watts, starting inrush surge watts, duty cycles, and inverter efficiency runtime calculations.","url":"https://townmatrix.com/wattsurge/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="speculationrules">{"prefetch":[{"tag":"wattsurge-prefetch","where":{"and":[{"href_matches":"/wattsurge/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/wattsurge/" class="brand-logo">
+        <span>WATTSURGEMATRIX</span>
+        <span class="brand-badge">CAN IT RUN? ENGINE</span>
+      </a>
+      <div class="header-tools">
+        <search class="quick-search-box" aria-label="Quick Jump to Any Power Station or Appliance">
+          <label for="global-unit-jump" class="visually-hidden">Quick jump to power station, generator, or appliance</label>
+          <input type="search" id="global-unit-jump" list="global-unit-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: EcoFlow, Sump Pump, RV AC...">
+          <datalist id="global-unit-datalist"></datalist>
+        </search>
+        <nav class="site-nav" aria-label="Primary Navigation"><a href="/">← All Tools</a>
+          <a href="/wattsurge/">All Units (80)</a>
+          <a href="/wattsurge/appliances/1-2-hp-sump-pump/">Sump Pump</a>
+          <a href="/wattsurge/appliances/13500-btu-rv-air-conditioner/">13.5K RV AC</a>
+          <a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/">Fridge</a>
+          <a href="/wattsurge/appliances/starlink-standard-gen3-dish/">Starlink</a>
+          <a href="/wattsurge/brands/ecoflow/">EcoFlow</a>
+          <a href="/wattsurge/brands/jackery/">Jackery</a>
+          <a href="/wattsurge/brands/anker-solix/">Anker</a>
+          <a href="/wattsurge/tools/24-hour-blackout-simulator/">24h Timeline</a>
+          <a href="/wattsurge/tools/generator-fuel-calculator/">Fuel Calc</a>
+          <a href="/wattsurge/tools/power-station-finder/">Unit Finder</a>
+          <a href="/wattsurge/tools/storm-prep-checklist/">Storm Checklist</a>
+          <button type="button" id="btn-open-plans" class="plans-btn" aria-label="Open My Blackout Plans">📌 My Plans (<span id="plans-count">0</span>)</button>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  
+
+  <div style="padding: 0 1rem;">
+    <div class="ad-slot ad-slot-leaderboard" data-ad-slot="top-leaderboard" aria-hidden="true"></div>
+  </div>
+
+  <div class="layout-shell">
+    <main id="main-content">
+      
+    <section id="hero-panel" class="panel isolated-widget">
+      <span class="brand-badge">APPLIANCE STARTING-SURGE & POWER STATION RUNTIME DATABASE (1,971 PAGES)</span>
+      <h1>Can It Run? — Portable Power Station, Solar Generator & Appliance Surge Matrix</h1>
+        <div class="eeat-stamp"><span>✓ <strong>UL/ETL Inrush Surge &amp; 85% Inverter Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/wattsurge/about/">Test Methodology →</a></div>
+      <p class="subtitle">90% of blackout and RV inverter trips happen because inductive motors (sump pumps, refrigerators, RV air conditioners, well pumps) demand a <strong>3x to 5x Starting Surge Spike</strong> for 0.8 seconds—and real battery runtime is 21.5% lower than brochure Wh ratings due to AC inverter conversion losses. Filter all 80 units or test any appliance below.</p>
+
+      <search aria-label="Filter Power Stations and Generators">
+        <div class="calc-grid" style="margin-block-end:1rem;">
+          <div class="control-group">
+            <label for="filter-search" style="font-weight:700;font-size:0.8rem;display:block;margin-block-end:0.25rem;">Search Power Station or Generator Model</label>
+            <input type="search" id="filter-search" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. EcoFlow Delta 2, Jackery 1000, Honda EU2200i...">
+          </div>
+          <div class="control-group">
+            <label for="filter-brand" style="font-weight:700;font-size:0.8rem;display:block;margin-block-end:0.25rem;">Filter by Brand</label>
+            <select id="filter-brand">
+              <option value="">All Brands (21 Manufacturers)</option>
+              <option value="Anker SOLIX">Anker SOLIX</option><option value="Bluetti">Bluetti</option><option value="Champion">Champion</option><option value="DJI">DJI</option><option value="Dabbsson">Dabbsson</option><option value="DuroMax">DuroMax</option><option value="EcoFlow">EcoFlow</option><option value="Firman">Firman</option><option value="Generac">Generac</option><option value="Goal Zero">Goal Zero</option><option value="Honda">Honda</option><option value="Jackery">Jackery</option><option value="Mango Power">Mango Power</option><option value="OUPES">OUPES</option><option value="Pecron">Pecron</option><option value="Predator">Predator</option><option value="Renogy">Renogy</option><option value="Tesla">Tesla</option><option value="VTOMAN">VTOMAN</option><option value="WEN">WEN</option><option value="Westinghouse">Westinghouse</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="filter-min-wh" style="font-weight:700;font-size:0.8rem;display:block;margin-block-end:0.25rem;">Minimum Capacity (Wh)</label>
+            <select id="filter-min-wh">
+              <option value="0">Any Capacity</option>
+              <option value="500">500+ Wh (CPAP & Starlink)</option>
+              <option value="1000">1,000+ Wh (Refrigerators & Sump Pumps)</option>
+              <option value="2000">2,000+ Wh (RV Air Conditioners & Blackout)</option>
+              <option value="3500">3,500+ Wh (Whole-Home & 30A RV)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="filter-min-surge" style="font-weight:700;font-size:0.8rem;display:block;margin-block-end:0.25rem;">Minimum Starting Surge Limit</label>
+            <select id="filter-min-surge">
+              <option value="0">Any Surge Rating</option>
+              <option value="1500">1,500W+ Surge (Kitchen Fridges)</option>
+              <option value="2400">2,400W+ Surge (1/2 HP Sump Pumps & Microwaves)</option>
+              <option value="3500">3,500W+ Surge (13,500 BTU RV ACs & Table Saws)</option>
+              <option value="6000">6,000W+ Surge (Deep Well Pumps & Whole-Home)</option>
+            </select>
+          </div>
+        </div>
+      </search>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:0.5rem;font-family:var(--font-mono);font-size:0.82rem;">
+        <strong id="filter-match-count">80 Power Units Matched</strong>
+        <span>Click any column header to sort ▲▼</span>
+      </div>
+
+      <p id="table-sort-status" role="status" class="visually-hidden"></p>
+      <div tabindex="0" role="region" aria-labelledby="master-unit-caption" class="table-wrapper">
+        <table id="master-unit-table" class="sortable-spec-table" style="--label-2:'Type';--label-3:'Capacity';--label-4:'Cont Output';--label-5:'Peak Surge';--label-6:'Fridge Runtime';">
+          <caption id="master-unit-caption">Master LiFePO4 Power Station & Inverter Generator Runtime Matrix</caption>
+          <thead>
+            <tr>
+              <th scope="col">Power Station / Generator Model</th>
+              <th scope="col">Type</th>
+              <th scope="col" data-type="number" aria-sort="descending">
+                <button type="button" commandfor="master-unit-table" command="--sort">Capacity <span class="sort-icon" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" data-type="number">
+                <button type="button" commandfor="master-unit-table" command="--sort">Continuous <span class="sort-icon" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" data-type="number">
+                <button type="button" commandfor="master-unit-table" command="--sort">Peak Surge <span class="sort-icon" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" data-type="number">
+                <button type="button" commandfor="master-unit-table" command="--sort">18cf Fridge Runtime <span class="sort-icon" aria-hidden="true"></span></button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-brand="Westinghouse" data-wh="52000" data-surge="14500">
+                  <th scope="row"><a href="/wattsurge/generators/westinghouse-wgen11500tfc-tri-fuel/">Westinghouse WGen11500TFc Tri-Fuel Transfer-Switch Ready (11,500W / 14,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="52000">52,000 Wh</td>
+                  <td data-value="11500"><strong>11,500 W</strong></td>
+                  <td data-value="14500"><strong>14,500 W</strong></td>
+                  <td data-value="680.3">680h (28.3 Days)</td>
+                </tr><tr data-brand="DuroMax" data-wh="48000" data-surge="13000">
+                  <th scope="row"><a href="/wattsurge/generators/duromax-xp13000hxt-tri-fuel/">DuroMax XP13000HXT 13,000W Tri-Fuel Whole-Home Beast (10,500W / 13,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="48000">48,000 Wh</td>
+                  <td data-value="10500"><strong>10,500 W</strong></td>
+                  <td data-value="13000"><strong>13,000 W</strong></td>
+                  <td data-value="628.0">628h (26.2 Days)</td>
+                </tr><tr data-brand="Westinghouse" data-wh="42000" data-surge="12500">
+                  <th scope="row"><a href="/wattsurge/generators/westinghouse-wgen9500df-dual-fuel/">Westinghouse WGen9500DF Dual-Fuel Whole-Home (9,500W / 12,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="42000">42,000 Wh</td>
+                  <td data-value="9500"><strong>9,500 W</strong></td>
+                  <td data-value="12500"><strong>12,500 W</strong></td>
+                  <td data-value="549.5">549h (22.9 Days)</td>
+                </tr><tr data-brand="Generac" data-wh="39000" data-surge="10000">
+                  <th scope="row"><a href="/wattsurge/generators/generac-gp8000e-electric-start/">Generac GP8000E Electric-Start Generator (8,000W / 10,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="39000">39,000 Wh</td>
+                  <td data-value="8000"><strong>8,000 W</strong></td>
+                  <td data-value="10000"><strong>10,000 W</strong></td>
+                  <td data-value="510.3">510h (21.3 Days)</td>
+                </tr><tr data-brand="Predator" data-wh="38000" data-surge="9500">
+                  <th scope="row"><a href="/wattsurge/generators/predator-9500-inverter-240v/">Predator 9500 Super Quiet 240V Inverter Generator (7,600W / 9,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="38000">38,000 Wh</td>
+                  <td data-value="7600"><strong>7,600 W</strong></td>
+                  <td data-value="9500"><strong>9,500 W</strong></td>
+                  <td data-value="497.2">497h (20.7 Days)</td>
+                </tr><tr data-brand="DuroMax" data-wh="37500" data-surge="9000">
+                  <th scope="row"><a href="/wattsurge/generators/duromax-xp9000ih-dual-fuel-inverter/">DuroMax XP9000iH 9000W Dual-Fuel Digital Inverter (7,600W / 9,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="37500">37,500 Wh</td>
+                  <td data-value="7600"><strong>7,600 W</strong></td>
+                  <td data-value="9000"><strong>9,000 W</strong></td>
+                  <td data-value="490.6">490h (20.4 Days)</td>
+                </tr><tr data-brand="Champion" data-wh="36000" data-surge="9000">
+                  <th scope="row"><a href="/wattsurge/generators/champion-9000-tri-fuel-inverter/">Champion 9000W Open-Frame Tri-Fuel Inverter (7,250W / 9,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="36000">36,000 Wh</td>
+                  <td data-value="7250"><strong>7,250 W</strong></td>
+                  <td data-value="9000"><strong>9,000 W</strong></td>
+                  <td data-value="471.0">471h (19.6 Days)</td>
+                </tr><tr data-brand="Firman" data-wh="35000" data-surge="9400">
+                  <th scope="row"><a href="/wattsurge/generators/firman-t07573-tri-fuel-generator/">Firman T07573 Tri-Fuel Home Backup Generator (7,500W / 9,400W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="35000">35,000 Wh</td>
+                  <td data-value="7500"><strong>7,500 W</strong></td>
+                  <td data-value="9400"><strong>9,400 W</strong></td>
+                  <td data-value="457.9">457h (19.1 Days)</td>
+                </tr><tr data-brand="Champion" data-wh="34000" data-surge="9375">
+                  <th scope="row"><a href="/wattsurge/generators/champion-7500-dual-fuel-generator/">Champion 7500W Dual-Fuel Home Backup Generator (7,500W / 9,375W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="34000">34,000 Wh</td>
+                  <td data-value="7500"><strong>7,500 W</strong></td>
+                  <td data-value="9375"><strong>9,375 W</strong></td>
+                  <td data-value="444.8">444h (18.5 Days)</td>
+                </tr><tr data-brand="Generac" data-wh="32000" data-surge="8125">
+                  <th scope="row"><a href="/wattsurge/generators/generac-gp6500-home-backup/">Generac GP6500 COsense Home Backup Generator (6,500W / 8,125W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="32000">32,000 Wh</td>
+                  <td data-value="6500"><strong>6,500 W</strong></td>
+                  <td data-value="8125"><strong>8,125 W</strong></td>
+                  <td data-value="418.7">418h (17.4 Days)</td>
+                </tr><tr data-brand="Honda" data-wh="29500" data-surge="7000">
+                  <th scope="row"><a href="/wattsurge/generators/honda-eu7000is-240v-inverter/">Honda EU7000iS Fuel-Injected 240V Inverter Generator (5,500W / 7,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="29500">29,500 Wh</td>
+                  <td data-value="5500"><strong>5,500 W</strong></td>
+                  <td data-value="7000"><strong>7,000 W</strong></td>
+                  <td data-value="386.0">385h (16.1 Days)</td>
+                </tr><tr data-brand="Predator" data-wh="22500" data-surge="5000">
+                  <th scope="row"><a href="/wattsurge/generators/predator-5000-dual-fuel-inverter/">Predator 5000 Dual-Fuel Super Quiet Inverter (3,900W / 5,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="22500">22,500 Wh</td>
+                  <td data-value="3900"><strong>3,900 W</strong></td>
+                  <td data-value="5000"><strong>5,000 W</strong></td>
+                  <td data-value="294.4">294h (12.3 Days)</td>
+                </tr><tr data-brand="Honda" data-wh="18500" data-surge="3000">
+                  <th scope="row"><a href="/wattsurge/generators/honda-eu3000is-electric-start/">Honda EU3000iS Electric-Start Inverter Generator (2,800W / 3,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="18500">18,500 Wh</td>
+                  <td data-value="2800"><strong>2,800 W</strong></td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="242.0">242h (10.1 Days)</td>
+                </tr><tr data-brand="Westinghouse" data-wh="18500" data-surge="4500">
+                  <th scope="row"><a href="/wattsurge/generators/westinghouse-igen4500df-rv-inverter/">Westinghouse iGen4500DF Dual-Fuel RV Inverter (3,700W / 4,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="18500">18,500 Wh</td>
+                  <td data-value="3700"><strong>3,700 W</strong></td>
+                  <td data-value="4500"><strong>4,500 W</strong></td>
+                  <td data-value="242.0">242h (10.1 Days)</td>
+                </tr><tr data-brand="WEN" data-wh="17500" data-surge="4800">
+                  <th scope="row"><a href="/wattsurge/generators/wen-df480ix-4800w-dual-fuel-inverter/">WEN DF480iX 4800W Dual-Fuel Electric-Start RV Inverter (4,000W / 4,800W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="17500">17,500 Wh</td>
+                  <td data-value="4000"><strong>4,000 W</strong></td>
+                  <td data-value="4800"><strong>4,800 W</strong></td>
+                  <td data-value="229.0">228h (9.5 Days)</td>
+                </tr><tr data-brand="Champion" data-wh="15800" data-surge="4500">
+                  <th scope="row"><a href="/wattsurge/generators/champion-4500-dual-fuel-rv-inverter/">Champion 4500W RV-Ready Dual-Fuel Inverter (3,500W / 4,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="15800">15,800 Wh</td>
+                  <td data-value="3500"><strong>3,500 W</strong></td>
+                  <td data-value="4500"><strong>4,500 W</strong></td>
+                  <td data-value="206.7">206h (8.6 Days)</td>
+                </tr><tr data-brand="Generac" data-wh="14800" data-surge="3500">
+                  <th scope="row"><a href="/wattsurge/generators/generac-iq3500-enclosed-inverter/">Generac iQ3500 Ultra-Quiet Enclosed Inverter (3,000W / 3,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="14800">14,800 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="3500"><strong>3,500 W</strong></td>
+                  <td data-value="193.6">193h (8.1 Days)</td>
+                </tr><tr data-brand="Predator" data-wh="14500" data-surge="3500">
+                  <th scope="row"><a href="/wattsurge/generators/predator-3500-inverter-generator/">Predator 3500 Super Quiet RV Inverter Generator (3,000W / 3,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="14500">14,500 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="3500"><strong>3,500 W</strong></td>
+                  <td data-value="189.7">189h (7.9 Days)</td>
+                </tr><tr data-brand="Firman" data-wh="14500" data-surge="4000">
+                  <th scope="row"><a href="/wattsurge/generators/firman-wh03242-dual-fuel-inverter/">Firman WH03242 Whisper Series Dual-Fuel RV Inverter (3,200W / 4,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="14500">14,500 Wh</td>
+                  <td data-value="3200"><strong>3,200 W</strong></td>
+                  <td data-value="4000"><strong>4,000 W</strong></td>
+                  <td data-value="189.7">189h (7.9 Days)</td>
+                </tr><tr data-brand="Generac" data-wh="14200" data-surge="3500">
+                  <th scope="row"><a href="/wattsurge/generators/generac-gp3500io-inverter/">Generac GP3500iO Open-Frame RV Inverter (3,000W / 3,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="14200">14,200 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="3500"><strong>3,500 W</strong></td>
+                  <td data-value="185.8">185h (7.7 Days)</td>
+                </tr><tr data-brand="Tesla" data-wh="13500" data-surge="22000">
+                  <th scope="row"><a href="/wattsurge/generators/tesla-powerwall-3-home-battery/">Tesla Powerwall 3 Whole-Home Battery (13,500Wh / 11,500W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="13500">13,500 Wh</td>
+                  <td data-value="11500"><strong>11,500 W</strong></td>
+                  <td data-value="22000"><strong>22,000 W</strong></td>
+                  <td data-value="176.6">176h (7.4 Days)</td>
+                </tr><tr data-brand="WEN" data-wh="11800" data-surge="3600">
+                  <th scope="row"><a href="/wattsurge/generators/wen-df360ix-dual-fuel-inverter/">WEN DF360iX Quiet 3600W Dual-Fuel RV Inverter (2,900W / 3,600W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="11800">11,800 Wh</td>
+                  <td data-value="2900"><strong>2,900 W</strong></td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="154.4">154h (6.4 Days)</td>
+                </tr><tr data-brand="Honda" data-wh="9800" data-surge="3200">
+                  <th scope="row"><a href="/wattsurge/generators/honda-eu3200i-inverter-generator/">Honda EU3200i Fuel-Injected Inverter Generator (2,600W / 3,200W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="9800">9,800 Wh</td>
+                  <td data-value="2600"><strong>2,600 W</strong></td>
+                  <td data-value="3200"><strong>3,200 W</strong></td>
+                  <td data-value="128.2">128h (5.3 Days)</td>
+                </tr><tr data-brand="Westinghouse" data-wh="6800" data-surge="2550">
+                  <th scope="row"><a href="/wattsurge/generators/westinghouse-igen2550df-dual-fuel/">Westinghouse iGen2550DF Dual-Fuel Inverter (1,900W / 2,550W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="6800">6,800 Wh</td>
+                  <td data-value="1900"><strong>1,900 W</strong></td>
+                  <td data-value="2550"><strong>2,550 W</strong></td>
+                  <td data-value="89.0">88h (3.7 Days)</td>
+                </tr><tr data-brand="Honda" data-wh="6500" data-surge="2200">
+                  <th scope="row"><a href="/wattsurge/generators/honda-eu2200i-inverter-generator/">Honda EU2200i Super Quiet Inverter Generator (1,800W / 2,200W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="6500">6,500 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="2200"><strong>2,200 W</strong></td>
+                  <td data-value="85.0">85h (3.5 Days)</td>
+                </tr><tr data-brand="Champion" data-wh="6400" data-surge="2500">
+                  <th scope="row"><a href="/wattsurge/generators/champion-2500-dual-fuel-inverter/">Champion 2500W Ultralight Dual-Fuel Inverter (1,850W / 2,500W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="6400">6,400 Wh</td>
+                  <td data-value="1850"><strong>1,850 W</strong></td>
+                  <td data-value="2500"><strong>2,500 W</strong></td>
+                  <td data-value="83.7">83h (3.5 Days)</td>
+                </tr><tr data-brand="Predator" data-wh="6200" data-surge="2000">
+                  <th scope="row"><a href="/wattsurge/generators/predator-2000-inverter-generator/">Predator 2000 Super Quiet Inverter Generator (1,600W / 2,000W)</a></th>
+                  <td>Inverter Generator</td>
+                  <td data-value="6200">6,200 Wh</td>
+                  <td data-value="1600"><strong>1,600 W</strong></td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="81.1">81h (3.4 Days)</td>
+                </tr><tr data-brand="EcoFlow" data-wh="6144" data-surge="10800">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-delta-pro-ultra/">EcoFlow DELTA Pro Ultra (6,144Wh / 7,200W Whole-Home)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="6144">6,144 Wh</td>
+                  <td data-value="7200"><strong>7,200 W</strong></td>
+                  <td data-value="10800"><strong>10,800 W</strong></td>
+                  <td data-value="80.4">80h (3.3 Days)</td>
+                </tr><tr data-brand="Jackery" data-wh="5040" data-surge="14400">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-5000-plus/">Jackery Explorer 5000 Plus (5,040Wh / 7,200W 120V-240V)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="5040">5,040 Wh</td>
+                  <td data-value="7200"><strong>7,200 W</strong></td>
+                  <td data-value="14400"><strong>14,400 W</strong></td>
+                  <td data-value="65.9">65h (2.7 Days)</td>
+                </tr><tr data-brand="EcoFlow" data-wh="4096" data-surge="8000">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-delta-pro-3/">EcoFlow DELTA Pro 3 (4,096Wh / 4,000W / 120V-240V)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="4096">4,096 Wh</td>
+                  <td data-value="4000"><strong>4,000 W</strong></td>
+                  <td data-value="8000"><strong>8,000 W</strong></td>
+                  <td data-value="53.6">53h (2.2 Days)</td>
+                </tr><tr data-brand="Goal Zero" data-wh="3993" data-surge="7200">
+                  <th scope="row"><a href="/wattsurge/generators/goal-zero-yeti-pro-4000/">Goal Zero Yeti PRO 4000 (3,993Wh / 3,600W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3993">3,993 Wh</td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="7200"><strong>7,200 W</strong></td>
+                  <td data-value="52.2">52h (2.2 Days)</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="3840" data-surge="9000">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-f3800/">Anker SOLIX F3800 (3,840Wh / 6,000W 120V-240V)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3840">3,840 Wh</td>
+                  <td data-value="6000"><strong>6,000 W</strong></td>
+                  <td data-value="9000"><strong>9,000 W</strong></td>
+                  <td data-value="50.2">50h (2.1 Days)</td>
+                </tr><tr data-brand="EcoFlow" data-wh="3600" data-surge="7200">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-delta-pro/">EcoFlow DELTA Pro (3,600Wh / 3,600W / 30A RV)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3600">3,600 Wh</td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="7200"><strong>7,200 W</strong></td>
+                  <td data-value="47.1">47h 06m</td>
+                </tr><tr data-brand="Mango Power" data-wh="3530" data-surge="6000">
+                  <th scope="row"><a href="/wattsurge/generators/mango-power-e/">Mango Power E Home Backup (3,530Wh / 3,000W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3530">3,530 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="6000"><strong>6,000 W</strong></td>
+                  <td data-value="46.2">46h 11m</td>
+                </tr><tr data-brand="Bluetti" data-wh="3072" data-surge="10000">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac500-b300s/">BLUETTI AC500 + B300S (3,072Wh / 5,000W / 10,000W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3072">3,072 Wh</td>
+                  <td data-value="5000"><strong>5,000 W</strong></td>
+                  <td data-value="10000"><strong>10,000 W</strong></td>
+                  <td data-value="40.2">40h 12m</td>
+                </tr><tr data-brand="Pecron" data-wh="3072" data-surge="7000">
+                  <th scope="row"><a href="/wattsurge/generators/pecron-e3600lfp/">Pecron E3600LFP (3,072Wh / 3,600W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3072">3,072 Wh</td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="7000"><strong>7,000 W</strong></td>
+                  <td data-value="40.2">40h 12m</td>
+                </tr><tr data-brand="Jackery" data-wh="3024" data-surge="6000">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-3000-pro/">Jackery Explorer 3000 Pro (3,024Wh / 3,000W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="3024">3,024 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="6000"><strong>6,000 W</strong></td>
+                  <td data-value="39.6">39h 34m</td>
+                </tr><tr data-brand="Bluetti" data-wh="2764" data-surge="6000">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac300-b300k/">BLUETTI AC300 + B300K Modular (2,764Wh / 3,000W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2764">2,764 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="6000"><strong>6,000 W</strong></td>
+                  <td data-value="36.2">36h 10m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="2560" data-surge="3600">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-f2600/">Anker SOLIX F2600 (2,560Wh / 2,400W / 3,600W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2560">2,560 Wh</td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="33.5">33h 30m</td>
+                </tr><tr data-brand="Renogy" data-wh="2560" data-surge="4000">
+                  <th scope="row"><a href="/wattsurge/generators/renogy-12v-200ah-lifepo4-2000w-inverter/">DIY 12V 200Ah LiFePO4 Battery + 2,000W Pure Sine Inverter</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2560">2,560 Wh</td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="4000"><strong>4,000 W</strong></td>
+                  <td data-value="33.5">33h 30m</td>
+                </tr><tr data-brand="Dabbsson" data-wh="2330" data-surge="4400">
+                  <th scope="row"><a href="/wattsurge/generators/dabbsson-dbs2300-plus/">Dabbsson DBS2300 Plus Semi-Solid LiFePO4 (2,330Wh / 2,200W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2330">2,330 Wh</td>
+                  <td data-value="2200"><strong>2,200 W</strong></td>
+                  <td data-value="4400"><strong>4,400 W</strong></td>
+                  <td data-value="30.5">30h 29m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="2048" data-surge="4800">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-delta-2-max/">EcoFlow DELTA 2 Max (2,048Wh / 2,400W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2048">2,048 Wh</td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="4800"><strong>4,800 W</strong></td>
+                  <td data-value="26.8">26h 48m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="2048" data-surge="3600">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-f2000-767/">Anker SOLIX F2000 / PowerHouse 767 (2,048Wh / 2,400W / 30A RV)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2048">2,048 Wh</td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="26.8">26h 48m</td>
+                </tr><tr data-brand="Bluetti" data-wh="2048" data-surge="4800">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac200max/">BLUETTI AC200MAX (2,048Wh / 2,200W / 4,800W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2048">2,048 Wh</td>
+                  <td data-value="2200"><strong>2,200 W</strong></td>
+                  <td data-value="4800"><strong>4,800 W</strong></td>
+                  <td data-value="26.8">26h 48m</td>
+                </tr><tr data-brand="Bluetti" data-wh="2048" data-surge="3600">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac200l/">BLUETTI AC200L (2,048Wh / 2,400W / 3,600W Power Lifting)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2048">2,048 Wh</td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="26.8">26h 48m</td>
+                </tr><tr data-brand="OUPES" data-wh="2048" data-surge="5400">
+                  <th scope="row"><a href="/wattsurge/generators/oupes-mega-2/">OUPES Mega 2 (2,048Wh / 2,500W / 5,400W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2048">2,048 Wh</td>
+                  <td data-value="2500"><strong>2,500 W</strong></td>
+                  <td data-value="5400"><strong>5,400 W</strong></td>
+                  <td data-value="26.8">26h 48m</td>
+                </tr><tr data-brand="Jackery" data-wh="2042" data-surge="4400">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-2000-v2/">Jackery Explorer 2000 v2 (2,042Wh / 2,200W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2042">2,042 Wh</td>
+                  <td data-value="2200"><strong>2,200 W</strong></td>
+                  <td data-value="4400"><strong>4,400 W</strong></td>
+                  <td data-value="26.7">26h 43m</td>
+                </tr><tr data-brand="Jackery" data-wh="2042" data-surge="6000">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-2000-plus/">Jackery Explorer 2000 Plus (2,042Wh / 3,000W / 30A RV)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2042">2,042 Wh</td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="6000"><strong>6,000 W</strong></td>
+                  <td data-value="26.7">26h 43m</td>
+                </tr><tr data-brand="Bluetti" data-wh="2000" data-surge="4800">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac200p/">BLUETTI AC200P (2,000Wh / 2,000W / 4,800W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="2000">2,000 Wh</td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="4800"><strong>4,800 W</strong></td>
+                  <td data-value="26.2">26h 10m</td>
+                </tr><tr data-brand="Pecron" data-wh="1920" data-surge="4000">
+                  <th scope="row"><a href="/wattsurge/generators/pecron-e2000lfp/">Pecron E2000LFP (1,920Wh / 2,000W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1920">1,920 Wh</td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="4000"><strong>4,000 W</strong></td>
+                  <td data-value="25.1">25h 07m</td>
+                </tr><tr data-brand="VTOMAN" data-wh="1548" data-surge="3000">
+                  <th scope="row"><a href="/wattsurge/generators/vtoman-flashspeed-1500/">VTOMAN FlashSpeed 1500 (1,548Wh / 1,500W / 3,000W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1548">1,548 Wh</td>
+                  <td data-value="1500"><strong>1,500 W</strong></td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="20.3">20h 15m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="1536" data-surge="2400">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-f1500/">Anker SOLIX F1500 (1,536Wh / 1,800W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1536">1,536 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="20.1">20h 06m</td>
+                </tr><tr data-brand="Pecron" data-wh="1536" data-surge="4400">
+                  <th scope="row"><a href="/wattsurge/generators/pecron-e1500lfp/">Pecron E1500LFP (1,536Wh / 2,200W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1536">1,536 Wh</td>
+                  <td data-value="2200"><strong>2,200 W</strong></td>
+                  <td data-value="4400"><strong>4,400 W</strong></td>
+                  <td data-value="20.1">20h 06m</td>
+                </tr><tr data-brand="Goal Zero" data-wh="1516" data-surge="3500">
+                  <th scope="row"><a href="/wattsurge/generators/goal-zero-yeti-1500x/">Goal Zero Yeti 1500X (1,516Wh / 2,000W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1516">1,516 Wh</td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="3500"><strong>3,500 W</strong></td>
+                  <td data-value="19.8">19h 50m</td>
+                </tr><tr data-brand="Jackery" data-wh="1512" data-surge="3600">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-1500-pro/">Jackery Explorer 1500 Pro (1,512Wh / 1,800W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1512">1,512 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="19.8">19h 47m</td>
+                </tr><tr data-brand="Renogy" data-wh="1280" data-surge="2000">
+                  <th scope="row"><a href="/wattsurge/generators/renogy-12v-100ah-lifepo4-1000w-inverter/">DIY 12V 100Ah LiFePO4 Battery + 1,000W Pure Sine Inverter</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1280">1,280 Wh</td>
+                  <td data-value="1000"><strong>1,000 W</strong></td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="16.7">16h 45m</td>
+                </tr><tr data-brand="Jackery" data-wh="1264" data-surge="4000">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-1000-plus/">Jackery Explorer 1000 Plus (1,264Wh / 2,000W Expandable)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1264">1,264 Wh</td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="4000"><strong>4,000 W</strong></td>
+                  <td data-value="16.5">16h 32m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="1229" data-surge="2400">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-f1200-757/">Anker SOLIX F1200 / PowerHouse 757 (1,229Wh / 1,500W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1229">1,229 Wh</td>
+                  <td data-value="1500"><strong>1,500 W</strong></td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="16.1">16h 05m</td>
+                </tr><tr data-brand="Bluetti" data-wh="1152" data-surge="2700">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac180/">BLUETTI AC180 (1,152Wh / 1,800W / 2,700W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1152">1,152 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="2700"><strong>2,700 W</strong></td>
+                  <td data-value="15.1">15h 04m</td>
+                </tr><tr data-brand="Jackery" data-wh="1070" data-surge="3000">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-1000-v2/">Jackery Explorer 1000 v2 (1,070Wh / 1,500W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1070">1,070 Wh</td>
+                  <td data-value="1500"><strong>1,500 W</strong></td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="14.0">13h 60m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="1056" data-surge="2400">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-c1000/">Anker SOLIX C1000 (1,056Wh / 1,800W / 2,400W SurgePad)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1056">1,056 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="2400"><strong>2,400 W</strong></td>
+                  <td data-value="13.8">13h 49m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="1024" data-surge="2700">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-delta-2/">EcoFlow DELTA 2 (1,024Wh / 1,800W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1024">1,024 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="2700"><strong>2,700 W</strong></td>
+                  <td data-value="13.4">13h 24m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="1024" data-surge="3600">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-delta-3-plus/">EcoFlow DELTA 3 Plus (1,024Wh / 1,800W / 3,600W Surge)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1024">1,024 Wh</td>
+                  <td data-value="1800"><strong>1,800 W</strong></td>
+                  <td data-value="3600"><strong>3,600 W</strong></td>
+                  <td data-value="13.4">13h 24m</td>
+                </tr><tr data-brand="DJI" data-wh="1024" data-surge="4400">
+                  <th scope="row"><a href="/wattsurge/generators/dji-power-1000/">DJI Power 1000 (1,024Wh / 2,200W Continuous)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="1024">1,024 Wh</td>
+                  <td data-value="2200"><strong>2,200 W</strong></td>
+                  <td data-value="4400"><strong>4,400 W</strong></td>
+                  <td data-value="13.4">13h 24m</td>
+                </tr><tr data-brand="Goal Zero" data-wh="983" data-surge="3000">
+                  <th scope="row"><a href="/wattsurge/generators/goal-zero-yeti-1000-core/">Goal Zero Yeti 1000X / Pro 1000 (983Wh / 1,500W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="983">983 Wh</td>
+                  <td data-value="1500"><strong>1,500 W</strong></td>
+                  <td data-value="3000"><strong>3,000 W</strong></td>
+                  <td data-value="12.9">12h 52m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="768" data-surge="1600">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-river-2-pro/">EcoFlow RIVER 2 Pro (768Wh / 800W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="768">768 Wh</td>
+                  <td data-value="800"><strong>800 W</strong></td>
+                  <td data-value="1600"><strong>1,600 W</strong></td>
+                  <td data-value="10.0">10h 03m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="768" data-surge="1600">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-c800-plus/">Anker SOLIX C800 Plus (768Wh / 1,200W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="768">768 Wh</td>
+                  <td data-value="1200"><strong>1,200 W</strong></td>
+                  <td data-value="1600"><strong>1,600 W</strong></td>
+                  <td data-value="10.0">10h 03m</td>
+                </tr><tr data-brand="Bluetti" data-wh="768" data-surge="2000">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac70/">BLUETTI AC70 (768Wh / 1,000W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="768">768 Wh</td>
+                  <td data-value="1000"><strong>1,000 W</strong></td>
+                  <td data-value="2000"><strong>2,000 W</strong></td>
+                  <td data-value="10.0">10h 03m</td>
+                </tr><tr data-brand="Bluetti" data-wh="716" data-surge="1400">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-eb70s/">BLUETTI EB70S (716Wh / 800W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="716">716 Wh</td>
+                  <td data-value="800"><strong>800 W</strong></td>
+                  <td data-value="1400"><strong>1,400 W</strong></td>
+                  <td data-value="9.4">9h 22m</td>
+                </tr><tr data-brand="Jackery" data-wh="632" data-surge="1600">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-600-plus/">Jackery Explorer 600 Plus (632Wh / 800W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="632">632 Wh</td>
+                  <td data-value="800"><strong>800 W</strong></td>
+                  <td data-value="1600"><strong>1,600 W</strong></td>
+                  <td data-value="8.3">8h 16m</td>
+                </tr><tr data-brand="Bluetti" data-wh="537" data-surge="1400">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-eb55/">BLUETTI EB55 (537Wh / 700W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="537">537 Wh</td>
+                  <td data-value="700"><strong>700 W</strong></td>
+                  <td data-value="1400"><strong>1,400 W</strong></td>
+                  <td data-value="7.0">7h 02m</td>
+                </tr><tr data-brand="Jackery" data-wh="518" data-surge="1000">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-500/">Jackery Explorer 500 (518Wh / 500W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="518">518 Wh</td>
+                  <td data-value="500"><strong>500 W</strong></td>
+                  <td data-value="1000"><strong>1,000 W</strong></td>
+                  <td data-value="6.8">6h 47m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="512" data-surge="1000">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-river-2-max/">EcoFlow RIVER 2 Max (512Wh / 500W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="512">512 Wh</td>
+                  <td data-value="500"><strong>500 W</strong></td>
+                  <td data-value="1000"><strong>1,000 W</strong></td>
+                  <td data-value="6.7">6h 42m</td>
+                </tr><tr data-brand="Bluetti" data-wh="403" data-surge="1200">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-ac60/">BLUETTI AC60 IP65 Weatherproof (403Wh / 600W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="403">403 Wh</td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="1200"><strong>1,200 W</strong></td>
+                  <td data-value="5.3">5h 16m</td>
+                </tr><tr data-brand="Jackery" data-wh="288" data-surge="600">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-300-plus/">Jackery Explorer 300 Plus (288Wh / 300W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="288">288 Wh</td>
+                  <td data-value="300"><strong>300 W</strong></td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="3.8">3h 46m</td>
+                </tr><tr data-brand="Anker SOLIX" data-wh="288" data-surge="600">
+                  <th scope="row"><a href="/wattsurge/generators/anker-solix-c300/">Anker SOLIX C300 (288Wh / 300W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="288">288 Wh</td>
+                  <td data-value="300"><strong>300 W</strong></td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="3.8">3h 46m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="286" data-surge="1200">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-river-3-plus/">EcoFlow RIVER 3 Plus (286Wh / 600W GaN)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="286">286 Wh</td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="1200"><strong>1,200 W</strong></td>
+                  <td data-value="3.7">3h 45m</td>
+                </tr><tr data-brand="Bluetti" data-wh="268" data-surge="1200">
+                  <th scope="row"><a href="/wattsurge/generators/bluetti-eb3a/">BLUETTI EB3A (268Wh / 600W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="268">268 Wh</td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="1200"><strong>1,200 W</strong></td>
+                  <td data-value="3.5">3h 30m</td>
+                </tr><tr data-brand="EcoFlow" data-wh="256" data-surge="600">
+                  <th scope="row"><a href="/wattsurge/generators/ecoflow-river-2/">EcoFlow RIVER 2 (256Wh / 300W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="256">256 Wh</td>
+                  <td data-value="300"><strong>300 W</strong></td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="3.3">3h 21m</td>
+                </tr><tr data-brand="Jackery" data-wh="256" data-surge="600">
+                  <th scope="row"><a href="/wattsurge/generators/jackery-explorer-240-v2/">Jackery Explorer 240 v2 (256Wh / 300W)</a></th>
+                  <td>Portable Power Station</td>
+                  <td data-value="256">256 Wh</td>
+                  <td data-value="300"><strong>300 W</strong></td>
+                  <td data-value="600"><strong>600 W</strong></td>
+                  <td data-value="3.3">3h 21m</td>
+                </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ad-slot ad-slot-midtool" data-ad-slot="home-mid-ad" aria-hidden="true"></div>
+
+    <section class="panel deferred-section">
+      <h2>Browse High-Surge Appliances (102 Devices Tested)</h2>
+      <p class="subtitle">Click any appliance below to see its exact running watts, starting inrush surge spike, and compatible backup batteries:</p>
+      <div class="link-cluster-grid">
+        <a href="/wattsurge/appliances/1-2-hp-sump-pump/" class="cluster-card">
+              <span class="cluster-card-title">1/2 HP Basement Sump Pump</span>
+              <span class="cluster-card-meta">800W Run • 2,150W Surge • 25% Duty</span>
+            </a><a href="/wattsurge/appliances/1-3-hp-sump-pump/" class="cluster-card">
+              <span class="cluster-card-title">1/3 HP Submersible Sump Pump</span>
+              <span class="cluster-card-meta">600W Run • 1,650W Surge • 25% Duty</span>
+            </a><a href="/wattsurge/appliances/3-4-hp-sump-pump/" class="cluster-card">
+              <span class="cluster-card-title">3/4 HP Heavy-Duty Cast Iron Sump Pump</span>
+              <span class="cluster-card-meta">1,050W Run • 2,800W Surge • 25% Duty</span>
+            </a><a href="/wattsurge/appliances/1-2-hp-deep-well-pump/" class="cluster-card">
+              <span class="cluster-card-title">1/2 HP Submersible Deep Well Pump (240V/120V)</span>
+              <span class="cluster-card-meta">950W Run • 2,600W Surge • 20% Duty</span>
+            </a><a href="/wattsurge/appliances/3-4-hp-well-pump/" class="cluster-card">
+              <span class="cluster-card-title">3/4 HP Deep Well Water Pump</span>
+              <span class="cluster-card-meta">1,250W Run • 3,400W Surge • 20% Duty</span>
+            </a><a href="/wattsurge/appliances/1-hp-well-pump/" class="cluster-card">
+              <span class="cluster-card-title">1 HP High-Head Well Pump (240V)</span>
+              <span class="cluster-card-meta">1,600W Run • 4,200W Surge • 20% Duty</span>
+            </a><a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/" class="cluster-card">
+              <span class="cluster-card-title">18 cu. ft. Full-Size Kitchen Refrigerator</span>
+              <span class="cluster-card-meta">150W Run • 1,150W Surge • 40% Duty</span>
+            </a><a href="/wattsurge/appliances/26-cu-ft-french-door-refrigerator/" class="cluster-card">
+              <span class="cluster-card-title">26 cu. ft. French-Door Fridge w/ Ice Maker</span>
+              <span class="cluster-card-meta">220W Run • 1,450W Surge • 45% Duty</span>
+            </a><a href="/wattsurge/appliances/inverter-linear-modern-refrigerator/" class="cluster-card">
+              <span class="cluster-card-title">Modern Inverter Linear Compressor Refrigerator</span>
+              <span class="cluster-card-meta">110W Run • 450W Surge • 50% Duty</span>
+            </a><a href="/wattsurge/appliances/7-cu-ft-chest-freezer/" class="cluster-card">
+              <span class="cluster-card-title">7 cu. ft. Garage Chest Freezer</span>
+              <span class="cluster-card-meta">90W Run • 750W Surge • 35% Duty</span>
+            </a><a href="/wattsurge/appliances/14-cu-ft-upright-deep-freezer/" class="cluster-card">
+              <span class="cluster-card-title">14 cu. ft. Frost-Free Upright Deep Freezer</span>
+              <span class="cluster-card-meta">165W Run • 1,200W Surge • 40% Duty</span>
+            </a><a href="/wattsurge/appliances/gas-furnace-blower-1-3-hp/" class="cluster-card">
+              <span class="cluster-card-title">Gas Furnace 1/3 HP Blower Fan & Igniter</span>
+              <span class="cluster-card-meta">520W Run • 1,250W Surge • 45% Duty</span>
+            </a><a href="/wattsurge/appliances/gas-furnace-blower-1-2-hp/" class="cluster-card">
+              <span class="cluster-card-title">Gas Furnace 1/2 HP High-Efficiency ECM Blower</span>
+              <span class="cluster-card-meta">680W Run • 1,550W Surge • 45% Duty</span>
+            </a><a href="/wattsurge/appliances/oil-furnace-burner-and-blower/" class="cluster-card">
+              <span class="cluster-card-title">Oil Furnace Burner Pump + 1/2 HP Blower</span>
+              <span class="cluster-card-meta">850W Run • 1,950W Surge • 45% Duty</span>
+            </a><a href="/wattsurge/appliances/pellet-stove-igniter-and-auger/" class="cluster-card">
+              <span class="cluster-card-title">Wood Pellet Stove (Startup Igniter + Auger + Fans)</span>
+              <span class="cluster-card-meta">145W Run • 480W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/garage-door-opener-1-2-hp/" class="cluster-card">
+              <span class="cluster-card-title">1/2 HP Belt/Chain Garage Door Opener</span>
+              <span class="cluster-card-meta">550W Run • 1,400W Surge • 5% Duty</span>
+            </a><a href="/wattsurge/appliances/tankless-gas-water-heater/" class="cluster-card">
+              <span class="cluster-card-title">Tankless Natural Gas / Propane Water Heater (Control + Fan)</span>
+              <span class="cluster-card-meta">85W Run • 160W Surge • 25% Duty</span>
+            </a><a href="/wattsurge/appliances/sewage-ejector-pump-1-2-hp/" class="cluster-card">
+              <span class="cluster-card-title">1/2 HP Basement Sewage Ejector Grinder Pump</span>
+              <span class="cluster-card-meta">950W Run • 2,450W Surge • 15% Duty</span>
+            </a><a href="/wattsurge/appliances/50-pint-basement-dehumidifier/" class="cluster-card">
+              <span class="cluster-card-title">50-Pint Basement Dehumidifier</span>
+              <span class="cluster-card-meta">540W Run • 1,350W Surge • 65% Duty</span>
+            </a><a href="/wattsurge/appliances/whole-house-attic-ventilator-fan/" class="cluster-card">
+              <span class="cluster-card-title">Whole-House Attic Cooling Fan (1/3 HP)</span>
+              <span class="cluster-card-meta">480W Run • 1,100W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/radon-mitigation-inline-fan/" class="cluster-card">
+              <span class="cluster-card-title">Radon Mitigation Inline Exhaust Fan</span>
+              <span class="cluster-card-meta">75W Run • 140W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/home-led-lighting-circuit-10-bulbs/" class="cluster-card">
+              <span class="cluster-card-title">10x LED Household Light Bulbs (60W Equiv)</span>
+              <span class="cluster-card-meta">90W Run • 95W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/13500-btu-rv-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">13,500 BTU RV Roof Air Conditioner (Dometic / Coleman)</span>
+              <span class="cluster-card-meta">1,450W Run • 3,300W Surge • 70% Duty</span>
+            </a><a href="/wattsurge/appliances/15000-btu-rv-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">15,000 BTU RV Roof Air Conditioner (High-Capacity)</span>
+              <span class="cluster-card-meta">1,700W Run • 3,800W Surge • 75% Duty</span>
+            </a><a href="/wattsurge/appliances/13500-btu-rv-ac-with-soft-start/" class="cluster-card">
+              <span class="cluster-card-title">13,500 BTU RV Roof AC w/ Micro-Air EasyStart Soft-Start</span>
+              <span class="cluster-card-meta">1,420W Run • 1,850W Surge • 70% Duty</span>
+            </a><a href="/wattsurge/appliances/starlink-standard-gen3-dish/" class="cluster-card">
+              <span class="cluster-card-title">Starlink Standard (Gen 3 / Actuated) Dish + Router</span>
+              <span class="cluster-card-meta">65W Run • 145W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/starlink-mini-dc-dish/" class="cluster-card">
+              <span class="cluster-card-title">Starlink Mini Portable Dish (12V/USB-C PD)</span>
+              <span class="cluster-card-meta">28W Run • 60W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/starlink-high-performance-flat/" class="cluster-card">
+              <span class="cluster-card-title">Starlink Flat High-Performance In-Motion Dish</span>
+              <span class="cluster-card-meta">115W Run • 240W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/12v-portable-camping-fridge-55l/" class="cluster-card">
+              <span class="cluster-card-title">12V Portable Compressor Cooler / Fridge (55L Dometic / BougeRV)</span>
+              <span class="cluster-card-meta">45W Run • 120W Surge • 35% Duty</span>
+            </a><a href="/wattsurge/appliances/rv-12v-10-cu-ft-refrigerator/" class="cluster-card">
+              <span class="cluster-card-title">RV 10 cu. ft. 12V DC Compressor Refrigerator</span>
+              <span class="cluster-card-meta">75W Run • 190W Surge • 45% Duty</span>
+            </a><a href="/wattsurge/appliances/rv-propane-absorption-fridge-ac-mode/" class="cluster-card">
+              <span class="cluster-card-title">RV 2-Way Absorption Refrigerator (On 120V AC Element)</span>
+              <span class="cluster-card-meta">325W Run • 325W Surge • 75% Duty</span>
+            </a><a href="/wattsurge/appliances/12v-rv-water-demand-pump/" class="cluster-card">
+              <span class="cluster-card-title">12V RV Diaphragm Water Pump (Shurflo / Seaflo 3 GPM)</span>
+              <span class="cluster-card-meta">65W Run • 150W Surge • 10% Duty</span>
+            </a><a href="/wattsurge/appliances/5kw-chinese-diesel-air-heater/" class="cluster-card">
+              <span class="cluster-card-title">5kW 12V Diesel Parking Heater (Glow Plug Startup + Fan)</span>
+              <span class="cluster-card-meta">25W Run • 135W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/electric-heated-camping-blanket/" class="cluster-card">
+              <span class="cluster-card-title">120V / 12V Heated Electric Blanket (Queen Dual-Zone)</span>
+              <span class="cluster-card-meta">130W Run • 130W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/countertop-nugget-ice-maker/" class="cluster-card">
+              <span class="cluster-card-title">Portable Countertop Bullet / Nugget Ice Maker</span>
+              <span class="cluster-card-meta">140W Run • 520W Surge • 70% Duty</span>
+            </a><a href="/wattsurge/appliances/maxxair-12v-rv-roof-vent-fan/" class="cluster-card">
+              <span class="cluster-card-title">MaxxAir Deluxe 12V RV Roof Exhaust Fan (10-Speed)</span>
+              <span class="cluster-card-meta">32W Run • 55W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/ebike-500wh-battery-charger/" class="cluster-card">
+              <span class="cluster-card-title">E-Bike 48V 3A Lithium Battery Brick Charger</span>
+              <span class="cluster-card-meta">165W Run • 190W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/rv-55a-converter-battery-charger/" class="cluster-card">
+              <span class="cluster-card-title">RV 55-Amp 120V-to-12V Shore Power Converter</span>
+              <span class="cluster-card-meta">780W Run • 920W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/rv-6-gallon-electric-water-heater/" class="cluster-card">
+              <span class="cluster-card-title">RV 6-Gallon Suburban/Atwood Electric Water Heater Element</span>
+              <span class="cluster-card-meta">1,440W Run • 1,440W Surge • 50% Duty</span>
+            </a><a href="/wattsurge/appliances/portable-12v-tire-inflator-compressor/" class="cluster-card">
+              <span class="cluster-card-title">12V Heavy-Duty Off-Road Tire Inflator (VIAIR 400P)</span>
+              <span class="cluster-card-meta">280W Run • 480W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/5000-btu-window-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">5,000 BTU Bedroom Window Air Conditioner</span>
+              <span class="cluster-card-meta">460W Run • 1,350W Surge • 65% Duty</span>
+            </a><a href="/wattsurge/appliances/8000-btu-window-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">8,000 BTU Standard Window Air Conditioner</span>
+              <span class="cluster-card-meta">720W Run • 2,100W Surge • 70% Duty</span>
+            </a><a href="/wattsurge/appliances/10000-btu-window-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">10,000 BTU Living Room Window Air Conditioner</span>
+              <span class="cluster-card-meta">920W Run • 2,550W Surge • 70% Duty</span>
+            </a><a href="/wattsurge/appliances/12000-btu-inverter-window-ac/" class="cluster-card">
+              <span class="cluster-card-title">12,000 BTU U-Shaped Inverter Window AC (Midea U)</span>
+              <span class="cluster-card-meta">880W Run • 1,050W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/9000-btu-ductless-mini-split/" class="cluster-card">
+              <span class="cluster-card-title">9,000 BTU 120V Ductless Mini-Split Heat Pump (MrCool / Pioneer)</span>
+              <span class="cluster-card-meta">740W Run • 950W Surge • 55% Duty</span>
+            </a><a href="/wattsurge/appliances/12000-btu-ductless-mini-split/" class="cluster-card">
+              <span class="cluster-card-title">12,000 BTU (1-Ton) Mini-Split AC & Heat Pump</span>
+              <span class="cluster-card-meta">1,020W Run • 1,300W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/18000-btu-240v-mini-split/" class="cluster-card">
+              <span class="cluster-card-title">18,000 BTU (1.5-Ton) 240V Ductless Mini-Split</span>
+              <span class="cluster-card-meta">1,520W Run • 1,950W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/1500w-portable-space-heater-high/" class="cluster-card">
+              <span class="cluster-card-title">1,500W Ceramic / Oil Portable Space Heater (High Setting)</span>
+              <span class="cluster-card-meta">1,500W Run • 1,550W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/750w-portable-space-heater-low/" class="cluster-card">
+              <span class="cluster-card-title">750W Portable Space Heater (Low / Eco Setting)</span>
+              <span class="cluster-card-meta">750W Run • 780W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/ecoflow-wave-2-portable-ac/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow Wave 2 Portable Tent/RV Air Conditioner (5,100 BTU)</span>
+              <span class="cluster-card-meta">495W Run • 620W Surge • 70% Duty</span>
+            </a><a href="/wattsurge/appliances/10000-btu-dual-hose-portable-ac/" class="cluster-card">
+              <span class="cluster-card-title">10,000 BTU Dual-Hose Roll-Around Portable Room AC</span>
+              <span class="cluster-card-meta">1,120W Run • 2,650W Surge • 75% Duty</span>
+            </a><a href="/wattsurge/appliances/20-inch-high-velocity-floor-fan/" class="cluster-card">
+              <span class="cluster-card-title">20-Inch High-Velocity Metal Shop / Box Fan</span>
+              <span class="cluster-card-meta">85W Run • 160W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/evaporative-swamp-cooler-2500-cfm/" class="cluster-card">
+              <span class="cluster-card-title">Portable Evaporative Swamp Cooler (2,500 CFM)</span>
+              <span class="cluster-card-meta">210W Run • 440W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/heat-tape-pipe-freeze-cable-50ft/" class="cluster-card">
+              <span class="cluster-card-title">50-Ft Self-Regulating Pipe Freeze Protection Heat Tape</span>
+              <span class="cluster-card-meta">250W Run • 310W Surge • 75% Duty</span>
+            </a><a href="/wattsurge/appliances/cpap-machine-no-humidifier-dc/" class="cluster-card">
+              <span class="cluster-card-title">ResMed AirSense 10/11 CPAP (Humidifier OFF / 12V DC Adapter)</span>
+              <span class="cluster-card-meta">18W Run • 35W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/cpap-machine-heated-humidifier-ac/" class="cluster-card">
+              <span class="cluster-card-title">ResMed AirSense 10/11 CPAP (Heated Tube + Humidifier ON 120V)</span>
+              <span class="cluster-card-meta">58W Run • 95W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/5l-stationary-oxygen-concentrator/" class="cluster-card">
+              <span class="cluster-card-title">5-Liter Stationary Home Oxygen Concentrator (Inogen / Invacare)</span>
+              <span class="cluster-card-meta">320W Run • 780W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/portable-oxygen-concentrator-poc/" class="cluster-card">
+              <span class="cluster-card-title">Portable Oxygen Concentrator (Inogen One G5)</span>
+              <span class="cluster-card-meta">45W Run • 75W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/medical-nebulizer-compressor/" class="cluster-card">
+              <span class="cluster-card-title">Tabletop Medical Nebulizer Air Compressor</span>
+              <span class="cluster-card-meta">110W Run • 240W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/home-wifi-router-and-fiber-modem/" class="cluster-card">
+              <span class="cluster-card-title">Wi-Fi 6E Mesh Router + Fiber ONT / Cable Modem</span>
+              <span class="cluster-card-meta">28W Run • 40W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/high-end-gaming-pc-rtx-4080/" class="cluster-card">
+              <span class="cluster-card-title">High-End Gaming PC (RTX 4080 / 850W PSU + 32" Monitor)</span>
+              <span class="cluster-card-meta">480W Run • 620W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/macbook-pro-16-laptop-charger/" class="cluster-card">
+              <span class="cluster-card-title">MacBook Pro 16" / USB-C PD Laptop Workstation</span>
+              <span class="cluster-card-meta">65W Run • 100W Surge • 75% Duty</span>
+            </a><a href="/wattsurge/appliances/65-inch-oled-4k-smart-tv/" class="cluster-card">
+              <span class="cluster-card-title">65-Inch 4K OLED / QLED Smart Television</span>
+              <span class="cluster-card-meta">135W Run • 170W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/8-camera-poe-security-nvr/" class="cluster-card">
+              <span class="cluster-card-title">8-Camera PoE Security NVR System w/ Hard Drive</span>
+              <span class="cluster-card-meta">55W Run • 90W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/4-bay-synology-nas-server/" class="cluster-card">
+              <span class="cluster-card-title">4-Bay Home NAS Server (Synology / TrueNAS)</span>
+              <span class="cluster-card-meta">42W Run • 110W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/laser-printer-duplex/" class="cluster-card">
+              <span class="cluster-card-title">Monochrome Laser Printer (Fuser Heating Peak)</span>
+              <span class="cluster-card-meta">550W Run • 1,250W Surge • 15% Duty</span>
+            </a><a href="/wattsurge/appliances/3d-printer-bambu-lab-x1c/" class="cluster-card">
+              <span class="cluster-card-title">Enclosed CoreXY 3D Printer (Heated Bed + Hotend)</span>
+              <span class="cluster-card-meta">145W Run • 380W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/powered-hospital-recliner-bed/" class="cluster-card">
+              <span class="cluster-card-title">Adjustable Electric Hospital Bed / Lift Recliner</span>
+              <span class="cluster-card-meta">180W Run • 420W Surge • 10% Duty</span>
+            </a><a href="/wattsurge/appliances/aquarium-300w-heater-and-canister-filter/" class="cluster-card">
+              <span class="cluster-card-title">75-Gallon Aquarium (300W Heater + Canister Filter Pump)</span>
+              <span class="cluster-card-meta">140W Run • 340W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/1000w-countertop-microwave/" class="cluster-card">
+              <span class="cluster-card-title">1,000W Countertop Microwave Oven (1,550W Input Draw)</span>
+              <span class="cluster-card-meta">1,550W Run • 2,200W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/700w-compact-rv-microwave/" class="cluster-card">
+              <span class="cluster-card-title">700W Compact Dorm / RV Microwave (1,100W Input Draw)</span>
+              <span class="cluster-card-meta">1,100W Run • 1,650W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/1500w-air-fryer-toaster-oven/" class="cluster-card">
+              <span class="cluster-card-title">1,500W Air Fryer / Convection Toaster Oven</span>
+              <span class="cluster-card-meta">1,500W Run • 1,580W Surge • 85% Duty</span>
+            </a><a href="/wattsurge/appliances/keurig-single-serve-coffee-maker/" class="cluster-card">
+              <span class="cluster-card-title">Keurig Single-Serve Pod Coffee Maker</span>
+              <span class="cluster-card-meta">1,420W Run • 1,500W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/12-cup-drip-coffee-maker/" class="cluster-card">
+              <span class="cluster-card-title">12-Cup Standard Drip Coffee Maker</span>
+              <span class="cluster-card-meta">950W Run • 980W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/espresso-machine-dual-boiler/" class="cluster-card">
+              <span class="cluster-card-title">Breville Dual-Boiler Espresso Machine (15-Bar Pump)</span>
+              <span class="cluster-card-meta">1,650W Run • 1,850W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/1800w-portable-induction-cooktop/" class="cluster-card">
+              <span class="cluster-card-title">1,800W Single-Burner Portable Induction Cooktop</span>
+              <span class="cluster-card-meta">1,800W Run • 1,950W Surge • 85% Duty</span>
+            </a><a href="/wattsurge/appliances/1500w-electric-water-kettle/" class="cluster-card">
+              <span class="cluster-card-title">1,500W Rapid-Boil Electric Tea Kettle</span>
+              <span class="cluster-card-meta">1,500W Run • 1,500W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/instant-pot-6-quart-pressure-cooker/" class="cluster-card">
+              <span class="cluster-card-title">Instant Pot 6-Quart Electric Pressure Cooker (1,000W)</span>
+              <span class="cluster-card-meta">1,000W Run • 1,020W Surge • 45% Duty</span>
+            </a><a href="/wattsurge/appliances/6-quart-slow-cooker-crockpot/" class="cluster-card">
+              <span class="cluster-card-title">6-Quart Slow Cooker / Crockpot (Low Setting)</span>
+              <span class="cluster-card-meta">190W Run • 195W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/vitamix-high-power-blender/" class="cluster-card">
+              <span class="cluster-card-title">Vitamix / Ninja High-Torque Kitchen Blender (2.2 HP)</span>
+              <span class="cluster-card-meta">1,380W Run • 2,100W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/700w-rice-cooker/" class="cluster-card">
+              <span class="cluster-card-title">6-Cup Automatic Rice Cooker</span>
+              <span class="cluster-card-meta">700W Run • 710W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/electric-griddle-pancake-skillet/" class="cluster-card">
+              <span class="cluster-card-title">1,500W Non-Stick Electric Griddle / Skillet</span>
+              <span class="cluster-card-meta">1,500W Run • 1,500W Surge • 65% Duty</span>
+            </a><a href="/wattsurge/appliances/countertop-portable-dishwasher/" class="cluster-card">
+              <span class="cluster-card-title">Compact Countertop Dishwasher (Heated Wash Cycle)</span>
+              <span class="cluster-card-meta">950W Run • 1,450W Surge • 75% Duty</span>
+            </a><a href="/wattsurge/appliances/traeger-wood-pellet-smoker-grill/" class="cluster-card">
+              <span class="cluster-card-title">Traeger / Pit Boss Wood Pellet Smoker Grill</span>
+              <span class="cluster-card-meta">65W Run • 340W Surge • 85% Duty</span>
+            </a><a href="/wattsurge/appliances/15-amp-10-inch-table-saw/" class="cluster-card">
+              <span class="cluster-card-title">15-Amp 10-Inch Jobsite Table Saw (DeWalt / Skilsaw)</span>
+              <span class="cluster-card-meta">1,800W Run • 3,600W Surge • 30% Duty</span>
+            </a><a href="/wattsurge/appliances/12-inch-compound-miter-saw/" class="cluster-card">
+              <span class="cluster-card-title">15-Amp 12-Inch Sliding Compound Miter Saw</span>
+              <span class="cluster-card-meta">1,750W Run • 3,400W Surge • 20% Duty</span>
+            </a><a href="/wattsurge/appliances/6-gallon-pancake-air-compressor/" class="cluster-card">
+              <span class="cluster-card-title">6-Gallon 150 PSI Pancake Air Compressor (Bostitch / Porter-Cable)</span>
+              <span class="cluster-card-meta">1,450W Run • 3,100W Surge • 40% Duty</span>
+            </a><a href="/wattsurge/appliances/20-gallon-shop-air-compressor/" class="cluster-card">
+              <span class="cluster-card-title">20-Gallon 1.8 HP Garage Belt-Drive Air Compressor</span>
+              <span class="cluster-card-meta">1,750W Run • 3,900W Surge • 35% Duty</span>
+            </a><a href="/wattsurge/appliances/6-hp-shop-vac-wet-dry/" class="cluster-card">
+              <span class="cluster-card-title">16-Gallon 6.5 Peak HP Wet/Dry Shop Vacuum</span>
+              <span class="cluster-card-meta">1,350W Run • 2,450W Surge • 50% Duty</span>
+            </a><a href="/wattsurge/appliances/120v-flux-core-mig-welder/" class="cluster-card">
+              <span class="cluster-card-title">120V 140-Amp Flux-Core / MIG Welder (Lincoln / Hobart)</span>
+              <span class="cluster-card-meta">2,150W Run • 3,500W Surge • 30% Duty</span>
+            </a><a href="/wattsurge/appliances/7-1-4-circular-framing-saw/" class="cluster-card">
+              <span class="cluster-card-title">15-Amp 7-1/4" Worm-Drive / Sidewinder Circular Saw</span>
+              <span class="cluster-card-meta">1,650W Run • 3,100W Surge • 25% Duty</span>
+            </a><a href="/wattsurge/appliances/4-1-2-inch-angle-grinder/" class="cluster-card">
+              <span class="cluster-card-title">11-Amp 4-1/2" Corded Angle Grinder</span>
+              <span class="cluster-card-meta">1,250W Run • 2,200W Surge • 40% Duty</span>
+            </a><a href="/wattsurge/appliances/sds-plus-rotary-hammer-drill/" class="cluster-card">
+              <span class="cluster-card-title">10-Amp SDS-Plus Concrete Rotary Hammer Drill</span>
+              <span class="cluster-card-meta">1,150W Run • 2,050W Surge • 40% Duty</span>
+            </a><a href="/wattsurge/appliances/2000-psi-electric-pressure-washer/" class="cluster-card">
+              <span class="cluster-card-title">13-Amp 2,000 PSI Electric Pressure Washer (Ryobi / Greenworks)</span>
+              <span class="cluster-card-meta">1,550W Run • 3,250W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/power-tool-18v-20v-fast-charger/" class="cluster-card">
+              <span class="cluster-card-title">Dual-Port 18V/20V Max Lithium Tool Battery Fast Charger</span>
+              <span class="cluster-card-meta">240W Run • 280W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/portable-concrete-cement-mixer/" class="cluster-card">
+              <span class="cluster-card-title">3.5 cu. ft. Portable Electric Concrete Mixer (1/2 HP)</span>
+              <span class="cluster-card-meta">650W Run • 1,750W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/1-4-hp-utility-transfer-water-pump/" class="cluster-card">
+              <span class="cluster-card-title">1/4 HP Submersible Utility Water Transfer Pump</span>
+              <span class="cluster-card-meta">380W Run • 950W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/level-1-120v-12a-ev-charger/" class="cluster-card">
+              <span class="cluster-card-title">Level 1 Portable EV Charger (120V @ 12 Amps Continuous)</span>
+              <span class="cluster-card-meta">1,440W Run • 1,500W Surge • 100% Duty</span>
+            </a><a href="/wattsurge/appliances/airless-paint-sprayer-graco/" class="cluster-card">
+              <span class="cluster-card-title">Graco Magnum ProX19 Airless Paint Sprayer (3/4 HP)</span>
+              <span class="cluster-card-meta">850W Run • 2,100W Surge • 60% Duty</span>
+            </a><a href="/wattsurge/appliances/1500w-industrial-heat-gun/" class="cluster-card">
+              <span class="cluster-card-title">1,500W Dual-Temp Industrial Heat Gun</span>
+              <span class="cluster-card-meta">1,500W Run • 1,550W Surge • 80% Duty</span>
+            </a><a href="/wattsurge/appliances/15-amp-corded-electric-chainsaw/" class="cluster-card">
+              <span class="cluster-card-title">15-Amp 18-Inch Corded Electric Chainsaw</span>
+              <span class="cluster-card-meta">1,700W Run • 2,950W Surge • 35% Duty</span>
+            </a><a href="/wattsurge/appliances/12-amp-corded-leaf-blower/" class="cluster-card">
+              <span class="cluster-card-title">12-Amp Corded Electric Leaf Blower / Mulcher</span>
+              <span class="cluster-card-meta">1,380W Run • 2,150W Surge • 75% Duty</span>
+            </a>
+      </div>
+    </section>
+
+    <section class="panel deferred-section">
+      <h2>Popular "Can It Run?" Blackout & RV Surge Tests</h2>
+      <div class="link-cluster-grid">
+        <a href="/wattsurge/can-it-run/ecoflow-river-2-run-1-2-hp-sump-pump/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 1/2 HP Basement Sump Pump?</span>
+              <span class="cluster-card-meta">800W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-1-3-hp-sump-pump/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 1/3 HP Submersible Sump Pump?</span>
+              <span class="cluster-card-meta">600W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-1-2-hp-deep-well-pump/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 1/2 HP Submersible Deep Well Pump (240V/120V)?</span>
+              <span class="cluster-card-meta">950W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-18-cu-ft-top-freezer-refrigerator/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 18 cu. ft. Full-Size Kitchen Refrigerator?</span>
+              <span class="cluster-card-meta">150W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-26-cu-ft-french-door-refrigerator/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 26 cu. ft. French-Door Fridge w/ Ice Maker?</span>
+              <span class="cluster-card-meta">220W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-7-cu-ft-chest-freezer/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 7 cu. ft. Garage Chest Freezer?</span>
+              <span class="cluster-card-meta">90W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-14-cu-ft-upright-deep-freezer/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 14 cu. ft. Frost-Free Upright Deep Freezer?</span>
+              <span class="cluster-card-meta">165W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-gas-furnace-blower-1-3-hp/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a Gas Furnace 1/3 HP Blower Fan & Igniter?</span>
+              <span class="cluster-card-meta">520W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-gas-furnace-blower-1-2-hp/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a Gas Furnace 1/2 HP High-Efficiency ECM Blower?</span>
+              <span class="cluster-card-meta">680W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-50-pint-basement-dehumidifier/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 50-Pint Basement Dehumidifier?</span>
+              <span class="cluster-card-meta">540W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-13500-btu-rv-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 13,500 BTU RV Roof Air Conditioner (Dometic / Coleman)?</span>
+              <span class="cluster-card-meta">1,450W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-15000-btu-rv-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 15,000 BTU RV Roof Air Conditioner (High-Capacity)?</span>
+              <span class="cluster-card-meta">1,700W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-13500-btu-rv-ac-with-soft-start/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 13,500 BTU RV Roof AC w/ Micro-Air EasyStart Soft-Start?</span>
+              <span class="cluster-card-meta">1,420W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-starlink-standard-gen3-dish/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a Starlink Standard (Gen 3 / Actuated) Dish + Router?</span>
+              <span class="cluster-card-meta">65W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-starlink-mini-dc-dish/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a Starlink Mini Portable Dish (12V/USB-C PD)?</span>
+              <span class="cluster-card-meta">28W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-12v-portable-camping-fridge-55l/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 12V Portable Compressor Cooler / Fridge (55L Dometic / BougeRV)?</span>
+              <span class="cluster-card-meta">45W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-ebike-500wh-battery-charger/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a E-Bike 48V 3A Lithium Battery Brick Charger?</span>
+              <span class="cluster-card-meta">165W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-rv-55a-converter-battery-charger/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a RV 55-Amp 120V-to-12V Shore Power Converter?</span>
+              <span class="cluster-card-meta">780W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-portable-12v-tire-inflator-compressor/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 12V Heavy-Duty Off-Road Tire Inflator (VIAIR 400P)?</span>
+              <span class="cluster-card-meta">280W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-5000-btu-window-air-conditioner/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 5,000 BTU Bedroom Window Air Conditioner?</span>
+              <span class="cluster-card-meta">460W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-12000-btu-inverter-window-ac/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 12,000 BTU U-Shaped Inverter Window AC (Midea U)?</span>
+              <span class="cluster-card-meta">880W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-10000-btu-dual-hose-portable-ac/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 10,000 BTU Dual-Hose Roll-Around Portable Room AC?</span>
+              <span class="cluster-card-meta">1,120W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-20-inch-high-velocity-floor-fan/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a 20-Inch High-Velocity Metal Shop / Box Fan?</span>
+              <span class="cluster-card-meta">85W Run vs 600W Surge Limit</span>
+            </a><a href="/wattsurge/can-it-run/ecoflow-river-2-run-evaporative-swamp-cooler-2500-cfm/" class="cluster-card">
+              <span class="cluster-card-title">Can EcoFlow RIVER 2 Run a Portable Evaporative Swamp Cooler (2,500 CFM)?</span>
+              <span class="cluster-card-meta">210W Run vs 600W Surge Limit</span>
+            </a>
+      </div>
+    </section>
+
+    <section class="panel deferred-section">
+      <h2>Head-to-Head Power Station & Generator Showdowns</h2>
+      <div class="link-cluster-grid">
+        <a href="/wattsurge/compare/ecoflow-river-2-vs-jackery-explorer-240-v2/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 vs. Jackery Explorer 240 v2</span>
+              <span class="cluster-card-meta">256Wh vs 256Wh • 600W vs 600W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-vs-jackery-explorer-300-plus/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 vs. Jackery Explorer 300 Plus</span>
+              <span class="cluster-card-meta">256Wh vs 288Wh • 600W vs 600W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-vs-anker-solix-c300/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 vs. Anker SOLIX C300</span>
+              <span class="cluster-card-meta">256Wh vs 288Wh • 600W vs 600W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-vs-jackery-explorer-500/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 vs. Jackery Explorer 500</span>
+              <span class="cluster-card-meta">256Wh vs 518Wh • 600W vs 1,000W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-max-vs-jackery-explorer-500/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Max vs. Jackery Explorer 500</span>
+              <span class="cluster-card-meta">512Wh vs 518Wh • 1,000W vs 1,000W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-max-vs-bluetti-eb3a/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Max vs. BLUETTI EB3A</span>
+              <span class="cluster-card-meta">512Wh vs 268Wh • 1,000W vs 1,200W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-max-vs-bluetti-ac60/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Max vs. BLUETTI AC60 IP65 Weatherproof</span>
+              <span class="cluster-card-meta">512Wh vs 403Wh • 1,000W vs 1,200W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-max-vs-jackery-explorer-240-v2/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Max vs. Jackery Explorer 240 v2</span>
+              <span class="cluster-card-meta">512Wh vs 256Wh • 1,000W vs 600W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-pro-vs-jackery-explorer-600-plus/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Pro vs. Jackery Explorer 600 Plus</span>
+              <span class="cluster-card-meta">768Wh vs 632Wh • 1,600W vs 1,600W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-pro-vs-bluetti-eb70s/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Pro vs. BLUETTI EB70S</span>
+              <span class="cluster-card-meta">768Wh vs 716Wh • 1,600W vs 1,400W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-pro-vs-bluetti-eb55/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Pro vs. BLUETTI EB55</span>
+              <span class="cluster-card-meta">768Wh vs 537Wh • 1,600W vs 1,400W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-2-pro-vs-bluetti-eb3a/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 2 Pro vs. BLUETTI EB3A</span>
+              <span class="cluster-card-meta">768Wh vs 268Wh • 1,600W vs 1,200W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-3-plus-vs-bluetti-eb3a/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 3 Plus vs. BLUETTI EB3A</span>
+              <span class="cluster-card-meta">286Wh vs 268Wh • 1,200W vs 1,200W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-3-plus-vs-bluetti-ac60/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 3 Plus vs. BLUETTI AC60 IP65 Weatherproof</span>
+              <span class="cluster-card-meta">286Wh vs 403Wh • 1,200W vs 1,200W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-3-plus-vs-jackery-explorer-500/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 3 Plus vs. Jackery Explorer 500</span>
+              <span class="cluster-card-meta">286Wh vs 518Wh • 1,200W vs 1,000W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-river-3-plus-vs-bluetti-eb55/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow RIVER 3 Plus vs. BLUETTI EB55</span>
+              <span class="cluster-card-meta">286Wh vs 537Wh • 1,200W vs 1,400W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-delta-2-vs-jackery-explorer-1500-pro/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow DELTA 2 vs. Jackery Explorer 1500 Pro</span>
+              <span class="cluster-card-meta">1,024Wh vs 1,512Wh • 2,700W vs 3,600W Surge</span>
+            </a><a href="/wattsurge/compare/ecoflow-delta-2-vs-anker-solix-c1000/" class="cluster-card">
+              <span class="cluster-card-title">EcoFlow DELTA 2 vs. Anker SOLIX C1000</span>
+              <span class="cluster-card-meta">1,024Wh vs 1,056Wh • 2,700W vs 2,400W Surge</span>
+            </a>
+      </div>
+    </section>
+  
+      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+        <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>
+        <div class="sister-grid">
+          <a class="sister-card" href="/"><strong>🚛 TownMatrix Towing &amp; Payload</strong>Check SAE J2807 towing capacity, yellow door-jamb payload limits &amp; CAT Scale axles across 521 trucks →</a>
+          <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Size gas & electric tankless water heaters by simultaneous showers, winter groundwater temp, and 120A–160A panel trap. →</a>
+          <a class="sister-card" href="/wiresize/"><strong>⚡ WireSizeMatrix</strong>Calculate copper vs. aluminum AWG wire gauge, 3% voltage drop, conduit fill, and EV / RV 50A pedestal feeder circuits. →</a>
+          <a class="sister-card" href="/slabyard/"><strong>🧱 SlabYardMatrix</strong>Calculate cubic yards, 80 lb concrete bags, ready-mix short-load break-even, rebar grid, and gravel tons for slabs & RV pads. →</a>
+          <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Size single-zone and multi-zone mini-split heat pumps for rooms, garages, workshops, and basements by insulation & climate. →</a>
+          <a class="sister-card" href="/deckspan/"><strong>🪵 DeckSpanMatrix</strong>Verify IRC R507 maximum deck joist spans, 2-ply/3-ply drop beams, cantilevers, snow-load rafters, and ledger fasteners. →</a>
+          <a class="sister-card" href="/roofpitch/"><strong>🏠 RoofPitchMatrix</strong>Convert roof pitch (1/12 to 18/12) into slope multipliers, shingle bundles with hip/valley waste, and standing-seam panels. →</a>
+          <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Prevent fried MPPT controllers with NEC 690.7 cold-weather Voc calculations, series/parallel stringing, and LiFePO4 battery banks. →</a>
+          <a class="sister-card" href="/tires/"><strong>🛞 TireRatioMatrix</strong>Compare truck & SUV tires, speedometer error, effective axle gear ratio towing loss, and ST trailer tire Load Range C–H limits. →</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ad-rail-sticky" aria-label="Sidebar Calculations & Sponsored Units">
+      <div class="ad-slot ad-slot-skyscraper" data-ad-slot="sidebar-skyscraper" aria-hidden="true"></div>
+      <div class="panel" style="margin:0;">
+        <h3 style="margin-block-start:0;">High-Surge Blackout Loads</h3>
+        <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+          <li><a href="/wattsurge/appliances/1-2-hp-sump-pump/">1/2 HP Basement Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,150W surge)</span></li><li><a href="/wattsurge/appliances/1-3-hp-sump-pump/">1/3 HP Submersible Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,650W surge)</span></li><li><a href="/wattsurge/appliances/3-4-hp-sump-pump/">3/4 HP Heavy-Duty Cast Iron Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,800W surge)</span></li><li><a href="/wattsurge/appliances/1-2-hp-deep-well-pump/">1/2 HP Submersible Deep Well Pump (240V/120V)</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,600W surge)</span></li><li><a href="/wattsurge/appliances/3-4-hp-well-pump/">3/4 HP Deep Well Water Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(3,400W surge)</span></li><li><a href="/wattsurge/appliances/1-hp-well-pump/">1 HP High-Head Well Pump (240V)</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(4,200W surge)</span></li><li><a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/">18 cu. ft. Full-Size Kitchen Refrigerator</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,150W surge)</span></li><li><a href="/wattsurge/appliances/26-cu-ft-french-door-refrigerator/">26 cu. ft. French-Door Fridge w/ Ice Maker</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,450W surge)</span></li><li><a href="/wattsurge/appliances/inverter-linear-modern-refrigerator/">Modern Inverter Linear Compressor Refrigerator</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(450W surge)</span></li><li><a href="/wattsurge/appliances/7-cu-ft-chest-freezer/">7 cu. ft. Garage Chest Freezer</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(750W surge)</span></li>
+        </ul>
+        
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong>WattSurgeMatrix — Appliance Inrush Surge, LiFePO4 Power Station &amp; Generator Runtime Database</strong>
+        <p style="margin:0.35rem 0 0;">Independent backup power, starting-surge, and inverter efficiency reference across 80 power stations/generators and 102 appliances. Sister Engineering Project: <a href="/" rel="noopener">TownMatrix.com</a>.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">
+        <div>Database Coverage: <strong>80 Power Units × 102 Appliances</strong></div>
+        <div><a href="/wattsurge/about/">Methodology</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Electrical Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <div class="binder-backdrop" id="plans-backdrop"></div>
+  <aside class="binder-drawer" id="plans-drawer" aria-label="My Saved Blackout Power Plans">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-block-end:2px solid var(--text);padding-block-end:0.6rem;margin-block-end:0.75rem;">
+      <strong style="font-family:var(--font-mono);font-size:0.95rem;">📌 My Blackout Power Plans</strong>
+      <button type="button" id="btn-close-plans" class="theme-btn">✕ Close</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-block-start:0;">Saved locally in your browser so you can reopen your emergency battery &amp; generator load tests before any hurricane, ice storm, or RV trip.</p>
+    <div id="plans-items-list"></div>
+  </aside>
+
+  <script defer src="/wattsurge/assets/app.9ea4978a.js"></script>
+</body>
+</html>

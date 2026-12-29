@@ -649,7 +649,7 @@
     const tbody = table.tBodies[0];
     if (!tbody) return;
 
-    const indexedRows = [...tbody.rows].map((row) => ({
+    let indexedRows = [...tbody.rows].map((row) => ({
       row,
       year: row.dataset.year || '',
       brand: row.dataset.brand || '',
@@ -658,12 +658,68 @@
       searchText: row.textContent.toLowerCase()
     }));
 
+    const loadAllBtn = document.getElementById('btn-load-all-vehicles');
+    let fullTableLoaded = table.dataset.partial !== 'true';
+    let fullTablePromise = null;
+
+    function hydrateFullTable() {
+      if (fullTableLoaded) return Promise.resolve();
+      if (fullTablePromise) return fullTablePromise;
+      if (loadAllBtn) loadAllBtn.textContent = 'Loading all 521 vehicles...';
+      fullTablePromise = fetch('/assets/vehicles-table.json')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((rows) => {
+          if (!Array.isArray(rows) || !rows.length) return;
+          const frag = document.createDocumentFragment();
+          for (let i = 0; i < rows.length; i++) {
+            const r = rows[i];
+            const tr = document.createElement('tr');
+            tr.dataset.year = String(r.y);
+            tr.dataset.brand = r.b;
+            tr.dataset.tow = String(r.tw);
+            tr.dataset.payload = String(r.p);
+            tr.innerHTML =
+              `<th scope="row"><a href="/towing/${r.s}/">${r.y} ${r.b} ${r.m} — ${r.t}</a></th>` +
+              `<td>${r.c}</td>` +
+              `<td data-value="${r.tw}"><strong>${fmtNum.format(r.tw)} lbs</strong></td>` +
+              `<td data-value="${r.p}">${fmtNum.format(r.p)} lbs</td>` +
+              `<td data-value="${r.r}"><strong>${fmtNum.format(r.r)} lbs</strong></td>` +
+              `<td data-value="${r.g}">${fmtNum.format(r.g)} lbs</td>` +
+              `<td data-value="${r.q}">${fmtNum.format(r.q)} lb-ft</td>`;
+            frag.appendChild(tr);
+          }
+          tbody.innerHTML = '';
+          tbody.appendChild(frag);
+          table.dataset.partial = 'false';
+          fullTableLoaded = true;
+          if (loadAllBtn) loadAllBtn.remove();
+          indexedRows = [...tbody.rows].map((row) => ({
+            row,
+            year: row.dataset.year || '',
+            brand: row.dataset.brand || '',
+            tow: Number(row.dataset.tow || 0),
+            payload: Number(row.dataset.payload || 0),
+            searchText: row.textContent.toLowerCase()
+          }));
+        })
+        .catch(() => {
+          fullTablePromise = null;
+          if (loadAllBtn) loadAllBtn.textContent = 'Show All 521 Vehicles (2015–2026) ↓';
+        });
+      return fullTablePromise;
+    }
+
     function applyFilter() {
       const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
       const year = yearSelect ? yearSelect.value : '';
       const brand = brandSelect ? brandSelect.value : '';
       const minTow = minTowSelect ? Number(minTowSelect.value) : 0;
       const minPayload = minPayloadSelect ? Number(minPayloadSelect.value) : 0;
+
+      if (!fullTableLoaded && (q || year || brand || minTow > 0 || minPayload > 0)) {
+        hydrateFullTable().then(applyFilter);
+        return;
+      }
 
       let visibleCount = 0;
       for (let i = 0; i < indexedRows.length; i++) {
@@ -682,12 +738,21 @@
       }
 
       if (countLabel) {
-        countLabel.textContent = visibleCount + ' Vehicles Matched';
+        countLabel.textContent = fullTableLoaded
+          ? visibleCount + ' Vehicles Matched'
+          : 'Showing Top ' + visibleCount + ' of 521 Flagship Vehicles (Type or click below to load all)';
       }
+    }
+
+    if (loadAllBtn) {
+      loadAllBtn.addEventListener('click', () => {
+        hydrateFullTable().then(applyFilter);
+      });
     }
 
     [searchInput, yearSelect, brandSelect, minTowSelect, minPayloadSelect].forEach((el) => {
       if (el) el.addEventListener('input', applyFilter);
+      if (el && el.tagName === 'SELECT') el.addEventListener('change', applyFilter);
     });
   }
 

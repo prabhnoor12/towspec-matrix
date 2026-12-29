@@ -7,8 +7,12 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 const SRC_DIR = path.join(ROOT_DIR, 'src');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
+const { getMountedSubfolders } = require('./subfolders-config');
+
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
+const BUILD_DATE = '2026-12-29';
+const mountedTools = getMountedSubfolders();
 
 const vehicles = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'vehicles.json'), 'utf8'));
 const trailers = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'trailers.json'), 'utf8'));
@@ -184,7 +188,11 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       {
         tag: 'matrix-prefetch',
         where: {
-          and: [{ href_matches: '/*' }, { not: { href_matches: '/sitemap.xml' } }]
+          and: [
+            { href_matches: '/*' },
+            { not: { href_matches: '/sitemap*' } },
+            { not: { href_matches: '/robots.txt' } }
+          ]
         },
         eagerness: 'moderate'
       }
@@ -193,12 +201,29 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       {
         tag: 'matrix-prerender',
         where: {
-          and: [{ href_matches: '/*' }, { not: { href_matches: '/sitemap.xml' } }]
+          and: [
+            { href_matches: '/*' },
+            { not: { href_matches: '/sitemap*' } },
+            { not: { href_matches: '/robots.txt' } }
+          ]
         },
         eagerness: 'conservative'
       }
     ]
   });
+
+  const sisterCardsHtml = mountedTools.length
+    ? mountedTools
+        .map(
+          (t) =>
+            `<a class="sister-card" href="/${t.slug}/"><strong>${t.icon} ${t.name}</strong>${t.summary} →</a>`
+        )
+        .join('')
+    : `
+          <a class="sister-card" href="/tools/cat-scale-calculator/"><strong>⚖️ CAT Scale Ticket Calculator</strong>Verify loaded Steer, Drive &amp; Trailer axles against GVWR, RAWR &amp; WDH targets →</a>
+          <a class="sister-card" href="/tools/altitude-mountain-towing/"><strong>🏔️ Mountain Grade &amp; Altitude Derating</strong>Calculate naturally aspirated vs. turbo towing power loss across high-elevation passes →</a>
+          <a class="sister-card" href="/tools/tow-checklist/"><strong>✅ 12-Point Pre-Trip Hitch Checklist</strong>Auto-saved glovebox departure inspection for WDH bars, breakaway switch &amp; lugs →</a>
+          <a class="sister-card" href="/tools/garage-compare/"><strong>📌 My Garage Side-by-Side Shortlist</strong>Compare your saved trucks &amp; payload limits side by side on the dealership lot →</a>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -215,7 +240,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
-  <meta property="article:modified_time" content="2026-12-17">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
+  <meta property="article:modified_time" content="${BUILD_DATE}">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
@@ -266,15 +291,12 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
     <main id="main-content">
       ${mainContent.replace(
         '</h1>',
-        '</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>'
+        `</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="${BUILD_DATE}">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>`
       )}
-      <section class="sister-widget deferred-section" aria-label="Sister Engineering Portals">
-        <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage &amp; Off-Grid Setup</h3>
+      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+        <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage, Home &amp; Off-Grid Engineering Setup</h3>
         <div class="sister-grid">
-          <a class="sister-card" href="https://wattsurgematrix.com" rel="noopener"><strong>🔋 WattSurgeMatrix.com</strong>Boondocking in your trailer? Check if your EcoFlow/Jackery/Honda runs the RV AC &amp; Starlink →</a>
-          <a class="sister-card" href="https://slabyardmatrix.com" rel="noopener"><strong>🧱 SlabYardMatrix.com</strong>Building a 12×35 concrete or gravel RV parking pad? Calculate exact yards, bags &amp; tons →</a>
-          <a class="sister-card" href="https://wiresizematrix.com" rel="noopener"><strong>⚡ WireSizeMatrix.com</strong>Installing a 30A TT-30 or 50A NEMA 14-50 RV pedestal at home? Size exact NEC wire gauge →</a>
-          <a class="sister-card" href="https://minisplitbtumatrix.com" rel="noopener"><strong>❄️ MiniSplitBTUMatrix.com</strong>Cooling a parked RV, barn, or detached tow-rig garage? Size exact mini-split BTU →</a>
+          ${sisterCardsHtml}
         </div>
       </section>
     </main>
@@ -1916,6 +1938,25 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
   const brands = [...new Set(vehicles.map((v) => v.brand))].sort();
   const years = [...new Set(vehicles.map((v) => v.year))].sort((a, b) => b - a);
   const sortedVehicles = [...vehicles].sort((a, b) => b.year - a.year || b.maxTowLbs - a.maxTowLbs);
+  const featuredVehicles = sortedVehicles.slice(0, 45);
+
+  const hubPortalSection = mountedTools.length
+    ? `<section class="panel" id="engineering-hub" aria-label="TownMatrix Home, Garage & Off-Grid Engineering Calculators">
+      <span class="brand-badge">UNIFIED ENGINEERING &amp; DIY SIZING SUITE (${mountedTools.length + 1} LIVE MATRIX TOOLS)</span>
+      <h2>TownMatrix Engineering &amp; DIY Sizing Calculators</h2>
+      <p class="subtitle">Built on verified code tables (SAE J2807, NEC 2023, ACI 318, IRC R507, ACCA Manual J &amp; TRA). Launch any specialized calculator below:</p>
+      <div class="link-cluster-grid">
+        ${mountedTools
+          .map(
+            (t) => `<a href="/${t.slug}/" class="cluster-card">
+              <span class="cluster-card-title">${t.icon} ${t.shortTitle} (${t.name})</span>
+              <span class="cluster-card-meta">${t.badge} — ${t.summary}</span>
+            </a>`
+          )
+          .join('')}
+      </div>
+    </section>`
+    : '';
 
   const mainContent = `
     <section id="hero-panel" class="panel isolated-widget">
@@ -1957,13 +1998,13 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
       </search>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:0.5rem;font-family:var(--font-mono);font-size:0.82rem;">
-        <strong id="filter-match-count">${vehicles.length} Vehicles Matched</strong>
+        <strong id="filter-match-count">Showing Top ${featuredVehicles.length} of ${vehicles.length} Flagship Vehicles (Type or click below to load all)</strong>
         <span>Click any column header to sort ▲▼</span>
       </div>
 
       <p id="table-sort-status" role="status" class="visually-hidden"></p>
       <div tabindex="0" role="region" aria-labelledby="master-table-caption" class="table-wrapper">
-        <table id="master-vehicle-table" class="sortable-spec-table" style="--label-2:'Class';--label-3:'Max Tow';--label-4:'Payload';--label-5:'Real Max Camper';--label-6:'GVWR';--label-7:'Torque';">
+        <table id="master-vehicle-table" data-partial="true" class="sortable-spec-table" style="--label-2:'Class';--label-3:'Max Tow';--label-4:'Payload';--label-5:'Real Max Camper';--label-6:'GVWR';--label-7:'Torque';">
           <caption id="master-table-caption">Master 2015–2026 SAE J2807 Towing, Payload & Real-World Camper Limit Database</caption>
           <thead>
             <tr>
@@ -1987,7 +2028,7 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
             </tr>
           </thead>
           <tbody>
-            ${sortedVehicles
+            ${featuredVehicles
               .map((v) => {
                 const realMax = calcRealWorldMaxTrailer(v, 550, 0.13);
                 return `<tr data-year="${v.year}" data-brand="${v.brand}" data-tow="${v.maxTowLbs}" data-payload="${v.maxPayloadLbs}">
@@ -2004,7 +2045,12 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
           </tbody>
         </table>
       </div>
+      <div style="margin-block-start:0.75rem;text-align:center;">
+        <button type="button" id="btn-load-all-vehicles" class="garage-btn">Show All ${vehicles.length} Vehicles (2015–2026) ↓</button>
+      </div>
     </section>
+
+    ${hubPortalSection}
 
     ${renderAdUnit('midtool', 'home-mid-ad', 3)}
 
@@ -2098,7 +2144,19 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
 }
 
 function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
-  const headersTxt = `# Cloudflare Pages Edge Caching & Security Headers
+  const subfolderHeaders = mountedTools
+    .map(
+      (t) => `/${t.slug}/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/sitemap-${t.slug}.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8`
+    )
+    .join('\n\n');
+
+  const headersTxt = `# Cloudflare Pages / Workers Static Assets Edge Caching & Security Headers
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
@@ -2107,6 +2165,10 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: application/xml; charset=utf-8
 
+/sitemap-towing.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+${subfolderHeaders ? '\n' + subfolderHeaders + '\n' : ''}
 /robots.txt
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: text/plain; charset=utf-8
@@ -2161,11 +2223,21 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf8');
 
   const uniqueSitemapUrls = [...new Set(sitemapUrls)];
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+  const towingSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-12-17</lastmod></url>`).join('\n')}
+${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}
 </urlset>`;
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-towing.xml'), towingSitemapXml, 'utf8');
+
+  const childSitemaps = [
+    `${SITE_URL}/sitemap-towing.xml`,
+    ...mountedTools.map((t) => `${SITE_URL}/sitemap-${t.slug}.xml`)
+  ];
+  const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${childSitemaps.map((loc) => `  <sitemap><loc>${loc}</loc><lastmod>${BUILD_DATE}</lastmod></sitemap>`).join('\n')}
+</sitemapindex>`;
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapIndexXml, 'utf8');
 
   const robotsTxt = `User-agent: *
 Allow: /
@@ -2236,10 +2308,10 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
           <span class="brand-badge">EDITORIAL & ENGINEERING METHODOLOGY (E-E-A-T)</span>
           <h1>About ${SITE_NAME} & Our SAE J2807 Calculation Methodology</h1>
           <p class="subtitle">Why brochure "Maximum Towing Capacity" numbers mislead 90% of RV and trailer buyers—and how ${SITE_NAME} models real-world GVWR payload bottlenecks.</p>
-          <h2>1. Data Sources & SAE J2807 Standards</h2>
-          <p>${SITE_NAME} compiles manufacturer towing guides, SAE J2807 certification data, Gross Vehicle Weight Ratings (GVWR), Gross Combined Weight Ratings (GCWR), and base curb weights across ${vehicles.length} pickup truck and SUV configurations from model years 2015 through 2026.</p>
-          <h2>2. The Real-World Payload Bottleneck Formula</h2>
-          <p>Factory maximum tow ratings assume an empty base-trim vehicle with only a 150-lb driver. In real-world towing, every pound of trailer tongue weight (12%–15% for bumper-pull campers, 18%–22% for fifth-wheels), cab passengers, truck bed cargo, and weight-distribution hitch hardware subtracts directly from the vehicle's payload capacity (<code>GVWR - Curb Weight</code>). Our interactive simulator computes all three limits (Payload, Max Tow, and GCWR) simultaneously and flags whichever ceiling is reached first.</p>
+          <h2>1. Data Sources &amp; Engineering Code Standards</h2>
+          <p>${SITE_NAME} compiles verified technical specification matrices across towing, electrical, structural, HVAC, plumbing, solar, tire, and off-grid power engineering—including <strong>SAE J2807</strong> OEM towing guides (${vehicles.length} truck/SUV trims, 2015–2026), <strong>NEC 2023 Table 310.16 &amp; 690.7</strong>, <strong>ACI 318</strong> concrete yield tables, <strong>ACCA Manual J</strong> HVAC load sizing, <strong>IRC R507</strong> lumber spans, <strong>NRCA</strong> roof slope multipliers, and <strong>TRA</strong> tire load-range standards.</p>
+          <h2>2. The Real-World Bottleneck Formula</h2>
+          <p>Marketing brochure specs routinely hide the real limiting bottleneck—whether GVWR payload running out before Max Tow, appliance 3x–5x inrush starting surge tripping an inverter, winter groundwater ΔT choking a tankless water heater, or cold-weather Voc over-volting an MPPT controller. Every ${SITE_NAME} calculator computes real-world margins 100% locally in your browser.</p>
         </article>
       `
     }),
@@ -2262,7 +2334,7 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
           <h1>Privacy Policy &amp; Cookie Disclosure</h1>
           <p class="subtitle">Last Updated: December 2026 • Applicable to <strong>${SITE_URL}</strong></p>
           <h2>1. Client-Side Calculation Privacy</h2>
-          <p>All towing, payload, and tongue-weight calculations on ${SITE_NAME} execute 100% locally inside your web browser. When you enter your vehicle's yellow door-jamb payload sticker number or cargo weights, that data is never transmitted to or stored on a backend database.</p>
+          <p>All calculations across ${SITE_NAME}—including towing/payload simulators and all engineering, electrical, concrete, HVAC, solar, deck, roof, plumbing, tire, and power-station calculators under <strong>${SITE_URL}</strong>—execute 100% locally inside your web browser. Inputs and saved local project lists are never transmitted to or stored on a backend server.</p>
           <h2>2. Google AdSense & Third-Party Advertising Cookies</h2>
           <p>Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to ${SITE_URL} or other websites on the internet. Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to our visitors.</p>
           <ul>
@@ -2292,10 +2364,10 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
           <span class="brand-badge">SAFETY & LIABILITY DISCLAIMER</span>
           <h1>Terms of Use & Towing Safety Disclaimer</h1>
           <p class="subtitle">Important legal and safety notice regarding factory towing ratings vs. VIN-specific vehicle equipment.</p>
-          <h2>1. Always Verify Your Physical Yellow Door-Jamb Sticker</h2>
-          <p>All specifications, payload figures, and calculations provided on ${SITE_NAME} are for informational and educational reference only. Because factory options (sunroofs, running boards, larger wheels, skid plates, and trim packages) add curb weight and reduce payload on every individual vehicle, <strong>you must always verify the physical Tire and Loading Information sticker and GVWR certification label located on your specific vehicle's driver-side door jamb</strong>, as well as your owner's manual and physical CAT scale weights, before towing any trailer.</p>
+          <h2>1. Engineering Reference &amp; Physical Verification Requirement</h2>
+          <p>All specifications, code tables, and calculations provided across ${SITE_NAME} (including towing/GVWR charts, NEC electrical wire sizing, ACI concrete yields, IRC deck spans, HVAC BTU loads, solar cold-Voc limits, tankless GPM sizing, roof takeoffs, tire ratios, and inverter surge ratings) are for informational and educational reference only. Always verify your vehicle's physical yellow door-jamb sticker, local AHJ building/electrical codes, manufacturer installation manuals, and licensed professional engineering sign-off before towing, wiring, or building.</p>
           <h2>2. Limitation of Liability</h2>
-          <p>${SITE_NAME} makes no warranties regarding the accuracy or completeness of any specification and assumes zero liability for equipment damage, warranty disputes, or towing incidents.</p>
+          <p>${SITE_NAME} makes no warranties regarding completeness or applicability to site-specific conditions and assumes zero liability for equipment damage, code inspection failures, or incidents.</p>
         </article>
       `
     }),
@@ -2534,6 +2606,14 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
 
 function runBuild() {
   const startTime = Date.now();
+  const isRemoteCiWithoutSiblings =
+    mountedTools.length > 0 &&
+    !fs.existsSync(mountedTools[0].repoDir) &&
+    fs.existsSync(path.join(DIST_DIR, mountedTools[0].slug, 'index.html'));
+  if (isRemoteCiWithoutSiblings) {
+    console.log('[TownMatrix] Pre-built unified 10-project dist/ detected in remote CI — preserving committed assets for Cloudflare edge deploy.');
+    return;
+  }
   if (fs.existsSync(DIST_DIR)) {
     fs.rmSync(DIST_DIR, { recursive: true, force: true });
   }
@@ -2544,6 +2624,24 @@ function runBuild() {
   fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedCssFilename), criticalCss, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', 'styles.css'), criticalCss, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', 'vehicles-jump.json'), quickJumpJson, 'utf8');
+  const fullTableJson = JSON.stringify(
+    [...vehicles]
+      .sort((a, b) => b.year - a.year || b.maxTowLbs - a.maxTowLbs)
+      .map((v) => ({
+        s: v.slug,
+        y: v.year,
+        b: v.brand,
+        m: v.model,
+        t: v.trim,
+        c: v.category,
+        tw: v.maxTowLbs,
+        p: v.maxPayloadLbs,
+        r: calcRealWorldMaxTrailer(v, 550, 0.13),
+        g: v.gvwrLbs,
+        q: v.torqueLbFt
+      }))
+  );
+  fs.writeFileSync(path.join(DIST_DIR, 'assets', 'vehicles-table.json'), fullTableJson, 'utf8');
 
   const sitemapUrls = [];
   const comparisonPairs = generateComparisonPairs();

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
+  <title>About WireSizeMatrix — NEC Table 310.16 & Voltage Drop Engineering Methodology</title>
+  <meta name="description" content="How WireSizeMatrix computes NEC Table 310.16 60°C vs 75°C ampacities, Chapter 9 Table 8 resistance voltage drops, and 40% conduit fill.">
+  <meta name="application-name" content="WireSizeMatrix">
+  <meta property="og:site_name" content="TownMatrix">
+  <meta property="og:title" content="About WireSizeMatrix — NEC Table 310.16 & Voltage Drop Engineering Methodology">
+  <meta property="og:description" content="How WireSizeMatrix computes NEC Table 310.16 60°C vs 75°C ampacities, Chapter 9 Table 8 resistance voltage drops, and 40% conduit fill.">
+  <meta property="og:url" content="https://townmatrix.com/wiresize/about/">
+  <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-17">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://townmatrix.com/wiresize/about/">
+  <link rel="stylesheet" href="/wiresize/assets/styles.4d79936a.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WireSizeMatrix","item":"https://townmatrix.com/wiresize/"},{"@type":"ListItem","position":3,"name":"Methodology","item":"https://townmatrix.com/wiresize/about/"}]}</script>
+  <script type="speculationrules">{"prefetch":[{"tag":"wiresize-prefetch","where":{"and":[{"href_matches":"/wiresize/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/wiresize/" class="brand-logo">
+        <span>WIRESIZEMATRIX</span>
+        <span class="brand-badge">NEC 310.16 &amp; CONDUIT</span>
+      </a>
+      <div class="header-tools">
+        <search class="quick-search-box" aria-label="Quick Jump to Any Breaker, Project or Wire Gauge">
+          <label for="global-wire-jump" class="visually-hidden">Quick jump to breaker size, EV charger, subpanel, or AWG wire</label>
+          <input type="search" id="global-wire-jump" list="global-wire-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: 50A, 100A Subpanel, 6 AWG...">
+          <datalist id="global-wire-datalist"></datalist>
+        </search>
+        <nav class="site-nav" aria-label="Primary Navigation"><a href="/">← All Tools</a>
+          <a href="/wiresize/">Master Chart</a>
+          <a href="/wiresize/breakers/30-amp-wire-size/">30A</a>
+          <a href="/wiresize/breakers/50-amp-wire-size/">50A</a>
+          <a href="/wiresize/breakers/60-amp-wire-size/">60A</a>
+          <a href="/wiresize/breakers/100-amp-wire-size/">100A</a>
+          <a href="/wiresize/breakers/200-amp-wire-size/">200A</a>
+          <a href="/wiresize/projects/48-amp-ev-charger-60-amp-breaker-wire-size/">EV Charger</a>
+          <a href="/wiresize/conduit-fill/how-many-6-awg-wires-in-3-4-inch-conduit/">Conduit Fill</a>
+          <button type="button" id="btn-open-binder" class="binder-btn" aria-label="Open saved circuits binder">📌 Binder (<span id="binder-count">0</span>)</button>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">TownMatrix</a></li><li><a href="/wiresize/">WireSizeMatrix</a></li><li aria-current="page"><strong>Methodology</strong></li>
+        </ol>
+      </nav>
+
+  <div style="padding: 0 1rem;">
+    <div class="ad-slot ad-slot-leaderboard" data-ad-slot="top-leaderboard" aria-hidden="true"></div>
+  </div>
+
+  <div class="layout-shell">
+    <main id="main-content">
+      <article id="hero-panel" class="panel"><h1>About WireSizeMatrix & NEC Calculation Methodology</h1>
+        <div class="eeat-stamp"><span>✓ <strong>NEC 2023 Table 310.16, 250.122 &amp; Ch. 9 Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/wiresize/about/">NEC Methodology →</a></div><p>WireSizeMatrix models conductor sizing using National Electrical Code (NEC) Table 310.16 (60°C NM-B/UF-B vs. 75°C THHN/THWN-2/SER terminals), NEC 210.19 / 215.2 (3% branch circuit voltage drop), NEC 250.122 (Equipment Grounding Conductors), and NEC Chapter 9 Table 1 (40% max conduit fill for 3+ conductors).</p></article>
+      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+        <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>
+        <div class="sister-grid">
+          <a class="sister-card" href="/"><strong>🚛 TownMatrix Towing &amp; Payload</strong>Check SAE J2807 towing capacity, yellow door-jamb payload limits &amp; CAT Scale axles across 521 trucks →</a>
+          <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Size gas & electric tankless water heaters by simultaneous showers, winter groundwater temp, and 120A–160A panel trap. →</a>
+          <a class="sister-card" href="/slabyard/"><strong>🧱 SlabYardMatrix</strong>Calculate cubic yards, 80 lb concrete bags, ready-mix short-load break-even, rebar grid, and gravel tons for slabs & RV pads. →</a>
+          <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Size single-zone and multi-zone mini-split heat pumps for rooms, garages, workshops, and basements by insulation & climate. →</a>
+          <a class="sister-card" href="/deckspan/"><strong>🪵 DeckSpanMatrix</strong>Verify IRC R507 maximum deck joist spans, 2-ply/3-ply drop beams, cantilevers, snow-load rafters, and ledger fasteners. →</a>
+          <a class="sister-card" href="/roofpitch/"><strong>🏠 RoofPitchMatrix</strong>Convert roof pitch (1/12 to 18/12) into slope multipliers, shingle bundles with hip/valley waste, and standing-seam panels. →</a>
+          <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Prevent fried MPPT controllers with NEC 690.7 cold-weather Voc calculations, series/parallel stringing, and LiFePO4 battery banks. →</a>
+          <a class="sister-card" href="/tires/"><strong>🛞 TireRatioMatrix</strong>Compare truck & SUV tires, speedometer error, effective axle gear ratio towing loss, and ST trailer tire Load Range C–H limits. →</a>
+          <a class="sister-card" href="/wattsurge/"><strong>🔋 WattSurgeMatrix</strong>Test if EcoFlow, Jackery, Bluetti, Anker, or Honda generators survive 3x–5x appliance starting surges and compute real battery runtime. →</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ad-rail-sticky" aria-label="Sidebar Calculations & Sponsored Units">
+      <div class="ad-slot ad-slot-skyscraper" data-ad-slot="sidebar-skyscraper" aria-hidden="true"></div>
+      <div class="panel" style="margin:0;">
+        <h3 style="margin-block-start:0;">Quick Breaker Wire Charts</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-block-end:0.85rem;">
+          <a href="/wiresize/breakers/15-amp-wire-size/" class="year-pill">15A</a><a href="/wiresize/breakers/20-amp-wire-size/" class="year-pill">20A</a><a href="/wiresize/breakers/30-amp-wire-size/" class="year-pill">30A</a><a href="/wiresize/breakers/40-amp-wire-size/" class="year-pill">40A</a><a href="/wiresize/breakers/50-amp-wire-size/" class="year-pill">50A</a><a href="/wiresize/breakers/60-amp-wire-size/" class="year-pill">60A</a><a href="/wiresize/breakers/70-amp-wire-size/" class="year-pill">70A</a><a href="/wiresize/breakers/80-amp-wire-size/" class="year-pill">80A</a><a href="/wiresize/breakers/100-amp-wire-size/" class="year-pill">100A</a><a href="/wiresize/breakers/125-amp-wire-size/" class="year-pill">125A</a><a href="/wiresize/breakers/150-amp-wire-size/" class="year-pill">150A</a><a href="/wiresize/breakers/200-amp-wire-size/" class="year-pill">200A</a>
+        </div>
+        <h3 style="margin-block-start:0;">Top Wiring Projects</h3>
+        <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+          <li><a href="/wiresize/projects/48-amp-ev-charger-60-amp-breaker-wire-size/">48A Hardwired Level 2 EV Charger (60A Breaker)</a></li><li><a href="/wiresize/projects/tesla-wall-connector-gen-3-wire-size/">Tesla Gen 3 Wall Connector (48A Output / 60A Breaker)</a></li><li><a href="/wiresize/projects/40-amp-nema-14-50-ev-charger-outlet-wire-size/">40A Plug-In EV Charger (NEMA 14-50 Outlet on 50A Breaker)</a></li><li><a href="/wiresize/projects/32-amp-level-2-ev-charger-40-amp-breaker-wire-size/">32A Mobile EV Charger (40A Breaker Circuit)</a></li><li><a href="/wiresize/projects/80-amp-ford-charge-station-pro-100a-breaker-wire-size/">80A High-Power EV Charger (Ford Charge Station Pro / 100A Breaker)</a></li><li><a href="/wiresize/projects/100-amp-detached-garage-subpanel-wire-size/">100A Detached Garage / Workshop Subpanel Feeder</a></li><li><a href="/wiresize/projects/60-amp-detached-garage-subpanel-wire-size/">60A Detached Garage or Shed Subpanel Feeder</a></li><li><a href="/wiresize/projects/125-amp-workshop-barn-subpanel-wire-size/">125A Pole Barn / Metal Shop Subpanel Feeder</a></li>
+        </ul>
+        
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong>WireSizeMatrix — NEC Table 310.16 Wire Gauge, Subpanel, EV Charger, Conduit Fill & Voltage Drop Reference</strong>
+        <p style="margin:0.35rem 0 0;">Sister Engineering Portals: <a href="/" rel="noopener">TownMatrix.com (Truck & RV Towing Payload Matrix)</a> • <a href="/wattsurge/" rel="noopener">WattSurgeMatrix.com (Appliance Surge & Power Station Runtime)</a>.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">
+        <div>Total Indexed Matrix Pages: <strong>241 High-Volume Static Endpoints</strong></div>
+        <div><a href="/wiresize/about/">NEC Methodology</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms & Electrical Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <div class="binder-backdrop" id="binder-backdrop"></div>
+  <aside class="binder-drawer" id="project-binder-drawer" aria-label="Saved Project Circuits Binder">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-block-end:2px solid var(--text);padding-block-end:0.6rem;margin-block-end:0.8rem;">
+      <strong style="font-family:var(--font-mono);font-size:0.95rem;">📌 My Saved Circuits Binder</strong>
+      <button type="button" id="btn-close-binder" class="theme-btn">✕ Close</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-block-start:0;">Saved locally in your browser so you can pull up your exact wire gauges &amp; shopping list at the hardware store.</p>
+    <div id="binder-items-list"></div>
+  </aside>
+
+  <script defer src="/wiresize/assets/app.8aa86f94.js"></script>
+</body>
+</html>

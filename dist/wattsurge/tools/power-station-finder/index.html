@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
+  <title>Smart Power Station & Generator Auto-Finder (Filter by Surge Watts, Runtime & Budget) — WattSurgeMatrix</title>
+  <meta name="description" content="Enter your exact running watts, peak starting surge watts, desired runtime hours, and max budget to auto-rank all 80 power stations and generators by lowest cost per Wh.">
+  <meta name="application-name" content="WattSurgeMatrix">
+  <meta property="og:site_name" content="TownMatrix">
+  <meta property="og:title" content="Smart Power Station & Generator Auto-Finder (Filter by Surge Watts, Runtime & Budget) — WattSurgeMatrix">
+  <meta property="og:description" content="Enter your exact running watts, peak starting surge watts, desired runtime hours, and max budget to auto-rank all 80 power stations and generators by lowest cost per Wh.">
+  <meta property="og:url" content="https://townmatrix.com/wattsurge/tools/power-station-finder/">
+  <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-17">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://townmatrix.com/wattsurge/tools/power-station-finder/">
+  <link rel="stylesheet" href="/wattsurge/assets/styles.0e654fb0.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WattSurgeMatrix","item":"https://townmatrix.com/wattsurge/"},{"@type":"ListItem","position":3,"name":"Power Tools","item":"https://townmatrix.com/wattsurge/tools/power-station-finder/"},{"@type":"ListItem","position":4,"name":"Upgrade Auto-Finder","item":"https://townmatrix.com/wattsurge/tools/power-station-finder/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Power Station & Generator Surge Auto-Finder","url":"https://townmatrix.com/wattsurge/tools/power-station-finder/","applicationCategory":"UtilitiesApplication"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Power Station & Inverter Generator Sizing Catalog","description":"Filterable database of 80 LiFePO4 power stations and inverter generators ranked by surge capacity and price per Wh.","url":"https://townmatrix.com/wattsurge/tools/power-station-finder/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="speculationrules">{"prefetch":[{"tag":"wattsurge-prefetch","where":{"and":[{"href_matches":"/wattsurge/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/wattsurge/" class="brand-logo">
+        <span>WATTSURGEMATRIX</span>
+        <span class="brand-badge">CAN IT RUN? ENGINE</span>
+      </a>
+      <div class="header-tools">
+        <search class="quick-search-box" aria-label="Quick Jump to Any Power Station or Appliance">
+          <label for="global-unit-jump" class="visually-hidden">Quick jump to power station, generator, or appliance</label>
+          <input type="search" id="global-unit-jump" list="global-unit-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: EcoFlow, Sump Pump, RV AC...">
+          <datalist id="global-unit-datalist"></datalist>
+        </search>
+        <nav class="site-nav" aria-label="Primary Navigation"><a href="/">← All Tools</a>
+          <a href="/wattsurge/">All Units (80)</a>
+          <a href="/wattsurge/appliances/1-2-hp-sump-pump/">Sump Pump</a>
+          <a href="/wattsurge/appliances/13500-btu-rv-air-conditioner/">13.5K RV AC</a>
+          <a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/">Fridge</a>
+          <a href="/wattsurge/appliances/starlink-standard-gen3-dish/">Starlink</a>
+          <a href="/wattsurge/brands/ecoflow/">EcoFlow</a>
+          <a href="/wattsurge/brands/jackery/">Jackery</a>
+          <a href="/wattsurge/brands/anker-solix/">Anker</a>
+          <a href="/wattsurge/tools/24-hour-blackout-simulator/">24h Timeline</a>
+          <a href="/wattsurge/tools/generator-fuel-calculator/">Fuel Calc</a>
+          <a href="/wattsurge/tools/power-station-finder/">Unit Finder</a>
+          <a href="/wattsurge/tools/storm-prep-checklist/">Storm Checklist</a>
+          <button type="button" id="btn-open-plans" class="plans-btn" aria-label="Open My Blackout Plans">📌 My Plans (<span id="plans-count">0</span>)</button>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">TownMatrix</a></li><li><a href="/wattsurge/">WattSurgeMatrix</a></li><li><a href="/wattsurge/tools/power-station-finder/">Power Tools</a></li><li aria-current="page"><strong>Upgrade Auto-Finder</strong></li>
+        </ol>
+      </nav>
+
+  <div style="padding: 0 1rem;">
+    <div class="ad-slot ad-slot-leaderboard" data-ad-slot="top-leaderboard" aria-hidden="true"></div>
+  </div>
+
+  <div class="layout-shell">
+    <main id="main-content">
+      
+        <article id="hero-panel" class="panel isolated-widget">
+          <span class="brand-badge">AUTO-RANKED BY SURGE PASS &amp; $/WH VALUE</span>
+          <h1>Smart Power Station &amp; Generator Upgrade Finder</h1>
+        <div class="eeat-stamp"><span>✓ <strong>UL/ETL Inrush Surge &amp; 85% Inverter Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/wattsurge/about/">Test Methodology →</a></div>
+          <p class="subtitle">Tripped an overload on a smaller battery? Enter your <strong>Continuous Running Watts</strong>, <strong>Peak Inrush Surge</strong>, and <strong>Max Budget</strong> to instantly filter all 80 tested EcoFlow, Jackery, Anker, Bluetti, Honda &amp; Predator units.</p>
+
+          <section id="tool-unit-finder">
+            <script type="application/json" id="finder-units-json">[{"name":"EcoFlow RIVER 2 (256Wh / 300W)","slug":"ecoflow-river-2","brand":"EcoFlow","type":"Portable Power Station","wh":256,"cont":300,"surge":600,"price":219},{"name":"EcoFlow RIVER 2 Max (512Wh / 500W)","slug":"ecoflow-river-2-max","brand":"EcoFlow","type":"Portable Power Station","wh":512,"cont":500,"surge":1000,"price":399},{"name":"EcoFlow RIVER 2 Pro (768Wh / 800W)","slug":"ecoflow-river-2-pro","brand":"EcoFlow","type":"Portable Power Station","wh":768,"cont":800,"surge":1600,"price":499},{"name":"EcoFlow RIVER 3 Plus (286Wh / 600W GaN)","slug":"ecoflow-river-3-plus","brand":"EcoFlow","type":"Portable Power Station","wh":286,"cont":600,"surge":1200,"price":299},{"name":"EcoFlow DELTA 2 (1,024Wh / 1,800W)","slug":"ecoflow-delta-2","brand":"EcoFlow","type":"Portable Power Station","wh":1024,"cont":1800,"surge":2700,"price":699},{"name":"EcoFlow DELTA 2 Max (2,048Wh / 2,400W)","slug":"ecoflow-delta-2-max","brand":"EcoFlow","type":"Portable Power Station","wh":2048,"cont":2400,"surge":4800,"price":1399},{"name":"EcoFlow DELTA 3 Plus (1,024Wh / 1,800W / 3,600W Surge)","slug":"ecoflow-delta-3-plus","brand":"EcoFlow","type":"Portable Power Station","wh":1024,"cont":1800,"surge":3600,"price":799},{"name":"EcoFlow DELTA Pro (3,600Wh / 3,600W / 30A RV)","slug":"ecoflow-delta-pro","brand":"EcoFlow","type":"Portable Power Station","wh":3600,"cont":3600,"surge":7200,"price":2499},{"name":"EcoFlow DELTA Pro 3 (4,096Wh / 4,000W / 120V-240V)","slug":"ecoflow-delta-pro-3","brand":"EcoFlow","type":"Portable Power Station","wh":4096,"cont":4000,"surge":8000,"price":3199},{"name":"EcoFlow DELTA Pro Ultra (6,144Wh / 7,200W Whole-Home)","slug":"ecoflow-delta-pro-ultra","brand":"EcoFlow","type":"Portable Power Station","wh":6144,"cont":7200,"surge":10800,"price":4999},{"name":"Jackery Explorer 240 v2 (256Wh / 300W)","slug":"jackery-explorer-240-v2","brand":"Jackery","type":"Portable Power Station","wh":256,"cont":300,"surge":600,"price":219},{"name":"Jackery Explorer 300 Plus (288Wh / 300W)","slug":"jackery-explorer-300-plus","brand":"Jackery","type":"Portable Power Station","wh":288,"cont":300,"surge":600,"price":279},{"name":"Jackery Explorer 500 (518Wh / 500W)","slug":"jackery-explorer-500","brand":"Jackery","type":"Portable Power Station","wh":518,"cont":500,"surge":1000,"price":399},{"name":"Jackery Explorer 600 Plus (632Wh / 800W)","slug":"jackery-explorer-600-plus","brand":"Jackery","type":"Portable Power Station","wh":632,"cont":800,"surge":1600,"price":499},{"name":"Jackery Explorer 1000 v2 (1,070Wh / 1,500W)","slug":"jackery-explorer-1000-v2","brand":"Jackery","type":"Portable Power Station","wh":1070,"cont":1500,"surge":3000,"price":699},{"name":"Jackery Explorer 1000 Plus (1,264Wh / 2,000W Expandable)","slug":"jackery-explorer-1000-plus","brand":"Jackery","type":"Portable Power Station","wh":1264,"cont":2000,"surge":4000,"price":899},{"name":"Jackery Explorer 1500 Pro (1,512Wh / 1,800W)","slug":"jackery-explorer-1500-pro","brand":"Jackery","type":"Portable Power Station","wh":1512,"cont":1800,"surge":3600,"price":1199},{"name":"Jackery Explorer 2000 v2 (2,042Wh / 2,200W)","slug":"jackery-explorer-2000-v2","brand":"Jackery","type":"Portable Power Station","wh":2042,"cont":2200,"surge":4400,"price":1499},{"name":"Jackery Explorer 2000 Plus (2,042Wh / 3,000W / 30A RV)","slug":"jackery-explorer-2000-plus","brand":"Jackery","type":"Portable Power Station","wh":2042,"cont":3000,"surge":6000,"price":1699},{"name":"Jackery Explorer 3000 Pro (3,024Wh / 3,000W)","slug":"jackery-explorer-3000-pro","brand":"Jackery","type":"Portable Power Station","wh":3024,"cont":3000,"surge":6000,"price":2199},{"name":"Jackery Explorer 5000 Plus (5,040Wh / 7,200W 120V-240V)","slug":"jackery-explorer-5000-plus","brand":"Jackery","type":"Portable Power Station","wh":5040,"cont":7200,"surge":14400,"price":3499},{"name":"Anker SOLIX C300 (288Wh / 300W)","slug":"anker-solix-c300","brand":"Anker SOLIX","type":"Portable Power Station","wh":288,"cont":300,"surge":600,"price":249},{"name":"Anker SOLIX C800 Plus (768Wh / 1,200W)","slug":"anker-solix-c800-plus","brand":"Anker SOLIX","type":"Portable Power Station","wh":768,"cont":1200,"surge":1600,"price":549},{"name":"Anker SOLIX C1000 (1,056Wh / 1,800W / 2,400W SurgePad)","slug":"anker-solix-c1000","brand":"Anker SOLIX","type":"Portable Power Station","wh":1056,"cont":1800,"surge":2400,"price":699},{"name":"Anker SOLIX F1200 / PowerHouse 757 (1,229Wh / 1,500W)","slug":"anker-solix-f1200-757","brand":"Anker SOLIX","type":"Portable Power Station","wh":1229,"cont":1500,"surge":2400,"price":799},{"name":"Anker SOLIX F1500 (1,536Wh / 1,800W)","slug":"anker-solix-f1500","brand":"Anker SOLIX","type":"Portable Power Station","wh":1536,"cont":1800,"surge":2400,"price":999},{"name":"Anker SOLIX F2000 / PowerHouse 767 (2,048Wh / 2,400W / 30A RV)","slug":"anker-solix-f2000-767","brand":"Anker SOLIX","type":"Portable Power Station","wh":2048,"cont":2400,"surge":3600,"price":1399},{"name":"Anker SOLIX F2600 (2,560Wh / 2,400W / 3,600W Surge)","slug":"anker-solix-f2600","brand":"Anker SOLIX","type":"Portable Power Station","wh":2560,"cont":2400,"surge":3600,"price":1699},{"name":"Anker SOLIX F3800 (3,840Wh / 6,000W 120V-240V)","slug":"anker-solix-f3800","brand":"Anker SOLIX","type":"Portable Power Station","wh":3840,"cont":6000,"surge":9000,"price":2999},{"name":"BLUETTI EB3A (268Wh / 600W)","slug":"bluetti-eb3a","brand":"Bluetti","type":"Portable Power Station","wh":268,"cont":600,"surge":1200,"price":209},{"name":"BLUETTI EB55 (537Wh / 700W)","slug":"bluetti-eb55","brand":"Bluetti","type":"Portable Power Station","wh":537,"cont":700,"surge":1400,"price":379},{"name":"BLUETTI EB70S (716Wh / 800W)","slug":"bluetti-eb70s","brand":"Bluetti","type":"Portable Power Station","wh":716,"cont":800,"surge":1400,"price":479},{"name":"BLUETTI AC60 IP65 Weatherproof (403Wh / 600W)","slug":"bluetti-ac60","brand":"Bluetti","type":"Portable Power Station","wh":403,"cont":600,"surge":1200,"price":499},{"name":"BLUETTI AC70 (768Wh / 1,000W)","slug":"bluetti-ac70","brand":"Bluetti","type":"Portable Power Station","wh":768,"cont":1000,"surge":2000,"price":549},{"name":"BLUETTI AC180 (1,152Wh / 1,800W / 2,700W Surge)","slug":"bluetti-ac180","brand":"Bluetti","type":"Portable Power Station","wh":1152,"cont":1800,"surge":2700,"price":699},{"name":"BLUETTI AC200P (2,000Wh / 2,000W / 4,800W Surge)","slug":"bluetti-ac200p","brand":"Bluetti","type":"Portable Power Station","wh":2000,"cont":2000,"surge":4800,"price":1199},{"name":"BLUETTI AC200MAX (2,048Wh / 2,200W / 4,800W Surge)","slug":"bluetti-ac200max","brand":"Bluetti","type":"Portable Power Station","wh":2048,"cont":2200,"surge":4800,"price":1399},{"name":"BLUETTI AC200L (2,048Wh / 2,400W / 3,600W Power Lifting)","slug":"bluetti-ac200l","brand":"Bluetti","type":"Portable Power Station","wh":2048,"cont":2400,"surge":3600,"price":1499},{"name":"BLUETTI AC300 + B300K Modular (2,764Wh / 3,000W)","slug":"bluetti-ac300-b300k","brand":"Bluetti","type":"Portable Power Station","wh":2764,"cont":3000,"surge":6000,"price":2199},{"name":"BLUETTI AC500 + B300S (3,072Wh / 5,000W / 10,000W Surge)","slug":"bluetti-ac500-b300s","brand":"Bluetti","type":"Portable Power Station","wh":3072,"cont":5000,"surge":10000,"price":2899},{"name":"Goal Zero Yeti 1000X / Pro 1000 (983Wh / 1,500W)","slug":"goal-zero-yeti-1000-core","brand":"Goal Zero","type":"Portable Power Station","wh":983,"cont":1500,"surge":3000,"price":899},{"name":"Goal Zero Yeti 1500X (1,516Wh / 2,000W)","slug":"goal-zero-yeti-1500x","brand":"Goal Zero","type":"Portable Power Station","wh":1516,"cont":2000,"surge":3500,"price":1299},{"name":"Goal Zero Yeti PRO 4000 (3,993Wh / 3,600W)","slug":"goal-zero-yeti-pro-4000","brand":"Goal Zero","type":"Portable Power Station","wh":3993,"cont":3600,"surge":7200,"price":2999},{"name":"Pecron E1500LFP (1,536Wh / 2,200W)","slug":"pecron-e1500lfp","brand":"Pecron","type":"Portable Power Station","wh":1536,"cont":2200,"surge":4400,"price":749},{"name":"Pecron E2000LFP (1,920Wh / 2,000W)","slug":"pecron-e2000lfp","brand":"Pecron","type":"Portable Power Station","wh":1920,"cont":2000,"surge":4000,"price":899},{"name":"Pecron E3600LFP (3,072Wh / 3,600W)","slug":"pecron-e3600lfp","brand":"Pecron","type":"Portable Power Station","wh":3072,"cont":3600,"surge":7000,"price":1699},{"name":"VTOMAN FlashSpeed 1500 (1,548Wh / 1,500W / 3,000W Surge)","slug":"vtoman-flashspeed-1500","brand":"VTOMAN","type":"Portable Power Station","wh":1548,"cont":1500,"surge":3000,"price":799},{"name":"OUPES Mega 2 (2,048Wh / 2,500W / 5,400W Surge)","slug":"oupes-mega-2","brand":"OUPES","type":"Portable Power Station","wh":2048,"cont":2500,"surge":5400,"price":1099},{"name":"DJI Power 1000 (1,024Wh / 2,200W Continuous)","slug":"dji-power-1000","brand":"DJI","type":"Portable Power Station","wh":1024,"cont":2200,"surge":4400,"price":699},{"name":"Mango Power E Home Backup (3,530Wh / 3,000W)","slug":"mango-power-e","brand":"Mango Power","type":"Portable Power Station","wh":3530,"cont":3000,"surge":6000,"price":2299},{"name":"Dabbsson DBS2300 Plus Semi-Solid LiFePO4 (2,330Wh / 2,200W)","slug":"dabbsson-dbs2300-plus","brand":"Dabbsson","type":"Portable Power Station","wh":2330,"cont":2200,"surge":4400,"price":1299},{"name":"DIY 12V 100Ah LiFePO4 Battery + 1,000W Pure Sine Inverter","slug":"renogy-12v-100ah-lifepo4-1000w-inverter","brand":"Renogy","type":"Portable Power Station","wh":1280,"cont":1000,"surge":2000,"price":389},{"name":"DIY 12V 200Ah LiFePO4 Battery + 2,000W Pure Sine Inverter","slug":"renogy-12v-200ah-lifepo4-2000w-inverter","brand":"Renogy","type":"Portable Power Station","wh":2560,"cont":2000,"surge":4000,"price":729},{"name":"Tesla Powerwall 3 Whole-Home Battery (13,500Wh / 11,500W)","slug":"tesla-powerwall-3-home-battery","brand":"Tesla","type":"Portable Power Station","wh":13500,"cont":11500,"surge":22000,"price":9500},{"name":"Honda EU2200i Super Quiet Inverter Generator (1,800W / 2,200W)","slug":"honda-eu2200i-inverter-generator","brand":"Honda","type":"Inverter Generator","wh":6500,"cont":1800,"surge":2200,"price":1199},{"name":"Honda EU3200i Fuel-Injected Inverter Generator (2,600W / 3,200W)","slug":"honda-eu3200i-inverter-generator","brand":"Honda","type":"Inverter Generator","wh":9800,"cont":2600,"surge":3200,"price":2499},{"name":"Honda EU3000iS Electric-Start Inverter Generator (2,800W / 3,000W)","slug":"honda-eu3000is-electric-start","brand":"Honda","type":"Inverter Generator","wh":18500,"cont":2800,"surge":3000,"price":2399},{"name":"Honda EU7000iS Fuel-Injected 240V Inverter Generator (5,500W / 7,000W)","slug":"honda-eu7000is-240v-inverter","brand":"Honda","type":"Inverter Generator","wh":29500,"cont":5500,"surge":7000,"price":4999},{"name":"Predator 2000 Super Quiet Inverter Generator (1,600W / 2,000W)","slug":"predator-2000-inverter-generator","brand":"Predator","type":"Inverter Generator","wh":6200,"cont":1600,"surge":2000,"price":549},{"name":"Predator 3500 Super Quiet RV Inverter Generator (3,000W / 3,500W)","slug":"predator-3500-inverter-generator","brand":"Predator","type":"Inverter Generator","wh":14500,"cont":3000,"surge":3500,"price":799},{"name":"Predator 5000 Dual-Fuel Super Quiet Inverter (3,900W / 5,000W)","slug":"predator-5000-dual-fuel-inverter","brand":"Predator","type":"Inverter Generator","wh":22500,"cont":3900,"surge":5000,"price":1099},{"name":"Predator 9500 Super Quiet 240V Inverter Generator (7,600W / 9,500W)","slug":"predator-9500-inverter-240v","brand":"Predator","type":"Inverter Generator","wh":38000,"cont":7600,"surge":9500,"price":2299},{"name":"Champion 2500W Ultralight Dual-Fuel Inverter (1,850W / 2,500W)","slug":"champion-2500-dual-fuel-inverter","brand":"Champion","type":"Inverter Generator","wh":6400,"cont":1850,"surge":2500,"price":599},{"name":"Champion 4500W RV-Ready Dual-Fuel Inverter (3,500W / 4,500W)","slug":"champion-4500-dual-fuel-rv-inverter","brand":"Champion","type":"Inverter Generator","wh":15800,"cont":3500,"surge":4500,"price":899},{"name":"Champion 7500W Dual-Fuel Home Backup Generator (7,500W / 9,375W)","slug":"champion-7500-dual-fuel-generator","brand":"Champion","type":"Inverter Generator","wh":34000,"cont":7500,"surge":9375,"price":999},{"name":"Champion 9000W Open-Frame Tri-Fuel Inverter (7,250W / 9,000W)","slug":"champion-9000-tri-fuel-inverter","brand":"Champion","type":"Inverter Generator","wh":36000,"cont":7250,"surge":9000,"price":1499},{"name":"Generac GP3500iO Open-Frame RV Inverter (3,000W / 3,500W)","slug":"generac-gp3500io-inverter","brand":"Generac","type":"Inverter Generator","wh":14200,"cont":3000,"surge":3500,"price":799},{"name":"Generac iQ3500 Ultra-Quiet Enclosed Inverter (3,000W / 3,500W)","slug":"generac-iq3500-enclosed-inverter","brand":"Generac","type":"Inverter Generator","wh":14800,"cont":3000,"surge":3500,"price":1099},{"name":"Generac GP6500 COsense Home Backup Generator (6,500W / 8,125W)","slug":"generac-gp6500-home-backup","brand":"Generac","type":"Inverter Generator","wh":32000,"cont":6500,"surge":8125,"price":899},{"name":"Generac GP8000E Electric-Start Generator (8,000W / 10,000W)","slug":"generac-gp8000e-electric-start","brand":"Generac","type":"Inverter Generator","wh":39000,"cont":8000,"surge":10000,"price":1149},{"name":"Westinghouse iGen2550DF Dual-Fuel Inverter (1,900W / 2,550W)","slug":"westinghouse-igen2550df-dual-fuel","brand":"Westinghouse","type":"Inverter Generator","wh":6800,"cont":1900,"surge":2550,"price":549},{"name":"Westinghouse iGen4500DF Dual-Fuel RV Inverter (3,700W / 4,500W)","slug":"westinghouse-igen4500df-rv-inverter","brand":"Westinghouse","type":"Inverter Generator","wh":18500,"cont":3700,"surge":4500,"price":949},{"name":"Westinghouse WGen9500DF Dual-Fuel Whole-Home (9,500W / 12,500W)","slug":"westinghouse-wgen9500df-dual-fuel","brand":"Westinghouse","type":"Inverter Generator","wh":42000,"cont":9500,"surge":12500,"price":1149},{"name":"Westinghouse WGen11500TFc Tri-Fuel Transfer-Switch Ready (11,500W / 14,500W)","slug":"westinghouse-wgen11500tfc-tri-fuel","brand":"Westinghouse","type":"Inverter Generator","wh":52000,"cont":11500,"surge":14500,"price":1499},{"name":"Firman WH03242 Whisper Series Dual-Fuel RV Inverter (3,200W / 4,000W)","slug":"firman-wh03242-dual-fuel-inverter","brand":"Firman","type":"Inverter Generator","wh":14500,"cont":3200,"surge":4000,"price":799},{"name":"Firman T07573 Tri-Fuel Home Backup Generator (7,500W / 9,400W)","slug":"firman-t07573-tri-fuel-generator","brand":"Firman","type":"Inverter Generator","wh":35000,"cont":7500,"surge":9400,"price":999},{"name":"WEN DF360iX Quiet 3600W Dual-Fuel RV Inverter (2,900W / 3,600W)","slug":"wen-df360ix-dual-fuel-inverter","brand":"WEN","type":"Inverter Generator","wh":11800,"cont":2900,"surge":3600,"price":599},{"name":"WEN DF480iX 4800W Dual-Fuel Electric-Start RV Inverter (4,000W / 4,800W)","slug":"wen-df480ix-4800w-dual-fuel-inverter","brand":"WEN","type":"Inverter Generator","wh":17500,"cont":4000,"surge":4800,"price":749},{"name":"DuroMax XP9000iH 9000W Dual-Fuel Digital Inverter (7,600W / 9,000W)","slug":"duromax-xp9000ih-dual-fuel-inverter","brand":"DuroMax","type":"Inverter Generator","wh":37500,"cont":7600,"surge":9000,"price":2199},{"name":"DuroMax XP13000HXT 13,000W Tri-Fuel Whole-Home Beast (10,500W / 13,000W)","slug":"duromax-xp13000hxt-tri-fuel","brand":"DuroMax","type":"Inverter Generator","wh":48000,"cont":10500,"surge":13000,"price":1599}]</script>
+            <div class="tool-input-grid">
+              <div class="tool-field"><label for="uf-run">Required Continuous Watts (W)</label><input id="uf-run" type="number" min="50" max="8000" step="50" value="800"></div>
+              <div class="tool-field"><label for="uf-surge">Required Starting Surge (W)</label><input id="uf-surge" type="number" min="100" max="12000" step="100" value="2200"></div>
+              <div class="tool-field"><label for="uf-hrs">Target Runtime (Hours)</label><input id="uf-hrs" type="number" min="1" max="72" value="8"></div>
+              <div class="tool-field"><label for="uf-budget">Max Budget ($ USD)</label><input id="uf-budget" type="number" min="200" max="10000" step="100" value="2500"></div>
+              <div class="tool-field"><label for="uf-type">Unit Type</label>
+                <select id="uf-type">
+                  <option value="all" selected>All (LiFePO4 Batteries + Gas Generators)</option>
+                  <option value="Portable Power Station">Indoor-Safe Battery Power Stations Only</option>
+                  <option value="Generator">Gas / Dual-Fuel Generators Only</option>
+                </select>
+              </div>
+            </div>
+            <div id="uf-count" style="font-family:var(--font-mono);font-size:0.84rem;font-weight:700;margin:0.6rem 0;"></div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Passing Model</th><th>Continuous / Surge</th><th>Battery Wh</th><th>Est. Price</th><th>Est. Runtime</th></tr></thead>
+                <tbody id="uf-results-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      
+      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+        <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>
+        <div class="sister-grid">
+          <a class="sister-card" href="/"><strong>🚛 TownMatrix Towing &amp; Payload</strong>Check SAE J2807 towing capacity, yellow door-jamb payload limits &amp; CAT Scale axles across 521 trucks →</a>
+          <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Size gas & electric tankless water heaters by simultaneous showers, winter groundwater temp, and 120A–160A panel trap. →</a>
+          <a class="sister-card" href="/wiresize/"><strong>⚡ WireSizeMatrix</strong>Calculate copper vs. aluminum AWG wire gauge, 3% voltage drop, conduit fill, and EV / RV 50A pedestal feeder circuits. →</a>
+          <a class="sister-card" href="/slabyard/"><strong>🧱 SlabYardMatrix</strong>Calculate cubic yards, 80 lb concrete bags, ready-mix short-load break-even, rebar grid, and gravel tons for slabs & RV pads. →</a>
+          <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Size single-zone and multi-zone mini-split heat pumps for rooms, garages, workshops, and basements by insulation & climate. →</a>
+          <a class="sister-card" href="/deckspan/"><strong>🪵 DeckSpanMatrix</strong>Verify IRC R507 maximum deck joist spans, 2-ply/3-ply drop beams, cantilevers, snow-load rafters, and ledger fasteners. →</a>
+          <a class="sister-card" href="/roofpitch/"><strong>🏠 RoofPitchMatrix</strong>Convert roof pitch (1/12 to 18/12) into slope multipliers, shingle bundles with hip/valley waste, and standing-seam panels. →</a>
+          <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Prevent fried MPPT controllers with NEC 690.7 cold-weather Voc calculations, series/parallel stringing, and LiFePO4 battery banks. →</a>
+          <a class="sister-card" href="/tires/"><strong>🛞 TireRatioMatrix</strong>Compare truck & SUV tires, speedometer error, effective axle gear ratio towing loss, and ST trailer tire Load Range C–H limits. →</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ad-rail-sticky" aria-label="Sidebar Calculations & Sponsored Units">
+      <div class="ad-slot ad-slot-skyscraper" data-ad-slot="sidebar-skyscraper" aria-hidden="true"></div>
+      <div class="panel" style="margin:0;">
+        <h3 style="margin-block-start:0;">High-Surge Blackout Loads</h3>
+        <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+          <li><a href="/wattsurge/appliances/1-2-hp-sump-pump/">1/2 HP Basement Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,150W surge)</span></li><li><a href="/wattsurge/appliances/1-3-hp-sump-pump/">1/3 HP Submersible Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,650W surge)</span></li><li><a href="/wattsurge/appliances/3-4-hp-sump-pump/">3/4 HP Heavy-Duty Cast Iron Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,800W surge)</span></li><li><a href="/wattsurge/appliances/1-2-hp-deep-well-pump/">1/2 HP Submersible Deep Well Pump (240V/120V)</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,600W surge)</span></li><li><a href="/wattsurge/appliances/3-4-hp-well-pump/">3/4 HP Deep Well Water Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(3,400W surge)</span></li><li><a href="/wattsurge/appliances/1-hp-well-pump/">1 HP High-Head Well Pump (240V)</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(4,200W surge)</span></li><li><a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/">18 cu. ft. Full-Size Kitchen Refrigerator</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,150W surge)</span></li><li><a href="/wattsurge/appliances/26-cu-ft-french-door-refrigerator/">26 cu. ft. French-Door Fridge w/ Ice Maker</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,450W surge)</span></li><li><a href="/wattsurge/appliances/inverter-linear-modern-refrigerator/">Modern Inverter Linear Compressor Refrigerator</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(450W surge)</span></li><li><a href="/wattsurge/appliances/7-cu-ft-chest-freezer/">7 cu. ft. Garage Chest Freezer</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(750W surge)</span></li>
+        </ul>
+        
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong>WattSurgeMatrix — Appliance Inrush Surge, LiFePO4 Power Station &amp; Generator Runtime Database</strong>
+        <p style="margin:0.35rem 0 0;">Independent backup power, starting-surge, and inverter efficiency reference across 80 power stations/generators and 102 appliances. Sister Engineering Project: <a href="/" rel="noopener">TownMatrix.com</a>.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">
+        <div>Database Coverage: <strong>80 Power Units × 102 Appliances</strong></div>
+        <div><a href="/wattsurge/about/">Methodology</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Electrical Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <div class="binder-backdrop" id="plans-backdrop"></div>
+  <aside class="binder-drawer" id="plans-drawer" aria-label="My Saved Blackout Power Plans">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-block-end:2px solid var(--text);padding-block-end:0.6rem;margin-block-end:0.75rem;">
+      <strong style="font-family:var(--font-mono);font-size:0.95rem;">📌 My Blackout Power Plans</strong>
+      <button type="button" id="btn-close-plans" class="theme-btn">✕ Close</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-block-start:0;">Saved locally in your browser so you can reopen your emergency battery &amp; generator load tests before any hurricane, ice storm, or RV trip.</p>
+    <div id="plans-items-list"></div>
+  </aside>
+
+  <script defer src="/wattsurge/assets/app.9ea4978a.js"></script>
+</body>
+</html>

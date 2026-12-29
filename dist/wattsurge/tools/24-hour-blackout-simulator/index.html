@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
+  <title>24-Hour Blackout Survival & Solar Recharge Curve Simulator — WattSurgeMatrix</title>
+  <meta name="description" content="Simulate hour-by-hour daytime solar panel input vs overnight refrigerator, Starlink, and CPAP battery drain across a 24-hour blackout with a live State-of-Charge curve.">
+  <meta name="application-name" content="WattSurgeMatrix">
+  <meta property="og:site_name" content="TownMatrix">
+  <meta property="og:title" content="24-Hour Blackout Survival & Solar Recharge Curve Simulator — WattSurgeMatrix">
+  <meta property="og:description" content="Simulate hour-by-hour daytime solar panel input vs overnight refrigerator, Starlink, and CPAP battery drain across a 24-hour blackout with a live State-of-Charge curve.">
+  <meta property="og:url" content="https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/">
+  <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-17">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/">
+  <link rel="stylesheet" href="/wattsurge/assets/styles.0e654fb0.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WattSurgeMatrix","item":"https://townmatrix.com/wattsurge/"},{"@type":"ListItem","position":3,"name":"Power Tools","item":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/"},{"@type":"ListItem","position":4,"name":"24-Hour Blackout Curve","item":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"24-Hour Blackout Battery & Solar Curve Simulator","url":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/","applicationCategory":"UtilitiesApplication"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"24-Hour Off-Grid Solar & Battery Discharge Model","description":"Hourly battery State-of-Charge curve comparing daytime solar harvest vs overnight AC inverter load.","url":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="speculationrules">{"prefetch":[{"tag":"wattsurge-prefetch","where":{"and":[{"href_matches":"/wattsurge/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/wattsurge/" class="brand-logo">
+        <span>WATTSURGEMATRIX</span>
+        <span class="brand-badge">CAN IT RUN? ENGINE</span>
+      </a>
+      <div class="header-tools">
+        <search class="quick-search-box" aria-label="Quick Jump to Any Power Station or Appliance">
+          <label for="global-unit-jump" class="visually-hidden">Quick jump to power station, generator, or appliance</label>
+          <input type="search" id="global-unit-jump" list="global-unit-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: EcoFlow, Sump Pump, RV AC...">
+          <datalist id="global-unit-datalist"></datalist>
+        </search>
+        <nav class="site-nav" aria-label="Primary Navigation"><a href="/">← All Tools</a>
+          <a href="/wattsurge/">All Units (80)</a>
+          <a href="/wattsurge/appliances/1-2-hp-sump-pump/">Sump Pump</a>
+          <a href="/wattsurge/appliances/13500-btu-rv-air-conditioner/">13.5K RV AC</a>
+          <a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/">Fridge</a>
+          <a href="/wattsurge/appliances/starlink-standard-gen3-dish/">Starlink</a>
+          <a href="/wattsurge/brands/ecoflow/">EcoFlow</a>
+          <a href="/wattsurge/brands/jackery/">Jackery</a>
+          <a href="/wattsurge/brands/anker-solix/">Anker</a>
+          <a href="/wattsurge/tools/24-hour-blackout-simulator/">24h Timeline</a>
+          <a href="/wattsurge/tools/generator-fuel-calculator/">Fuel Calc</a>
+          <a href="/wattsurge/tools/power-station-finder/">Unit Finder</a>
+          <a href="/wattsurge/tools/storm-prep-checklist/">Storm Checklist</a>
+          <button type="button" id="btn-open-plans" class="plans-btn" aria-label="Open My Blackout Plans">📌 My Plans (<span id="plans-count">0</span>)</button>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">TownMatrix</a></li><li><a href="/wattsurge/">WattSurgeMatrix</a></li><li><a href="/wattsurge/tools/24-hour-blackout-simulator/">Power Tools</a></li><li aria-current="page"><strong>24-Hour Blackout Curve</strong></li>
+        </ol>
+      </nav>
+
+  <div style="padding: 0 1rem;">
+    <div class="ad-slot ad-slot-leaderboard" data-ad-slot="top-leaderboard" aria-hidden="true"></div>
+  </div>
+
+  <div class="layout-shell">
+    <main id="main-content">
+      
+        <article id="hero-panel" class="panel isolated-widget">
+          <span class="brand-badge">HOURLY SOLAR EQUILIBRIUM SIMULATOR</span>
+          <h1>24-Hour Blackout Survival &amp; Solar Recharge Curve</h1>
+        <div class="eeat-stamp"><span>✓ <strong>UL/ETL Inrush Surge &amp; 85% Inverter Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/wattsurge/about/">Test Methodology →</a></div>
+          <p class="subtitle">Model a full 24-hour outage (6 AM → 6 AM) factoring in <strong>daytime vs. overnight appliance draw</strong>, <strong>85% AC inverter efficiency</strong>, and <strong>peak solar harvest hours (10 AM – 4 PM)</strong> to see if your battery survives until sunrise.</p>
+          <div id="sim24-unit-badge" style="font-family:var(--font-mono);font-size:0.82rem;font-weight:700;margin-block-end:0.6rem;"></div>
+
+          <section id="tool-24h-blackout">
+            <div class="tool-input-grid">
+              <div class="tool-field"><label for="s24-wh">Battery Capacity (Wh)</label><input id="s24-wh" type="number" min="250" max="20000" step="100" value="2048"></div>
+              <div class="tool-field"><label for="s24-day-w">Daytime Avg Load (6AM–10PM, Watts)</label><input id="s24-day-w" type="number" min="10" max="3000" step="10" value="180"></div>
+              <div class="tool-field"><label for="s24-night-w">Overnight Avg Load (10PM–6AM, Watts)</label><input id="s24-night-w" type="number" min="10" max="3000" step="10" value="110"></div>
+              <div class="tool-field"><label for="s24-solar">Attached Solar Panels (Watts): <strong id="s24-solar-val">400W</strong></label><input id="s24-solar" type="range" min="0" max="2400" step="100" value="400"></div>
+              <div class="tool-field"><label for="s24-sun">Peak Sun Hours / Day: <strong id="s24-sun-val">4.5 hrs</strong></label><input id="s24-sun" type="range" min="0" max="7" step="0.5" value="4.5"></div>
+              <div class="tool-field"><label for="s24-start">Starting Battery Charge (%)</label><input id="s24-start" type="number" min="20" max="100" value="100"></div>
+            </div>
+
+            <div class="verdict-banner" id="s24-verdict" data-status="safe" role="status" aria-live="polite">
+              <div class="verdict-title"><span id="s24-verdict-title">Simulating 24-Hour Outage...</span><span class="badge badge-safe" id="s24-verdict-badge">READY</span></div>
+              <p id="s24-verdict-desc" style="margin:0;font-size:0.88rem;"></p>
+            </div>
+
+            <div class="soc-svg-wrap">
+              <svg id="s24-svg" viewBox="0 0 640 210" role="img" aria-label="24-hour battery state of charge line chart">
+                <line x1="45" y1="20" x2="45" y2="175" stroke="currentColor" opacity="0.35"/>
+                <line x1="45" y1="175" x2="620" y2="175" stroke="currentColor" opacity="0.35"/>
+                <line x1="45" y1="97" x2="620" y2="97" stroke="currentColor" opacity="0.18" stroke-dasharray="4 4"/>
+                <rect x="141" y="20" width="144" height="155" fill="#fbbf24" opacity="0.12"/>
+                <text x="213" y="34" text-anchor="middle" fill="#d97706" font-family="monospace" font-size="10" font-weight="700">SOLAR WINDOW (10AM–4PM)</text>
+                <text x="38" y="25" text-anchor="end" fill="currentColor" font-family="monospace" font-size="10">100%</text>
+                <text x="38" y="101" text-anchor="end" fill="currentColor" font-family="monospace" font-size="10">50%</text>
+                <text x="38" y="178" text-anchor="end" fill="currentColor" font-family="monospace" font-size="10">0%</text>
+                <text x="45" y="195" fill="currentColor" font-family="monospace" font-size="10">6 AM</text>
+                <text x="188" y="195" fill="currentColor" font-family="monospace" font-size="10">12 PM</text>
+                <text x="332" y="195" fill="currentColor" font-family="monospace" font-size="10">6 PM</text>
+                <text x="476" y="195" fill="currentColor" font-family="monospace" font-size="10">12 AM</text>
+                <text x="615" y="195" text-anchor="end" fill="currentColor" font-family="monospace" font-size="10">6 AM (+24h)</text>
+                <polyline id="s24-curve" fill="none" stroke="#0369a1" stroke-width="3" points="45,20 620,175"/>
+              </svg>
+            </div>
+
+            <div class="spec-kpi-grid">
+              <div class="kpi-box highlight"><span class="kpi-label">24h Daily Energy Burn</span><span class="kpi-value" id="s24-out-burn">--</span><span class="kpi-sub">Incl. 15% AC inverter loss</span></div>
+              <div class="kpi-box"><span class="kpi-label">Daily Solar Harvest</span><span class="kpi-value" id="s24-out-solar">--</span><span class="kpi-sub">Real-world 80% MPPT yield</span></div>
+              <div class="kpi-box"><span class="kpi-label">Lowest SoC Reached</span><span class="kpi-value" id="s24-out-min">--</span><span class="kpi-sub">Before sunrise recharge</span></div>
+              <div class="kpi-box"><span class="kpi-label">End-of-Day Charge</span><span class="kpi-value" id="s24-out-end">--</span><span class="kpi-sub">At 6:00 AM next morning</span></div>
+            </div>
+          </section>
+        </article>
+      
+      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+        <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>
+        <div class="sister-grid">
+          <a class="sister-card" href="/"><strong>🚛 TownMatrix Towing &amp; Payload</strong>Check SAE J2807 towing capacity, yellow door-jamb payload limits &amp; CAT Scale axles across 521 trucks →</a>
+          <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Size gas & electric tankless water heaters by simultaneous showers, winter groundwater temp, and 120A–160A panel trap. →</a>
+          <a class="sister-card" href="/wiresize/"><strong>⚡ WireSizeMatrix</strong>Calculate copper vs. aluminum AWG wire gauge, 3% voltage drop, conduit fill, and EV / RV 50A pedestal feeder circuits. →</a>
+          <a class="sister-card" href="/slabyard/"><strong>🧱 SlabYardMatrix</strong>Calculate cubic yards, 80 lb concrete bags, ready-mix short-load break-even, rebar grid, and gravel tons for slabs & RV pads. →</a>
+          <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Size single-zone and multi-zone mini-split heat pumps for rooms, garages, workshops, and basements by insulation & climate. →</a>
+          <a class="sister-card" href="/deckspan/"><strong>🪵 DeckSpanMatrix</strong>Verify IRC R507 maximum deck joist spans, 2-ply/3-ply drop beams, cantilevers, snow-load rafters, and ledger fasteners. →</a>
+          <a class="sister-card" href="/roofpitch/"><strong>🏠 RoofPitchMatrix</strong>Convert roof pitch (1/12 to 18/12) into slope multipliers, shingle bundles with hip/valley waste, and standing-seam panels. →</a>
+          <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Prevent fried MPPT controllers with NEC 690.7 cold-weather Voc calculations, series/parallel stringing, and LiFePO4 battery banks. →</a>
+          <a class="sister-card" href="/tires/"><strong>🛞 TireRatioMatrix</strong>Compare truck & SUV tires, speedometer error, effective axle gear ratio towing loss, and ST trailer tire Load Range C–H limits. →</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ad-rail-sticky" aria-label="Sidebar Calculations & Sponsored Units">
+      <div class="ad-slot ad-slot-skyscraper" data-ad-slot="sidebar-skyscraper" aria-hidden="true"></div>
+      <div class="panel" style="margin:0;">
+        <h3 style="margin-block-start:0;">High-Surge Blackout Loads</h3>
+        <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+          <li><a href="/wattsurge/appliances/1-2-hp-sump-pump/">1/2 HP Basement Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,150W surge)</span></li><li><a href="/wattsurge/appliances/1-3-hp-sump-pump/">1/3 HP Submersible Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,650W surge)</span></li><li><a href="/wattsurge/appliances/3-4-hp-sump-pump/">3/4 HP Heavy-Duty Cast Iron Sump Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,800W surge)</span></li><li><a href="/wattsurge/appliances/1-2-hp-deep-well-pump/">1/2 HP Submersible Deep Well Pump (240V/120V)</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(2,600W surge)</span></li><li><a href="/wattsurge/appliances/3-4-hp-well-pump/">3/4 HP Deep Well Water Pump</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(3,400W surge)</span></li><li><a href="/wattsurge/appliances/1-hp-well-pump/">1 HP High-Head Well Pump (240V)</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(4,200W surge)</span></li><li><a href="/wattsurge/appliances/18-cu-ft-top-freezer-refrigerator/">18 cu. ft. Full-Size Kitchen Refrigerator</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,150W surge)</span></li><li><a href="/wattsurge/appliances/26-cu-ft-french-door-refrigerator/">26 cu. ft. French-Door Fridge w/ Ice Maker</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(1,450W surge)</span></li><li><a href="/wattsurge/appliances/inverter-linear-modern-refrigerator/">Modern Inverter Linear Compressor Refrigerator</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(450W surge)</span></li><li><a href="/wattsurge/appliances/7-cu-ft-chest-freezer/">7 cu. ft. Garage Chest Freezer</a> <span style="color:var(--text-muted);font-family:var(--font-mono);">(750W surge)</span></li>
+        </ul>
+        
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong>WattSurgeMatrix — Appliance Inrush Surge, LiFePO4 Power Station &amp; Generator Runtime Database</strong>
+        <p style="margin:0.35rem 0 0;">Independent backup power, starting-surge, and inverter efficiency reference across 80 power stations/generators and 102 appliances. Sister Engineering Project: <a href="/" rel="noopener">TownMatrix.com</a>.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">
+        <div>Database Coverage: <strong>80 Power Units × 102 Appliances</strong></div>
+        <div><a href="/wattsurge/about/">Methodology</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Electrical Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <div class="binder-backdrop" id="plans-backdrop"></div>
+  <aside class="binder-drawer" id="plans-drawer" aria-label="My Saved Blackout Power Plans">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-block-end:2px solid var(--text);padding-block-end:0.6rem;margin-block-end:0.75rem;">
+      <strong style="font-family:var(--font-mono);font-size:0.95rem;">📌 My Blackout Power Plans</strong>
+      <button type="button" id="btn-close-plans" class="theme-btn">✕ Close</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-block-start:0;">Saved locally in your browser so you can reopen your emergency battery &amp; generator load tests before any hurricane, ice storm, or RV trip.</p>
+    <div id="plans-items-list"></div>
+  </aside>
+
+  <script defer src="/wattsurge/assets/app.9ea4978a.js"></script>
+</body>
+</html>

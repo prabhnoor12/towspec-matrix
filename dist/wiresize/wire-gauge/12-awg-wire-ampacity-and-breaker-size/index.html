@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
+  <title>12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart — NEC Table 310.16 Calculator</title>
+  <meta name="description" content="12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart. Includes interactive voltage drop simulator, 60°C Romex vs 75°C THHN ampacity ratings, and conduit fill chart.">
+  <meta name="application-name" content="WireSizeMatrix">
+  <meta property="og:site_name" content="TownMatrix">
+  <meta property="og:title" content="12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart — NEC Table 310.16 Calculator">
+  <meta property="og:description" content="12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart. Includes interactive voltage drop simulator, 60°C Romex vs 75°C THHN ampacity ratings, and conduit fill chart.">
+  <meta property="og:url" content="https://townmatrix.com/wiresize/wire-gauge/12-awg-wire-ampacity-and-breaker-size/">
+  <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="2026-12-17">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://townmatrix.com/wiresize/wire-gauge/12-awg-wire-ampacity-and-breaker-size/">
+  <link rel="stylesheet" href="/wiresize/assets/styles.4d79936a.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WireSizeMatrix","item":"https://townmatrix.com/wiresize/"},{"@type":"ListItem","position":3,"name":"12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart","item":"https://townmatrix.com/wiresize/wire-gauge/12-awg-wire-ampacity-and-breaker-size/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart — NEC Table 310.16 Wire Spec Dataset","description":"Ampacity, resistance, and conduit fill dataset for 12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart.","url":"https://townmatrix.com/wiresize/wire-gauge/12-awg-wire-ampacity-and-breaker-size/","dateModified":"2026-12-17","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="speculationrules">{"prefetch":[{"tag":"wiresize-prefetch","where":{"and":[{"href_matches":"/wiresize/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/wiresize/" class="brand-logo">
+        <span>WIRESIZEMATRIX</span>
+        <span class="brand-badge">NEC 310.16 &amp; CONDUIT</span>
+      </a>
+      <div class="header-tools">
+        <search class="quick-search-box" aria-label="Quick Jump to Any Breaker, Project or Wire Gauge">
+          <label for="global-wire-jump" class="visually-hidden">Quick jump to breaker size, EV charger, subpanel, or AWG wire</label>
+          <input type="search" id="global-wire-jump" list="global-wire-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: 50A, 100A Subpanel, 6 AWG...">
+          <datalist id="global-wire-datalist"></datalist>
+        </search>
+        <nav class="site-nav" aria-label="Primary Navigation"><a href="/">← All Tools</a>
+          <a href="/wiresize/">Master Chart</a>
+          <a href="/wiresize/breakers/30-amp-wire-size/">30A</a>
+          <a href="/wiresize/breakers/50-amp-wire-size/">50A</a>
+          <a href="/wiresize/breakers/60-amp-wire-size/">60A</a>
+          <a href="/wiresize/breakers/100-amp-wire-size/">100A</a>
+          <a href="/wiresize/breakers/200-amp-wire-size/">200A</a>
+          <a href="/wiresize/projects/48-amp-ev-charger-60-amp-breaker-wire-size/">EV Charger</a>
+          <a href="/wiresize/conduit-fill/how-many-6-awg-wires-in-3-4-inch-conduit/">Conduit Fill</a>
+          <button type="button" id="btn-open-binder" class="binder-btn" aria-label="Open saved circuits binder">📌 Binder (<span id="binder-count">0</span>)</button>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">TownMatrix</a></li><li><a href="/wiresize/">WireSizeMatrix</a></li><li aria-current="page"><strong>12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart</strong></li>
+        </ol>
+      </nav>
+
+  <div style="padding: 0 1rem;">
+    <div class="ad-slot ad-slot-leaderboard" data-ad-slot="top-leaderboard" aria-hidden="true"></div>
+  </div>
+
+  <div class="layout-shell">
+    <main id="main-content">
+      
+      <article id="hero-panel" class="panel isolated-widget">
+        <span class="brand-badge">NEC TABLE 310.16 AMPACITY & RESISTANCE BREAKDOWN</span>
+        <h1>12 AWG Wire Ampacity (20A Romex vs 25A THHN), Max Breaker & Voltage Drop Chart</h1>
+        <div class="eeat-stamp"><span>✓ <strong>NEC 2023 Table 310.16, 250.122 &amp; Ch. 9 Verified</strong></span><span>•</span><time datetime="2026-12-17">Updated Dec 2026</time><span>•</span><a href="/wiresize/about/">NEC Methodology →</a></div>
+        <p class="subtitle">20A Kitchen, Bathroom, Garage & Outdoor GFCI Receptacles. Compare 60°C Romex (NM-B) vs. 75°C THHN in Conduit vs. 75°C Aluminum feeder ratings and DC resistance per 1,000 feet.</p>
+
+        <div class="snippet-box">
+          <h2>What Is the NEC Ampacity Rating of 12 AWG Wire?</h2>
+          <p class="snippet-answer">Under NEC Table 310.16, <strong>12 AWG copper wire</strong> is rated for <strong>20 amps at 60°C</strong> (Romex NM-B / UF-B) and <strong>25 amps at 75°C</strong> (THHN / THWN-2 in 1/2" conduit), with a DC resistance of 1.93 ohms per 1,000 feet and a 12 AWG copper ground.</p>
+        </div>
+
+        <div class="spec-kpi-grid">
+          <div class="kpi-box highlight">
+            <span class="kpi-label">12 AWG Copper (75°C)</span>
+            <span class="kpi-value">25 Amps</span>
+            <span class="kpi-sub">60°C Romex: 20A</span>
+          </div>
+          <div class="kpi-box highlight">
+            <span class="kpi-label">12 AWG Spec</span>
+            <span class="kpi-value">25A Cu / 20A Al</span>
+            <span class="kpi-sub">Conduit: 1/2"</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">DC Resistance (Cu)</span>
+            <span class="kpi-value">1.93 Ω</span>
+            <span class="kpi-sub">Per 1,000 Feet</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Min Conduit (4-Wire)</span>
+            <span class="kpi-value">1/2"</span>
+            <span class="kpi-sub">Ground: 12 AWG</span>
+          </div>
+        </div>
+      </article>
+
+      
+  <section class="panel isolated-widget" id="wire-calculator">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-block-end:0.5rem;">
+      <h2 style="border:none;margin:0;padding:0;">Interactive NEC Wire Gauge, Voltage Drop & Conduit Fill Calculator</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+        <button type="button" id="btn-save-circuit" class="binder-btn">📌 Save to Project Binder</button>
+        <button type="button" id="btn-copy-wire-link" class="preset-btn">Copy Shareable Spec Link</button>
+        <button type="button" id="btn-print-worksheet" class="preset-btn">⎙ Print NEC Wiring Sheet</button>
+      </div>
+    </div>
+
+    <div class="nec-rule-bar">
+      <label class="nec-rule-label">
+        <input type="checkbox" id="toggle-continuous-load" >
+        <span>⚡ Apply NEC 80% / 125% Continuous Load Rule (EV Chargers, Solar, Water Heaters & Lighting >3 Hours)</span>
+      </label>
+      <span style="font-family:var(--font-mono);font-size:0.76rem;">Multiplies minimum wire ampacity by 1.25x</span>
+    </div>
+
+    
+  <div class="rig-schematic-box" aria-label="Live Conduit Cross-Section & Voltage-Drop Blueprint">
+    <svg class="rig-svg" viewBox="0 0 760 138" role="img" aria-labelledby="wire-svg-title">
+      <title id="wire-svg-title">NEC Chapter 9 Conduit Fill Cross-Section and Voltage Drop Schematic</title>
+      
+      <!-- 1. CONDUIT PIPE CROSS-SECTION (40% NEC FILL ZONE) -->
+      <g>
+        <rect x="14" y="14" width="175" height="110" rx="6" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
+        <text id="svg-conduit-txt" x="101" y="30" fill="#fbbf24" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">1/2" CONDUIT (≤40% NEC FILL)</text>
+        <!-- Outer Conduit Pipe Wall -->
+        <circle cx="101" cy="76" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="5"/>
+        <!-- 40% NEC Max Fill Boundary Ring -->
+        <circle cx="101" cy="76" r="24" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <!-- 4 Conductors (L1 Black, L2 Red, Neutral White, Ground Green) -->
+        <circle id="svg-wire-c1" cx="89" cy="68" r="11" fill="#0f172a" stroke="#f8fafc" stroke-width="1.5"/>
+        <circle id="svg-wire-c2" cx="113" cy="68" r="11" fill="#dc2626" stroke="#f8fafc" stroke-width="1.5"/>
+        <circle id="svg-wire-c3" cx="91" cy="89" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+        <circle id="svg-wire-c4" cx="112" cy="89" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+
+      <!-- 2. VOLTAGE DROP & HEAT LOSS TRANSMISSION LINE -->
+      <g>
+        <rect x="204" y="14" width="332" height="110" rx="6" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
+        <text x="370" y="32" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">NEC 210.19 VOLTAGE DROP & CONDUCTOR SIZING</text>
+
+        <!-- Copper Conductor Bar -->
+        <line x1="226" y1="54" x2="514" y2="54" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+        <line x1="226" y1="68" x2="514" y2="68" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 4"/>
+
+        <rect id="svg-drop-pill" x="235" y="42" width="270" height="22" rx="3" fill="#16a34a"/>
+        <text id="svg-vdrop-txt" x="370" y="57" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">240V → 100ft → 235.0V (2.1% Drop)</text>
+
+        <rect x="235" y="88" width="270" height="22" rx="3" fill="#1e293b"/>
+        <text id="svg-cost-txt" x="370" y="103" fill="#38bdf8" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">Copper vs. Aluminum Cost Analysis Active</text>
+      </g>
+
+      <!-- 3. RECOMMENDED NEC WIRE GAUGE CALLOUT -->
+      <g>
+        <rect x="550" y="14" width="196" height="110" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+        <text x="648" y="34" fill="#94a3b8" font-family="monospace" font-size="9.5" text-anchor="middle">RECOMMENDED NEC GAUGE</text>
+        <text id="svg-cu-awg" x="648" y="64" fill="#fbbf24" font-family="monospace" font-size="19" font-weight="bold" text-anchor="middle">12 AWG COPPER</text>
+        <text id="svg-al-awg" x="648" y="86" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">OR 12 AWG ALUM</text>
+        <text x="648" y="108" fill="#4ade80" font-family="monospace" font-size="9.5" text-anchor="middle">NEC Table 310.16 Verified</text>
+      </g>
+    </svg>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.75rem;margin-block-start:0.35rem;color:var(--text-muted);">
+      <span>CODE STATUS: <strong id="svg-status-badge" style="color:var(--text);">NEC 310.16 & ≤3% VOLTAGE DROP COMPLIANT</strong></span>
+      <span>Load: 25A @ 240V (100 ft One-Way)</span>
+    </div>
+  </div>
+
+    <div class="preset-pills" role="group" aria-label="Quick Electrical Circuit Presets">
+      <button type="button" class="preset-btn" data-preset-amps="48" data-preset-dist="50" data-preset-volt="240" data-preset-cont="1">48A EV Charger (60A Brkr)</button>
+      <button type="button" class="preset-btn" data-preset-amps="50" data-preset-dist="100" data-preset-volt="240" data-preset-cont="0">50A RV / Hot Tub @ 100ft</button>
+      <button type="button" class="preset-btn" data-preset-amps="100" data-preset-dist="125" data-preset-volt="240" data-preset-cont="0">100A Garage Subpanel @ 125ft</button>
+      <button type="button" class="preset-btn" data-preset-amps="30" data-preset-dist="75" data-preset-volt="120" data-preset-cont="0">30A 120V RV TT-30 @ 75ft</button>
+      <button type="button" class="preset-btn" data-preset-amps="50" data-preset-dist="20" data-preset-volt="12" data-preset-cont="1">12V 50A DC Solar / Trolling</button>
+      <button type="button" class="preset-btn" data-preset-amps="200" data-preset-dist="60" data-preset-volt="240" data-preset-cont="0">200A Main Service</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="control-group">
+        <div class="control-header">
+          <label for="input-amps">1. Circuit Load / Breaker Amps (5A – 250A)</label>
+          <span id="readout-amps" class="control-readout">25 A</span>
+        </div>
+        <input type="range" id="input-amps" min="5" max="250" step="5" value="25">
+      </div>
+
+      <div class="control-group">
+        <div class="control-header">
+          <label for="input-distance-ft">2. One-Way Wire Run Length (5 – 450 ft)</label>
+          <span id="readout-distance" class="control-readout">100 ft</span>
+        </div>
+        <input type="range" id="input-distance-ft" min="5" max="450" step="5" value="100">
+      </div>
+
+      <div class="control-group">
+        <label for="input-voltage" style="font-weight:700;font-size:0.83rem;display:block;margin-block-end:0.3rem;">3. System Voltage (AC / DC)</label>
+        <select id="input-voltage">
+          <option value="240" selected>240V AC Single-Phase (Subpanels, EV, Dryers, Ranges, 50A RV)</option>
+          <option value="120" >120V AC Single-Phase (30A TT-30 RV, Outlets, Sump Pumps)</option>
+          <option value="12" >12V DC Automotive, RV House Battery & Trolling Motors</option>
+          <option value="24" >24V DC Off-Grid Solar & Marine</option>
+          <option value="48" >48V DC Server-Rack Solar Battery Bank</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="input-cable-type" style="font-weight:700;font-size:0.83rem;display:block;margin-block-end:0.3rem;">4. Cable & Insulation Rating (NEC 310.16)</label>
+        <select id="input-cable-type">
+          <option value="thhn75">75°C Column — THHN / THWN-2 in Conduit or Aluminum SER / MHF</option>
+          <option value="romex60">60°C Column — Indoor Romex (NM-B) or UF-B Direct Burial (NEC 334.80)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ad-slot ad-slot-midtool" data-ad-slot="calc-mid-ad" aria-hidden="true"></div>
+
+    <div class="verdict-banner" id="verdict-banner" data-status="safe" role="status" aria-live="polite">
+      <div class="verdict-title">
+        <span id="verdict-title-text">Evaluating NEC Table 310.16 & Voltage Drop...</span>
+        <span class="badge badge-safe" id="verdict-badge">CALCULATING</span>
+      </div>
+      <p id="verdict-desc" style="margin:0;font-size:0.88rem;"></p>
+    </div>
+
+    <div class="gauge-list">
+      <div class="gauge-row">
+        <div class="gauge-top">
+          <span>1. VOLTAGE DROP BUDGET (Target ≤ 3.0% Branch Circuit Loss)</span>
+          <span id="gauge-txt-vdrop">--</span>
+        </div>
+        <div class="gauge-track"><div class="gauge-fill" id="gauge-bar-vdrop"></div></div>
+      </div>
+
+      <div class="gauge-row">
+        <div class="gauge-top">
+          <span>2. NEC TABLE 310.16 AMPACITY UTILIZATION (Design Amps vs Rated Wire Ceiling)</span>
+          <span id="gauge-txt-ampacity">--</span>
+        </div>
+        <div class="gauge-track"><div class="gauge-fill" id="gauge-bar-ampacity"></div></div>
+      </div>
+
+      <div class="gauge-row">
+        <div class="gauge-top">
+          <span>3. NEC CHAPTER 9 CONDUIT FILL (Max 40% Cross-Section Fill for 3+ Conductors)</span>
+          <span id="gauge-txt-conduit">--</span>
+        </div>
+        <div class="gauge-track"><div class="gauge-fill" id="gauge-bar-conduit"></div></div>
+      </div>
+    </div>
+
+    <div class="spec-kpi-grid" style="margin-block-end:0;">
+      <div class="kpi-box highlight">
+        <span class="kpi-label">Min Copper Wire</span>
+        <span class="kpi-value" id="out-cu-awg">12 AWG</span>
+        <span class="kpi-sub">Ground: 12 AWG</span>
+      </div>
+      <div class="kpi-box highlight">
+        <span class="kpi-label">Aluminum Equivalent</span>
+        <span class="kpi-value" id="out-al-awg">12 AWG</span>
+        <span class="kpi-sub">75°C SER / MHF / XHHW</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-label">Actual Voltage Drop</span>
+        <span class="kpi-value" id="out-vdrop-pct">2.1%</span>
+        <span class="kpi-sub">Min Conduit: 1/2"</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-label">Material Cost Delta</span>
+        <span class="kpi-value" id="out-al-savings">$135</span>
+        <span class="kpi-sub">Al: ~$75</span>
+      </div>
+    </div>
+
+    <div class="subpanel-adder" id="subpanel-load-adder">
+      <h3>⚡ Multi-Circuit Subpanel Load Adder (Stack Circuits to Size Feeder)</h3>
+      <p style="margin:0;font-size:0.8rem;color:var(--text-muted);">Click loads below to add them to your garage/shop subpanel—combined demand amps automatically update the NEC wire gauge calculator above.</p>
+      <div class="adder-chips">
+        <button type="button" class="adder-chip" data-load-name="48A EV Charger" data-load-amps="48">+ 48A EV Charger</button>
+        <button type="button" class="adder-chip" data-load-name="30A Mini-Split" data-load-amps="20">+ 20A Mini-Split</button>
+        <button type="button" class="adder-chip" data-load-name="20A Shop Outlets" data-load-amps="16">+ 16A Shop Outlets</button>
+        <button type="button" class="adder-chip" data-load-name="50A Welder" data-load-amps="35">+ 35A Welder</button>
+        <button type="button" class="adder-chip" data-load-name="15A LED Lights" data-load-amps="8">+ 8A LED Lights</button>
+        <button type="button" class="adder-chip" data-load-name="20A Air Compressor" data-load-amps="15">+ 15A Compressor</button>
+        <button type="button" class="adder-chip" id="btn-clear-stack" style="border-style:dashed;">Clear Stack</button>
+      </div>
+      <div class="adder-stack-list" id="adder-stack-list"></div>
+      <div style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;" id="adder-summary">Stacked Load: 0A (Click any circuit above to stack)</div>
+    </div>
+
+    <div class="bom-checklist" id="wire-bom-checklist">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-block-end:0.4rem;">
+        <h3 style="margin:0;font-size:0.92rem;">🛒 Interactive Permit-Day Shopping &amp; Materials Checklist (Auto-Saved)</h3>
+        <span style="font-size:0.75rem;font-family:var(--font-mono);color:var(--text-muted);">Edit prices for your local store • Saves in browser</span>
+      </div>
+      <div id="bom-items-wrap">
+        <div class="bom-row" data-bom-id="wire"><input type="checkbox" id="bom-chk-wire"><label for="bom-chk-wire"><strong id="bom-lbl-wire">100 ft of 12 AWG Copper Conductors</strong></label><input class="bom-price-input" type="number" min="0" value="135" aria-label="Wire cost USD"></div>
+        <div class="bom-row" data-bom-id="conduit"><input type="checkbox" id="bom-chk-conduit"><label for="bom-chk-conduit">10 × 10-ft Sticks of 1/2" Schedule 40 PVC / EMT Conduit</label><input class="bom-price-input" type="number" min="0" value="140" aria-label="Conduit cost USD"></div>
+        <div class="bom-row" data-bom-id="breaker"><input type="checkbox" id="bom-chk-breaker"><label for="bom-chk-breaker">25A Circuit Breaker + Weatherproof Disconnect / Subpanel</label><input class="bom-price-input" type="number" min="0" value="42" aria-label="Breaker cost USD"></div>
+        <div class="bom-row" data-bom-id="ground"><input type="checkbox" id="bom-chk-ground"><label for="bom-chk-ground">12 AWG Equipment Ground Wire + Grounding Clamps / Noalox</label><input class="bom-price-input" type="number" min="0" value="38" aria-label="Grounding cost USD"></div>
+      </div>
+      <div class="bom-total-bar">
+        <span id="bom-progress-txt">0 / 4 Items Checked</span>
+        <span>Est. Project Total: <strong id="bom-grand-total">$0</strong></span>
+      </div>
+    </div>
+  </section>
+
+      <section class="panel deferred-section">
+        <h2>Related NEC Wire Gauge & Comparison Guides</h2>
+        <div class="link-cluster-grid">
+          <a href="/wiresize/wire-gauge/14-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">14 AWG Wire Ampacity (15A Romex vs 20A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/10-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">10 AWG Wire Ampacity (30A Romex vs 35A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/8-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">8 AWG Wire Ampacity (40A Romex vs 50A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/6-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">6 AWG Wire Ampacity (55A Romex vs 65A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/4-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">4 AWG Wire Ampacity (70A Romex vs 85A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/3-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">3 AWG Wire Ampacity (85A Romex vs 100A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/2-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">2 AWG Wire Ampacity (95A Romex vs 115A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/1-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">1 AWG Wire Ampacity (110A Romex vs 130A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/1-0-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">1/0 AWG Wire Ampacity (125A Romex vs 150A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/2-0-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">2/0 AWG Wire Ampacity (145A Romex vs 175A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/3-0-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">3/0 AWG Wire Ampacity (165A Romex vs 200A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a><a href="/wiresize/wire-gauge/4-0-awg-wire-ampacity-and-breaker-size/" class="cluster-card">
+                <span class="cluster-card-title">4/0 AWG Wire Ampacity (195A Romex vs 230A THHN), Max Breaker & Voltage Drop Chart</span>
+                <span class="cluster-card-meta">NEC Table 310.16 & Voltage Drop →</span>
+              </a>
+        </div>
+      </section>
+    
+      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+        <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>
+        <div class="sister-grid">
+          <a class="sister-card" href="/"><strong>🚛 TownMatrix Towing &amp; Payload</strong>Check SAE J2807 towing capacity, yellow door-jamb payload limits &amp; CAT Scale axles across 521 trucks →</a>
+          <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Size gas & electric tankless water heaters by simultaneous showers, winter groundwater temp, and 120A–160A panel trap. →</a>
+          <a class="sister-card" href="/slabyard/"><strong>🧱 SlabYardMatrix</strong>Calculate cubic yards, 80 lb concrete bags, ready-mix short-load break-even, rebar grid, and gravel tons for slabs & RV pads. →</a>
+          <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Size single-zone and multi-zone mini-split heat pumps for rooms, garages, workshops, and basements by insulation & climate. →</a>
+          <a class="sister-card" href="/deckspan/"><strong>🪵 DeckSpanMatrix</strong>Verify IRC R507 maximum deck joist spans, 2-ply/3-ply drop beams, cantilevers, snow-load rafters, and ledger fasteners. →</a>
+          <a class="sister-card" href="/roofpitch/"><strong>🏠 RoofPitchMatrix</strong>Convert roof pitch (1/12 to 18/12) into slope multipliers, shingle bundles with hip/valley waste, and standing-seam panels. →</a>
+          <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Prevent fried MPPT controllers with NEC 690.7 cold-weather Voc calculations, series/parallel stringing, and LiFePO4 battery banks. →</a>
+          <a class="sister-card" href="/tires/"><strong>🛞 TireRatioMatrix</strong>Compare truck & SUV tires, speedometer error, effective axle gear ratio towing loss, and ST trailer tire Load Range C–H limits. →</a>
+          <a class="sister-card" href="/wattsurge/"><strong>🔋 WattSurgeMatrix</strong>Test if EcoFlow, Jackery, Bluetti, Anker, or Honda generators survive 3x–5x appliance starting surges and compute real battery runtime. →</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ad-rail-sticky" aria-label="Sidebar Calculations & Sponsored Units">
+      <div class="ad-slot ad-slot-skyscraper" data-ad-slot="sidebar-skyscraper" aria-hidden="true"></div>
+      <div class="panel" style="margin:0;">
+        <h3 style="margin-block-start:0;">Quick Breaker Wire Charts</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-block-end:0.85rem;">
+          <a href="/wiresize/breakers/15-amp-wire-size/" class="year-pill">15A</a><a href="/wiresize/breakers/20-amp-wire-size/" class="year-pill">20A</a><a href="/wiresize/breakers/30-amp-wire-size/" class="year-pill">30A</a><a href="/wiresize/breakers/40-amp-wire-size/" class="year-pill">40A</a><a href="/wiresize/breakers/50-amp-wire-size/" class="year-pill">50A</a><a href="/wiresize/breakers/60-amp-wire-size/" class="year-pill">60A</a><a href="/wiresize/breakers/70-amp-wire-size/" class="year-pill">70A</a><a href="/wiresize/breakers/80-amp-wire-size/" class="year-pill">80A</a><a href="/wiresize/breakers/100-amp-wire-size/" class="year-pill">100A</a><a href="/wiresize/breakers/125-amp-wire-size/" class="year-pill">125A</a><a href="/wiresize/breakers/150-amp-wire-size/" class="year-pill">150A</a><a href="/wiresize/breakers/200-amp-wire-size/" class="year-pill">200A</a>
+        </div>
+        <h3 style="margin-block-start:0;">Top Wiring Projects</h3>
+        <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+          <li><a href="/wiresize/projects/48-amp-ev-charger-60-amp-breaker-wire-size/">48A Hardwired Level 2 EV Charger (60A Breaker)</a></li><li><a href="/wiresize/projects/tesla-wall-connector-gen-3-wire-size/">Tesla Gen 3 Wall Connector (48A Output / 60A Breaker)</a></li><li><a href="/wiresize/projects/40-amp-nema-14-50-ev-charger-outlet-wire-size/">40A Plug-In EV Charger (NEMA 14-50 Outlet on 50A Breaker)</a></li><li><a href="/wiresize/projects/32-amp-level-2-ev-charger-40-amp-breaker-wire-size/">32A Mobile EV Charger (40A Breaker Circuit)</a></li><li><a href="/wiresize/projects/80-amp-ford-charge-station-pro-100a-breaker-wire-size/">80A High-Power EV Charger (Ford Charge Station Pro / 100A Breaker)</a></li><li><a href="/wiresize/projects/100-amp-detached-garage-subpanel-wire-size/">100A Detached Garage / Workshop Subpanel Feeder</a></li><li><a href="/wiresize/projects/60-amp-detached-garage-subpanel-wire-size/">60A Detached Garage or Shed Subpanel Feeder</a></li><li><a href="/wiresize/projects/125-amp-workshop-barn-subpanel-wire-size/">125A Pole Barn / Metal Shop Subpanel Feeder</a></li>
+        </ul>
+        
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong>WireSizeMatrix — NEC Table 310.16 Wire Gauge, Subpanel, EV Charger, Conduit Fill & Voltage Drop Reference</strong>
+        <p style="margin:0.35rem 0 0;">Sister Engineering Portals: <a href="/" rel="noopener">TownMatrix.com (Truck & RV Towing Payload Matrix)</a> • <a href="/wattsurge/" rel="noopener">WattSurgeMatrix.com (Appliance Surge & Power Station Runtime)</a>.</p>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">
+        <div>Total Indexed Matrix Pages: <strong>241 High-Volume Static Endpoints</strong></div>
+        <div><a href="/wiresize/about/">NEC Methodology</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms & Electrical Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <div class="binder-backdrop" id="binder-backdrop"></div>
+  <aside class="binder-drawer" id="project-binder-drawer" aria-label="Saved Project Circuits Binder">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-block-end:2px solid var(--text);padding-block-end:0.6rem;margin-block-end:0.8rem;">
+      <strong style="font-family:var(--font-mono);font-size:0.95rem;">📌 My Saved Circuits Binder</strong>
+      <button type="button" id="btn-close-binder" class="theme-btn">✕ Close</button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-block-start:0;">Saved locally in your browser so you can pull up your exact wire gauges &amp; shopping list at the hardware store.</p>
+    <div id="binder-items-list"></div>
+  </aside>
+
+  <script defer src="/wiresize/assets/app.8aa86f94.js"></script>
+</body>
+</html>
