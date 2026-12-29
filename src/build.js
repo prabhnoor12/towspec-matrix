@@ -151,6 +151,10 @@ function renderAdUnit(slotType, slotId) {
   return `<div class="ad-slot ${sizeClass}" data-ad-slot="${slotId}" aria-hidden="true"></div>`;
 }
 
+function escapeAttr(str) {
+  return String(str || '').replace(/"/g, '&quot;');
+}
+
 function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJson, mainContent, sidebarLinks = [], totalPagesCount = 2000, noindex = false }) {
   const canonicalUrl = canonicalPath ? `${SITE_URL}/${canonicalPath.replace(/^\/+|\/+$/g, '')}/` : `${SITE_URL}/`;
 
@@ -233,11 +237,11 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta name="color-scheme" content="light dark">
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
   <title>${title}</title>
-  <meta name="description" content="${description}">
+  <meta name="description" content="${escapeAttr(description)}">
   <meta name="application-name" content="${SITE_NAME}">
   <meta property="og:site_name" content="${SITE_NAME}">
-  <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${description}">
+  <meta property="og:title" content="${escapeAttr(title)}">
+  <meta property="og:description" content="${escapeAttr(description)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
   <meta property="article:modified_time" content="${BUILD_DATE}">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
@@ -781,6 +785,18 @@ Payload-Limited Max Trailer Weight  = Available Payload for Tongue Weight ÷ 0.1
         <h3>2. Why Payload Runs Out Before Max Tow Rating</h3>
         <p>If you load 550 lbs of family members, firewood, coolers, and a weight-distribution hitch into the ${v.year} ${v.brand} ${v.model}, you have <strong>${fmt.format(Math.max(0, v.maxPayloadLbs - 550))} lbs</strong> of remaining payload capacity. Dividing that remaining payload by a 13% tongue weight ratio limits your maximum loaded travel trailer weight to <strong>${fmt.format(realMaxTrailer)} lbs</strong>—which is <strong>${fmt.format(Math.max(0, v.maxTowLbs - realMaxTrailer))} lbs lower</strong> than the brochure tow number.</p>
       </section>
+
+      <section class="panel deferred-section" aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions — ${fullTitle} Towing &amp; Payload</h2>
+        <div class="faq-list">
+          ${faqSchema.mainEntity
+            .map(
+              (q) =>
+                `<details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">${q.name}</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">${q.acceptedAnswer.text}</p></details>`
+            )
+            .join('')}
+        </div>
+      </section>
     `;
 
     const html = renderLayout({
@@ -1067,6 +1083,19 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
       ]
     };
 
+    const mainContentWithFaq = `${mainContent}
+      <section class="panel deferred-section" aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions — ${fullA} vs. ${shortB}</h2>
+        <div class="faq-list">
+          ${cmpFaqSchema.mainEntity
+            .map(
+              (q) =>
+                `<details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">${q.name}</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">${q.acceptedAnswer.text}</p></details>`
+            )
+            .join('')}
+        </div>
+      </section>`;
+
     const html = renderLayout({
       title: `${fullA} vs ${sameModelYear ? b.trim : fullB}: Towing & Payload [Chart]`,
       description: `${fullA} vs ${fullB}: ${towWinner} wins max tow (+${fmt.format(towDiff)} lbs), while ${payloadWinner} wins payload (+${fmt.format(payloadDiff)} lbs). See real camper limits →`,
@@ -1077,7 +1106,7 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         { label: `${fullA} vs ${shortB}`, url: `/compare/${slug}/` }
       ],
       schemaJson: cmpFaqSchema,
-      mainContent,
+      mainContent: mainContentWithFaq,
       totalPagesCount
     });
 
@@ -2147,38 +2176,42 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
   const subfolderHeaders = mountedTools
     .map(
       (t) => `/${t.slug}/assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
 
 /sitemap-${t.slug}.xml
+  ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: application/xml; charset=utf-8`
     )
     .join('\n\n');
 
-  const headersTxt = `# Cloudflare Pages / Workers Static Assets Edge Caching & Security Headers
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/sitemap-towing.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-${subfolderHeaders ? '\n' + subfolderHeaders + '\n' : ''}
-/robots.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: text/plain; charset=utf-8
-
+  const headersTxt = `# Cloudflare Workers Static Assets Edge Caching & Security Headers
 /*
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/sitemap-towing.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+${subfolderHeaders ? '\n' + subfolderHeaders + '\n' : ''}
+/robots.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: text/plain; charset=utf-8
 `;
   fs.writeFileSync(path.join(DIST_DIR, '_headers'), headersTxt, 'utf8');
 
@@ -2622,7 +2655,6 @@ function runBuild() {
 
   fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedJsFilename), minifiedJs, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedCssFilename), criticalCss, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'assets', 'styles.css'), criticalCss, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', 'vehicles-jump.json'), quickJumpJson, 'utf8');
   const fullTableJson = JSON.stringify(
     [...vehicles]

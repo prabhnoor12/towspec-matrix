@@ -1,95 +1,107 @@
-# Cloudflare Pages / Workers Static Assets Edge Caching & Security Headers
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/sitemap-towing.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/tankless/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-tankless.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/wiresize/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-wiresize.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/slabyard/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-slabyard.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/minisplit/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-minisplit.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/deckspan/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-deckspan.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/roofpitch/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-roofpitch.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/solar/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-solar.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/tires/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-tires.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/wattsurge/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-  X-Content-Type-Options: nosniff
-
-/sitemap-wattsurge.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: application/xml; charset=utf-8
-
-/robots.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Content-Type: text/plain; charset=utf-8
-
+# Cloudflare Workers Static Assets Edge Caching & Security Headers
 /*
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/sitemap-towing.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/tankless/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-tankless.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/wiresize/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-wiresize.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/slabyard/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-slabyard.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/minisplit/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-minisplit.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/deckspan/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-deckspan.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/roofpitch/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-roofpitch.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/solar/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-solar.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/tires/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-tires.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/wattsurge/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap-wattsurge.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/robots.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: text/plain; charset=utf-8

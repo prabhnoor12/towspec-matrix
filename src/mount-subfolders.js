@@ -304,6 +304,12 @@ function transformHtml({ html, relPath, tool, mountedTools, mountedOriginMap, mo
     `<meta property="og:url" content="${canonicalUrl}">`
   );
 
+  // 11. Sanitize any unescaped inner double quotes (e.g. 1-1/2" conduit, 16" laptop) inside <meta ... content="...">
+  html = html.replace(
+    /<meta\s+((?:name|property)="(?:description|og:title|og:description)")\s+content="([\s\S]*?)">/gi,
+    (_, attr, val) => `<meta ${attr} content="${val.replace(/"/g, '&quot;')}">`
+  );
+
   return { html, canonicalUrl };
 }
 

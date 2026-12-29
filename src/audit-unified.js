@@ -86,6 +86,9 @@ function runAudit() {
   let invalidJsonLd = 0;
   let missingDatasetMeta = 0;
   let canonicalMismatch = 0;
+  let brokenMetaQuotes = 0;
+  let hiddenFaqPages = 0;
+  const referencedAssets = new Set();
 
   for (const f of htmlFiles) {
     const urlPath = urlPathFromHtmlFile(f);
@@ -133,7 +136,19 @@ function runAudit() {
       }
     }
 
-    // JSON-LD check
+    // Check broken unescaped quotes inside <meta ...> tags
+    const metaTags = html.match(/<meta\s+[^>]+>/gi) || [];
+    for (const mt of metaTags) {
+      const stripped = mt.replace(/^<meta\s+/i, '').replace(/\/?>$/, '').replace(/[a-zA-Z0-9:_-]+="[^"]*"/g, '').trim();
+      if (stripped.length > 0) {
+        brokenMetaQuotes++;
+        if (brokenMetaQuotes <= 5) errors.push(`Broken unescaped quote in <meta> on ${urlPath}: ${mt.slice(0, 120)}`);
+      }
+    }
+
+    // JSON-LD check + FAQPage visible parity check
+    const noScripts = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    const bodyVis = noScripts.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
     const ldRegex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
     let ldm;
     while ((ldm = ldRegex.exec(html)) !== null) {
@@ -150,6 +165,16 @@ function runAudit() {
           if (!obj.creator || !obj.license || obj.isAccessibleForFree !== true) {
             missingDatasetMeta++;
             if (missingDatasetMeta <= 5) errors.push(`Dataset missing creator/license/isAccessibleForFree on ${urlPath}`);
+          }
+        }
+        if (obj['@type'] === 'FAQPage' && Array.isArray(obj.mainEntity)) {
+          for (const q of obj.mainEntity) {
+            const probe = String(q.name || '').replace(/\s+/g, ' ').trim().slice(0, 32);
+            if (probe && !bodyVis.includes(probe)) {
+              hiddenFaqPages++;
+              if (hiddenFaqPages <= 5) errors.push(`Hidden FAQPage question on ${urlPath}: "${q.name}"`);
+              break;
+            }
           }
         }
       } catch (e) {
@@ -172,6 +197,7 @@ function runAudit() {
         if (queryHrefHits <= 5) errors.push(`Query-string href "${h}" on ${urlPath}`);
       }
       if (h.startsWith('/')) {
+        if (h.includes('/assets/')) referencedAssets.add(h.replace(/^\/+/, ''));
         if (!resolveDiskTarget(h)) {
           brokenHrefs++;
           if (brokenHrefs <= 10) errors.push(`Broken href "${h}" on ${urlPath}`);
@@ -189,6 +215,7 @@ function runAudit() {
     while ((sm = srcRegex.exec(html)) !== null) {
       const s = sm[1];
       if (s.startsWith('/')) {
+        if (s.includes('/assets/')) referencedAssets.add(s.replace(/^\/+/, ''));
         if (!resolveDiskTarget(s)) {
           brokenSrcs++;
           if (brokenSrcs <= 10) errors.push(`Broken src "${s}" on ${urlPath}`);
@@ -290,6 +317,16 @@ function runAudit() {
     }
   }
 
+  // 6b. Verify no unreferenced dead CSS/JS files in assets/
+  for (const f of allFiles) {
+    const rel = path.relative(DIST_DIR, f).replace(/\\/g, '/');
+    if ((rel.includes('/assets/') || rel.startsWith('assets/')) && (rel.endsWith('.css') || rel.endsWith('.js'))) {
+      if (!referencedAssets.has(rel)) {
+        errors.push(`Unreferenced dead asset file: ${rel}`);
+      }
+    }
+  }
+
   // 7. BFS Reachability (Orphan Check starting from '/')
   const visited = new Set(['/']);
   const queue = ['/'];
@@ -320,8 +357,8 @@ function runAudit() {
   console.log(`  Broken hrefs/srcs  : ${brokenHrefs} / ${brokenSrcs}`);
   console.log(`  Dead Domains       : ${deadDomainHits}`);
   console.log(`  Query Hrefs        : ${queryHrefHits}`);
-  console.log(`  JSON-LD / Dataset  : ${invalidJsonLd} invalid / ${missingDatasetMeta} missing meta`);
-  console.log(`  Canonical Mismatch : ${canonicalMismatch}`);
+  console.log(`  JSON-LD / Dataset  : ${invalidJsonLd} invalid / ${missingDatasetMeta} missing meta / ${hiddenFaqPages} hidden FAQ`);
+  console.log(`  Canonical / Meta"  : ${canonicalMismatch} canonical / ${brokenMetaQuotes} broken meta quotes`);
   console.log(`  Total Errors       : ${errors.length}`);
   console.log('================================================================');
 
