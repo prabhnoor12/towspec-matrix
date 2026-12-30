@@ -5,6 +5,9 @@ const {
   SITE_URL,
   SITE_NAME,
   ALL_SUBFOLDERS,
+  LEAN_INDEX_SHIELD,
+  WATTSURGE_FLAGSHIP_UNITS,
+  WATTSURGE_FLAGSHIP_APP_RE,
   getMountedSubfolders
 } = require('./subfolders-config');
 
@@ -310,7 +313,53 @@ function transformHtml({ html, relPath, tool, mountedTools, mountedOriginMap, mo
     (_, attr, val) => `<meta ${attr} content="${val.replace(/"/g, '&quot;')}">`
   );
 
+  // 12. Inject branded 1200x630 OpenGraph + Twitter Card social preview meta tags
+  const ogImageUrl = `${SITE_URL}/assets/og-${slug}.png`;
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  const safeTitle = (titleMatch ? titleMatch[1].trim() : tool.name).replace(/"/g, '&quot;');
+  const safeDesc = (descMatch ? descMatch[1].trim() : tool.summary).replace(/"/g, '&quot;');
+  if (!/<meta\s+property="og:image"/i.test(html)) {
+    const socialTags = [
+      `  <meta property="og:image" content="${ogImageUrl}">`,
+      `  <meta property="og:image:width" content="1200">`,
+      `  <meta property="og:image:height" content="630">`,
+      `  <meta name="twitter:card" content="summary_large_image">`,
+      `  <meta name="twitter:title" content="${safeTitle}">`,
+      `  <meta name="twitter:description" content="${safeDesc}">`,
+      `  <meta name="twitter:image" content="${ogImageUrl}">`
+    ].join('\n');
+    html = html.replace('</head>', `${socialTags}\n</head>`);
+  }
+
   return { html, canonicalUrl };
+}
+
+function shouldShieldSubfolderPage(slug, relPath) {
+  if (!LEAN_INDEX_SHIELD) return false;
+  // Shield thin subfolder /about/ stubs (consolidated under unified root /about/)
+  if (relPath === 'about/index.html') return true;
+  if (slug === 'wattsurge') {
+    if (relPath.startsWith('can-it-run/')) {
+      const pairSlug = relPath.slice('can-it-run/'.length).replace(/\/index\.html$/, '');
+      const idx = pairSlug.indexOf('-run-');
+      if (idx === -1) return true;
+      const unitSlug = pairSlug.slice(0, idx);
+      const appSlug = pairSlug.slice(idx + 5);
+      const isFlagshipUnit = [...WATTSURGE_FLAGSHIP_UNITS].some((u) => unitSlug === u || unitSlug.startsWith(u));
+      const isFlagshipApp = WATTSURGE_FLAGSHIP_APP_RE.test(appSlug);
+      return !(isFlagshipUnit && isFlagshipApp);
+    }
+    if (relPath.startsWith('compare/')) {
+      const pairSlug = relPath.slice('compare/'.length).replace(/\/index\.html$/, '');
+      const parts = pairSlug.split('-vs-');
+      if (parts.length !== 2) return true;
+      const aOk = [...WATTSURGE_FLAGSHIP_UNITS].some((u) => parts[0] === u || parts[0].startsWith(u));
+      const bOk = [...WATTSURGE_FLAGSHIP_UNITS].some((u) => parts[1] === u || parts[1].startsWith(u));
+      return !(aOk && bOk);
+    }
+  }
+  return false;
 }
 
 function mountOneSubfolder(tool, mountedTools, mountedOriginMap, mountedSlugsSet) {
@@ -369,9 +418,10 @@ function mountOneSubfolder(tool, mountedTools, mountedOriginMap, mountedSlugsSet
   // 2. Transform and write all kept HTML pages
   const htmlFiles = walkHtmlFiles(srcDist, srcDist);
   const sitemapUrls = [];
+  let shieldedCount = 0;
   for (const { full, rel } of htmlFiles) {
     const rawHtml = fs.readFileSync(full, 'utf8');
-    const { html, canonicalUrl } = transformHtml({
+    let { html, canonicalUrl } = transformHtml({
       html: rawHtml,
       relPath: rel,
       tool,
@@ -380,10 +430,18 @@ function mountOneSubfolder(tool, mountedTools, mountedOriginMap, mountedSlugsSet
       mountedSlugsSet,
       jsRename
     });
+    const isShielded = shouldShieldSubfolderPage(tool.slug, rel);
+    if (isShielded) {
+      shieldedCount++;
+      if (!/<meta\s+name="robots"/i.test(html)) {
+        html = html.replace('</head>', '  <meta name="robots" content="noindex, follow">\n</head>');
+      }
+    } else {
+      sitemapUrls.push(canonicalUrl);
+    }
     const outPath = path.join(destDir, rel);
     ensureDir(path.dirname(outPath));
     fs.writeFileSync(outPath, html, 'utf8');
-    sitemapUrls.push(canonicalUrl);
   }
 
   // 3. Emit dedicated child sitemap for Google Search Console per-tool tracking
@@ -394,7 +452,7 @@ ${uniqueUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod><
 </urlset>`;
   fs.writeFileSync(path.join(DIST_DIR, `sitemap-${tool.slug}.xml`), childSitemapXml, 'utf8');
 
-  return { slug: tool.slug, name: tool.name, pages: uniqueUrls.length };
+  return { slug: tool.slug, name: tool.name, pages: uniqueUrls.length, shielded: shieldedCount };
 }
 
 function runMount() {
@@ -433,10 +491,12 @@ function runMount() {
   for (const tool of mountedTools) {
     const r = mountOneSubfolder(tool, mountedTools, mountedOriginMap, mountedSlugsSet);
     results.push(r);
-    console.log(`  ✓ Mounted /${r.slug}/ (${r.name}): ${r.pages} indexable pages + /sitemap-${r.slug}.xml`);
+    console.log(`  ✓ Mounted /${r.slug}/ (${r.name}): ${r.pages} indexed + ${r.shielded} shielded (noindex,follow) -> /sitemap-${r.slug}.xml`);
   }
 
-  console.log(`[MountSubfolders] Mounted ${results.length} subfolder(s) (${results.reduce((a, b) => a + b.pages, 0)} pages) in ${Date.now() - start}ms.`);
+  const totIdx = results.reduce((a, b) => a + b.pages, 0);
+  const totSh = results.reduce((a, b) => a + b.shielded, 0);
+  console.log(`[MountSubfolders] Mounted ${results.length} subfolder(s) (${totIdx} indexed, ${totSh} shielded) in ${Date.now() - start}ms.`);
 }
 
 runMount();

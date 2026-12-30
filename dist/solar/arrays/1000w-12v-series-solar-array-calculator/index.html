@@ -19,6 +19,13 @@
   <link rel="stylesheet" href="/solar/assets/styles.9b797cf9.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"1,000W Solar Array on 12V (1S5P Series): MPPT, Cold Voc & Wire Size","url":"https://townmatrix.com/solar/arrays/1000w-12v-series-solar-array-calculator/","applicationCategory":"UtilitiesApplication"},{"@type":"Dataset","name":"1,000W Solar Array on 12V (1S5P Series): MPPT, Cold Voc & Wire Size","description":"NEC 690.7 cold-weather Voc, MPPT amperage, and seasonal kWh harvest dataset for 1,000W 12V Solar Array (1S5P Series)","url":"https://townmatrix.com/solar/arrays/1000w-12v-series-solar-array-calculator/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"},"dateModified":"2026-12-17"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What MPPT charge controller size do I need for a 1,000W solar array on 12V (1S5P)?","acceptedAnswer":{"@type":"Answer","text":"A 1,000W solar array wired in 1S5P (5 × 200W panels) on a 12V battery bank requires a minimum 88-amp MPPT controller rated for at least 100V DC input to survive a 0°F cold-weather Voc spike of 27.7V (vs 24.3V at 77°F)."}},{"@type":"Question","name":"How many kWh per day does a 1,000W solar array produce in winter vs summer?","acceptedAnswer":{"@type":"Answer","text":"Factoring in 80% real-world MPPT and wiring efficiency, a 1,000W array harvests roughly 2 kWh/day during winter (2.5 Peak Sun Hours) and 4.16 kWh/day in summer (5.2 Peak Sun Hours)."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"SolarArrayMatrix","item":"https://townmatrix.com/solar/"},{"@type":"ListItem","position":3,"name":"1,000W 12V Solar Array (1S5P Series)","item":"https://townmatrix.com/solar/arrays/1000w-12v-series-solar-array-calculator/"}]}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"solar-prefetch","where":{"and":[{"href_matches":"/solar/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+  <meta property="og:image" content="https://townmatrix.com/assets/og-solar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1,000W 12V Solar Array (1S5P Series): Cold Voc &amp; MPPT Chart">
+  <meta name="twitter:description" content="Wiring a 1,000W 12V Series String (High-Voltage MPPT) (1S5P) solar array? 0°F cold-snap Voc spikes to 27.7V (100V/88A MPPT needed). Check winter kWh &amp; PV wire size →">
+  <meta name="twitter:image" content="https://townmatrix.com/assets/og-solar.png">
 </head>
 <body>
   <header class="site-header">
@@ -123,6 +130,16 @@
   </section>
 
     <div class="ad-slot ad-incontent" data-ad-slot="incontent-1" aria-hidden="true"></div>
+
+    <section class="card deferred-section">
+      <h2 style="margin-top:0">NEC 690.7 &amp; System Engineering Notes for 1,000W (1S5P @ 12V)</h2>
+      <ul style="display:grid;gap:0.5rem;padding-left:1.15rem;">
+        <li><strong>Safe Low-to-Mid Voltage String Window (27.7V @ 0°F):</strong> Keeping 0°F open-circuit voltage at 27.7V allows broad compatibility with 100V Victron SmartSolar, Renogy, and portable power station XT60/MC4 inputs while staying well under NEC 690.7 cold-weather derating limits.</li>
+        <li><strong>NEC 690.9 String Fusing Mandatory (5 Parallel Strings):</strong> Because this 1S5P layout connects 5 strings in parallel, a shorted panel could receive back-feed fault current from 4 healthy strings. Install UL-listed 15A–20A inline MC4 fuses or a DC combiner box breaker on every positive string lead before paralleling.</li>
+        <li><strong>24V Off-Grid Balance (RV, Van &amp; Cabin Standard):</strong> A 24V (25.6V LiFePO4) architecture halves charge current compared to 12V (88A MPPT vs. 176A at 12V), letting standard 6–2 AWG copper wiring handle 1,000W cleanly without stepping up to high-voltage 48V switchgear.</li>
+        <li><strong>LiFePO4 Winter Charging Protection:</strong> Lithium iron phosphate cells suffer permanent lithium plating if charged below 32°F (0°C). Ensure your 12V bank includes low-temp BMS charge cutoff or self-heating pads if installed in an unheated shed, garage, or RV basement.</li>
+      </ul>
+    </section>
 
     <section class="card deferred-section">
       <h2 style="margin-top:0">Related 12V Off-Grid Solar Array Sizes</h2>

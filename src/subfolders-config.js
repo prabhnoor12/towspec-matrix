@@ -119,6 +119,37 @@ const ALL_SUBFOLDERS = [
 // Controlled one-by-one rollout gate (all 9 Matrix subfolders active)
 const MOUNTED_SLUGS = ['tankless', 'wiresize', 'slabyard', 'minisplit', 'deckspan', 'roofpitch', 'solar', 'tires', 'wattsurge'];
 
+// Crawl-Budget Shield for fresh domains (< DR 15): keeps all 5,596 pages live for human visitors,
+// while focusing Googlebot & XML Sitemaps strictly on the ~2,700 highest-intent money pages.
+// Set to false once GSC shows 80%+ indexation & DR 15+ to unlock all long-tail permutations!
+const LEAN_INDEX_SHIELD = true;
+
+const WATTSURGE_FLAGSHIP_UNITS = new Set([
+  'ecoflow-delta-2',
+  'ecoflow-delta-2-max',
+  'ecoflow-delta-3-plus',
+  'ecoflow-delta-pro',
+  'ecoflow-delta-pro-3',
+  'ecoflow-river-2-pro',
+  'jackery-explorer-1000-v2',
+  'jackery-explorer-1000-plus',
+  'jackery-explorer-2000-plus',
+  'jackery-explorer-3000-pro',
+  'anker-solix-c1000',
+  'anker-solix-f2000',
+  'anker-solix-f3800',
+  'bluetti-ac180',
+  'bluetti-ac200l',
+  'bluetti-ac300',
+  'honda-eu2200i',
+  'honda-eu3000is',
+  'predator-3500',
+  'champion-4500',
+  'generac-gp6500'
+]);
+
+const WATTSURGE_FLAGSHIP_APP_RE = /^(?:1-2-hp-sump-pump|3-4-hp-well-pump|1-2-hp-deep-well-pump|18-cu-ft-top-freezer-refrigerator|26-cu-ft-french-door-refrigerator|7-cu-ft-chest-freezer|gas-furnace-blower-1-2-hp|13500-btu-rv-air-conditioner|13500-btu-rv-ac-with-soft-start|15000-btu-rv-air-conditioner|resmed-airsense|starlink-standard|1500w-portable-space-heater|8000-btu-window-ac)/i;
+
 function getMountedSubfolders() {
   const set = new Set(MOUNTED_SLUGS);
   return ALL_SUBFOLDERS.filter((s) => set.has(s.slug));
@@ -141,6 +172,9 @@ module.exports = {
   SITE_NAME,
   ALL_SUBFOLDERS,
   MOUNTED_SLUGS,
+  LEAN_INDEX_SHIELD,
+  WATTSURGE_FLAGSHIP_UNITS,
+  WATTSURGE_FLAGSHIP_APP_RE,
   getMountedSubfolders,
   getOriginToSlugMap
 };

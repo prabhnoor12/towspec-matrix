@@ -1,0 +1,186 @@
+[
+  {
+    "from": "/towing/2017-ford-f350-67l-high-output-drw/",
+    "to": "/towing/2017-ford-f350-67l-power-stroke-drw/"
+  },
+  {
+    "from": "/towing/2018-ford-f350-67l-high-output-drw/",
+    "to": "/towing/2018-ford-f350-67l-power-stroke-drw/"
+  },
+  {
+    "from": "/towing/2019-ford-f350-67l-high-output-drw/",
+    "to": "/towing/2019-ford-f350-67l-power-stroke-drw/"
+  },
+  {
+    "from": "/towing/2020-ford-f350-67l-high-output-drw/",
+    "to": "/towing/2020-ford-f350-67l-power-stroke-drw/"
+  },
+  {
+    "from": "/towing/2021-ford-f350-67l-high-output-drw/",
+    "to": "/towing/2021-ford-f350-67l-power-stroke-drw/"
+  },
+  {
+    "from": "/towing/2022-ford-f350-67l-high-output-drw/",
+    "to": "/towing/2022-ford-f350-67l-power-stroke-drw/"
+  },
+  {
+    "from": "/towing/2016-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2016-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2017-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2017-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2018-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2018-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2019-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2019-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2020-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2020-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2021-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2021-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2022-chevy-colorado-27l-turbomax-4wd/",
+    "to": "/towing/2022-chevy-colorado-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2018-chevy-suburban-30l-duramax-4wd/",
+    "to": "/towing/2018-chevy-suburban-53l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2019-chevy-suburban-30l-duramax-4wd/",
+    "to": "/towing/2019-chevy-suburban-53l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2020-chevy-suburban-30l-duramax-4wd/",
+    "to": "/towing/2020-chevy-suburban-53l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2018-gmc-canyon-at4-27l-turbomax/",
+    "to": "/towing/2018-gmc-canyon-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2019-gmc-canyon-at4-27l-turbomax/",
+    "to": "/towing/2019-gmc-canyon-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2020-gmc-canyon-at4-27l-turbomax/",
+    "to": "/towing/2020-gmc-canyon-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2021-gmc-canyon-at4-27l-turbomax/",
+    "to": "/towing/2021-gmc-canyon-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2022-gmc-canyon-at4-27l-turbomax/",
+    "to": "/towing/2022-gmc-canyon-36l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2015-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2015-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2016-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2016-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2017-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2017-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2018-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2018-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2019-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2019-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2020-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2020-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2021-toyota-tundra-34l-twin-turbo-v6-4wd/",
+    "to": "/towing/2021-toyota-tundra-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2016-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2016-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2017-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2017-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2018-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2018-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2019-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2019-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2020-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2020-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2021-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2021-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2022-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2022-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2023-toyota-tacoma-24l-turbo-4wd/",
+    "to": "/towing/2023-toyota-tacoma-35l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2018-toyota-sequoia-iforce-max-4wd/",
+    "to": "/towing/2018-toyota-sequoia-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2019-toyota-sequoia-iforce-max-4wd/",
+    "to": "/towing/2019-toyota-sequoia-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2020-toyota-sequoia-iforce-max-4wd/",
+    "to": "/towing/2020-toyota-sequoia-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2021-toyota-sequoia-iforce-max-4wd/",
+    "to": "/towing/2021-toyota-sequoia-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2022-toyota-sequoia-iforce-max-4wd/",
+    "to": "/towing/2022-toyota-sequoia-57l-v8-4wd/"
+  },
+  {
+    "from": "/towing/2022-jeep-wagoneer-30l-hurricane-4wd/",
+    "to": "/towing/2022-jeep-wagoneer-57l-hemi-4wd/"
+  },
+  {
+    "from": "/towing/2018-nissan-frontier-38l-v6-4wd/",
+    "to": "/towing/2018-nissan-frontier-40l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2019-nissan-frontier-38l-v6-4wd/",
+    "to": "/towing/2019-nissan-frontier-40l-v6-4wd/"
+  },
+  {
+    "from": "/towing/2020-subaru-outback-wilderness-24l-turbo/",
+    "to": "/towing/2020-subaru-outback-xt-24l-turbo/"
+  },
+  {
+    "from": "/towing/2021-subaru-outback-wilderness-24l-turbo/",
+    "to": "/towing/2021-subaru-outback-xt-24l-turbo/"
+  }
+]

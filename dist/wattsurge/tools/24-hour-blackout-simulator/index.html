@@ -21,7 +21,15 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WattSurgeMatrix","item":"https://townmatrix.com/wattsurge/"},{"@type":"ListItem","position":3,"name":"Power Tools","item":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/"},{"@type":"ListItem","position":4,"name":"24-Hour Blackout Curve","item":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"24-Hour Blackout Battery & Solar Curve Simulator","url":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/","applicationCategory":"UtilitiesApplication"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"24-Hour Off-Grid Solar & Battery Discharge Model","description":"Hourly battery State-of-Charge curve comparing daytime solar harvest vs overnight AC inverter load.","url":"https://townmatrix.com/wattsurge/tools/24-hour-blackout-simulator/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much solar wattage is required to achieve indefinite 24-hour blackout runtime?","acceptedAnswer":{"@type":"Answer","text":"To achieve net-infinite runtime, your daily real-world solar harvest (Panel Watts × Peak Sun Hours × 0.80 MPPT efficiency) must exceed your 24-hour AC energy draw divided by 0.85 inverter efficiency. For a typical 150W average home blackout load (~4,235 Wh/day gross battery burn), you need at least 1,000W–1,200W of solar panels during 4.5 Peak Sun Hours, plus 2,000–3,000 Wh of LiFePO4 battery storage to bridge the 14-hour overnight gap."}},{"@type":"Question","name":"Why does a 2,048 Wh power station only deliver ~1,565 Wh of usable AC power?","acceptedAnswer":{"@type":"Answer","text":"Two real-world losses reduce nameplate Wh capacity: the built-in AC pure-sine inverter loses ~15% to DC-to-AC conversion heat and standby tare draw (20–40W continuously), and the LiFePO4 Battery Management System (BMS) reserves ~10% bottom capacity to prevent permanent cell degradation."}}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"wattsurge-prefetch","where":{"and":[{"href_matches":"/wattsurge/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+  <meta property="og:image" content="https://townmatrix.com/assets/og-wattsurge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="24-Hour Blackout Survival & Solar Recharge Curve Simulator — WattSurgeMatrix">
+  <meta name="twitter:description" content="Simulate hour-by-hour daytime solar panel input vs overnight refrigerator, Starlink, and CPAP battery drain across a 24-hour blackout with a live State-of-Charge curve.">
+  <meta name="twitter:image" content="https://townmatrix.com/assets/og-wattsurge.png">
 </head>
 <body>
   <header class="site-header">
@@ -118,6 +126,34 @@
             </div>
           </section>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>Worked 24-Hour Blackout Energy Math (Fridge + Starlink + CPAP + LED Lights)</h2>
+          <p>Simple division (<code>2,048 Wh ÷ 150W = 13.6 hrs</code>) completely misses the two real-world variables that decide whether your food spoils at 3:00 AM: <strong>AC inverter idle &amp; conversion losses</strong> and the <strong>14-hour no-sun overnight trough</strong>.</p>
+          <pre style="background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.75rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.82rem;">Typical Home Outage Load:
+  • 18 cu.ft. Fridge (150W @ 40% duty)  = 60W avg × 24h  = 1,440 Wh
+  • Starlink Standard + Wi-Fi Router    = 65W × 16h day  = 1,040 Wh (shut off overnight!)
+  • ResMed CPAP (Humidifier OFF, 12V)   = 25W × 8h night =   200 Wh
+  • LED Lamps + Phone Charging          = 30W × 8h       =   240 Wh
+  ─────────────────────────────────────────────────────────────────
+  Net Appliance Demand                                   = 2,920 Wh/day
+  Gross Battery Drain (÷ 0.85 AC inverter efficiency)    = 3,435 Wh/day
+  With 800W Solar @ 4.5 Peak Sun Hrs (× 0.80 MPPT)       = 2,880 Wh/day harvested
+  Net Daily Deficit                                      =  -555 Wh/day (2,048 Wh battery survives 3+ days!)</pre>
+          <h3>3 Overnight Battery Stretchers That Cut Drain by 35%</h3>
+          <ul>
+            <li><strong>Run Your CPAP on 12V DC &amp; Disable the Heated Hose:</strong> Turning off AC inverter conversion plus heated humidification cuts overnight CPAP draw from ~65W down to ~15–22W, saving ~400 Wh every night.</li>
+            <li><strong>Turn Off the AC Inverter Completely When Only Charging Phones/Lights:</strong> A 2,000W–3,600W inverter consumes <strong>25W–55W of idle tare power</strong> just sitting turned on with zero load (600–1,300 Wh/day wasted!).</li>
+            <li><strong>Check Cold-Weather Solar Voc Before Wiring Panels in Series:</strong> Expanding above 400W of solar? Verify NEC 690.7 winter voltage spikes won't fry your power station's MPPT port on <a href="/solar/" rel="noopener">SolarArrayMatrix →</a>.</li>
+          </ul>
+        </section>
+        
+        <section class="panel deferred-section" aria-label="Frequently Asked Questions">
+          <h2>Frequently Asked Questions — 24-Hour Blackout & Solar Equilibrium</h2>
+          <div class="faq-list">
+            <details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">How much solar wattage is required to achieve indefinite 24-hour blackout runtime?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">To achieve net-infinite runtime, your daily real-world solar harvest (Panel Watts × Peak Sun Hours × 0.80 MPPT efficiency) must exceed your 24-hour AC energy draw divided by 0.85 inverter efficiency. For a typical 150W average home blackout load (~4,235 Wh/day gross battery burn), you need at least 1,000W–1,200W of solar panels during 4.5 Peak Sun Hours, plus 2,000–3,000 Wh of LiFePO4 battery storage to bridge the 14-hour overnight gap.</p></details><details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">Why does a 2,048 Wh power station only deliver ~1,565 Wh of usable AC power?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">Two real-world losses reduce nameplate Wh capacity: the built-in AC pure-sine inverter loses ~15% to DC-to-AC conversion heat and standby tare draw (20–40W continuously), and the LiFePO4 Battery Management System (BMS) reserves ~10% bottom capacity to prevent permanent cell degradation.</p></details>
+          </div>
+        </section>
       
       <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
         <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>

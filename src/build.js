@@ -7,7 +7,7 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 const SRC_DIR = path.join(ROOT_DIR, 'src');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
-const { getMountedSubfolders } = require('./subfolders-config');
+const { getMountedSubfolders, LEAN_INDEX_SHIELD } = require('./subfolders-config');
 
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
@@ -16,6 +16,10 @@ const mountedTools = getMountedSubfolders();
 
 const vehicles = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'vehicles.json'), 'utf8'));
 const trailers = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'trailers.json'), 'utf8'));
+const legacyRedirectsPath = path.join(DATA_DIR, 'legacy-slug-redirects.json');
+const legacySlugRedirects = fs.existsSync(legacyRedirectsPath)
+  ? JSON.parse(fs.readFileSync(legacyRedirectsPath, 'utf8'))
+  : [];
 const rawCss = fs.readFileSync(path.join(SRC_DIR, 'styles.css'), 'utf8');
 const rawJs = fs.readFileSync(path.join(SRC_DIR, 'app.js'), 'utf8');
 
@@ -57,13 +61,15 @@ function ensureDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
 }
 
-function writePage(relUrlPath, htmlContent, sitemapUrls) {
+function writePage(relUrlPath, htmlContent, sitemapUrls, { noindex = false } = {}) {
   const cleanRel = relUrlPath.replace(/^\/+|\/+$/g, '');
   const outDir = cleanRel ? path.join(DIST_DIR, cleanRel) : DIST_DIR;
   ensureDir(outDir);
   fs.writeFileSync(path.join(outDir, 'index.html'), htmlContent, 'utf8');
-  const canonicalUrl = cleanRel ? `${SITE_URL}/${cleanRel}/` : `${SITE_URL}/`;
-  sitemapUrls.push(canonicalUrl);
+  if (!noindex) {
+    const canonicalUrl = cleanRel ? `${SITE_URL}/${cleanRel}/` : `${SITE_URL}/`;
+    sitemapUrls.push(canonicalUrl);
+  }
 }
 
 function slugify(str) {
@@ -244,7 +250,14 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${escapeAttr(description)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
-  <meta property="article:modified_time" content="${BUILD_DATE}">${noindex ? '\n  <meta name="robots" content="noindex">' : ''}
+  <meta property="og:image" content="${SITE_URL}/assets/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeAttr(title)}">
+  <meta name="twitter:description" content="${escapeAttr(description)}">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og-home.png">
+  <meta property="article:modified_time" content="${BUILD_DATE}">${noindex ? '\n  <meta name="robots" content="noindex, follow">' : ''}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
@@ -253,6 +266,17 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <script type="speculationrules">${speculationRulesJson}</script>
 </head>
 <body>
+  ${
+    mountedTools.length
+      ? `<nav class="suite-ribbon" aria-label="TownMatrix Engineering Suite">
+    <div class="suite-ribbon-inner">
+      <span class="suite-ribbon-label">SUITE:</span>
+      <a href="/" class="active">🚛 Towing &amp; Payload</a>
+      ${mountedTools.map((t) => `<a href="/${t.slug}/">${t.icon} ${t.name.replace('Matrix', '')}</a>`).join('\n      ')}
+    </div>
+  </nav>`
+      : ''
+  }
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand-logo">
@@ -799,6 +823,7 @@ Payload-Limited Max Trailer Weight  = Available Payload for Tongue Weight ÷ 0.1
       </section>
     `;
 
+    const isShielded = LEAN_INDEX_SHIELD && v.year < 2020;
     const html = renderLayout({
       title: `${fullTitle} Towing Capacity & Real Payload Limit [Chart]`,
       description: `${fullTitle}: Brochure max tow is ${fmt.format(v.maxTowLbs)} lbs, but ${fmt.format(v.maxPayloadLbs)} lb payload caps safe camper weight at ${fmt.format(realMaxTrailer)} lbs. Test tongue weight & door-jamb limits →`,
@@ -818,10 +843,11 @@ Payload-Limited Max Trailer Weight  = Available Payload for Tongue Weight ÷ 0.1
           label: `${v.year} ${v.model} (${v.trim}) vs ${rival.year !== v.year ? rival.year + ' ' : ''}${rival.brand} ${rival.model} (${rival.trim})`
         };
       }),
-      totalPagesCount
+      totalPagesCount,
+      noindex: isShielded
     });
 
-    writePage(`towing/${v.slug}`, html, sitemapUrls);
+    writePage(`towing/${v.slug}`, html, sitemapUrls, { noindex: isShielded });
   }
 }
 
@@ -1096,6 +1122,7 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
         </div>
       </section>`;
 
+    const isCmpShielded = LEAN_INDEX_SHIELD && (a.year < 2025 || b.year < 2025);
     const html = renderLayout({
       title: `${fullA} vs ${sameModelYear ? b.trim : fullB}: Towing & Payload [Chart]`,
       description: `${fullA} vs ${fullB}: ${towWinner} wins max tow (+${fmt.format(towDiff)} lbs), while ${payloadWinner} wins payload (+${fmt.format(payloadDiff)} lbs). See real camper limits →`,
@@ -1107,10 +1134,11 @@ function buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount) {
       ],
       schemaJson: cmpFaqSchema,
       mainContent: mainContentWithFaq,
-      totalPagesCount
+      totalPagesCount,
+      noindex: isCmpShielded
     });
 
-    writePage(`compare/${slug}`, html, sitemapUrls);
+    writePage(`compare/${slug}`, html, sitemapUrls, { noindex: isCmpShielded });
   }
 }
 
@@ -2147,24 +2175,41 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
   `;
 
   const html = renderLayout({
-    title: `${SITE_NAME} — 2015–2026 Truck & SUV Towing Capacity, Payload & Camper Fitment Database`,
-    description: `Compare SAE J2807 towing capacity, payload limits, GVWR, GCWR, and real-world travel trailer tongue weight margins across ${vehicles.length} trucks and SUVs (2015–2026).`,
+    title: `${SITE_NAME} — Truck Towing & Payload + 10 Engineering Sizing Calculators`,
+    description: `Compare SAE J2807 towing capacity & yellow door-jamb payload limits across ${vehicles.length} trucks/SUVs (2015–2026), plus interactive calculators for power stations, NEC wire gauge, concrete slabs, mini-splits, tankless GPM, deck spans, roof pitch, solar Voc & tire ratios.`,
     canonicalPath: '',
     breadcrumbs: [],
-    schemaJson: {
-      '@context': 'https://schema.org',
-      '@type': 'Dataset',
-      name: '2015-2026 SAE J2807 Truck & SUV Towing Capacity and Payload Matrix',
-      description: 'Comprehensive specification dataset of towing capacity, payload limits, GVWR, GCWR, and real-world trailer tongue weight compatibility.',
-      url: `${SITE_URL}/`,
-      license: 'https://creativecommons.org/licenses/by/4.0/',
-      isAccessibleForFree: true,
-      creator: {
+    schemaJson: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        alternateName: 'TownMatrix Engineering Calculators',
+        url: `${SITE_URL}/`,
+        description: 'Interactive SAE J2807 towing/payload, electrical, concrete, HVAC, plumbing, structural lumber, solar, tire, and backup power calculators.'
+      },
+      {
+        '@context': 'https://schema.org',
         '@type': 'Organization',
         name: SITE_NAME,
-        url: `${SITE_URL}/`
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/assets/og-home.png`
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: '2015-2026 SAE J2807 Truck & SUV Towing Capacity and Payload Matrix',
+        description: 'Comprehensive specification dataset of towing capacity, payload limits, GVWR, GCWR, and real-world trailer tongue weight compatibility.',
+        url: `${SITE_URL}/`,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        isAccessibleForFree: true,
+        creator: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: `${SITE_URL}/`
+        }
       }
-    },
+    ],
     mainContent,
     totalPagesCount
   });
@@ -2215,12 +2260,15 @@ ${subfolderHeaders ? '\n' + subfolderHeaders + '\n' : ''}
 `;
   fs.writeFileSync(path.join(DIST_DIR, '_headers'), headersTxt, 'utf8');
 
+  const legacyLines = legacySlugRedirects
+    .map((r) => `${r.from} ${r.to} 301\n${r.from.replace(/\/$/, '')} ${r.to} 301`)
+    .join('\n');
   const redirectsTxt = `# Redirect legacy or short paths to canonical trailing-slash matrix directories
 /index.html / 301
 /vehicles/* /towing/:splat/ 301
 /trucks/* /towing/:splat/ 301
 /campers/* /trailers/:splat/ 301
-`;
+${legacyLines ? '\n# Historically accurate model-year engine slug redirects\n' + legacyLines + '\n' : ''}`;
   fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectsTxt, 'utf8');
 
   const notFoundHtml = renderLayout({
@@ -2435,8 +2483,46 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
 
 function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
   const datasetCreator = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` };
+  const renderToolFaqs = (title, items) => `
+        <section class="panel deferred-section" aria-label="Frequently Asked Questions">
+          <h2>${title}</h2>
+          <div class="faq-list">
+            ${items
+              .map(
+                (q) =>
+                  `<details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">${q.name}</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">${q.acceptedAnswer.text}</p></details>`
+              )
+              .join('')}
+          </div>
+        </section>`;
 
   // TOOL 1: CAT Scale Weigh-Station Ticket & Axle Weight Calculator (/tools/cat-scale-calculator/)
+  const catFaqs = [
+    {
+      '@type': 'Question',
+      name: 'How do you calculate exact trailer tongue weight from a CAT Scale ticket?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Subtract your unhitched Truck Only Total Weight (Steer + Drive with the exact same passengers and cargo aboard) from your hitched Truck Weight (Pad 1 Steer + Pad 2 Drive). The difference equals the true static tongue weight transferred onto your tow vehicle, including the hitch head.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the ideal Weight Distribution Hitch (WDH) front-axle restoration percentage?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Most truck OEMs (including Ford and GM) target restoring 50% to 100% of the unloaded front steer-axle weight that lifted off the front tires when the trailer was dropped onto the ball. Restoring under 25% leaves steering light and sway-prone; exceeding 100% over-tensions spring bars and risks bending the trailer A-frame.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the safe tongue weight percentage for a bumper-pull travel trailer?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Bumper-pull travel trailers should carry 12% to 15% of total loaded trailer weight (GTW) on the tongue. Dropping below 10% induces violent highway fishtailing when passing semi-trucks, while exceeding 15% rapidly exhausts your truck rear axle rating (RAWR) and payload limit.'
+      }
+    }
+  ];
   writePage(
     'tools/cat-scale-calculator',
     renderLayout({
@@ -2450,7 +2536,8 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
       ],
       schemaJson: [
         { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'CAT Scale Weigh-Station Axle Weight Calculator', url: `${SITE_URL}/tools/cat-scale-calculator/`, applicationCategory: 'UtilitiesApplication' },
-        { '@context': 'https://schema.org', '@type': 'Dataset', name: 'CAT Scale Axle & WDH Verification Matrix', description: 'Interactive truck and travel trailer CAT Scale weigh-station axle compliance calculator.', url: `${SITE_URL}/tools/cat-scale-calculator/`, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/', creator: datasetCreator }
+        { '@context': 'https://schema.org', '@type': 'Dataset', name: 'CAT Scale Axle & WDH Verification Matrix', description: 'Interactive truck and travel trailer CAT Scale weigh-station axle compliance calculator.', url: `${SITE_URL}/tools/cat-scale-calculator/`, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/', creator: datasetCreator },
+        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: catFaqs }
       ],
       totalPagesCount,
       mainContent: `
@@ -2491,12 +2578,70 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
             <div id="cat-ticket-history" style="margin-block-start:1rem;"></div>
           </section>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>How to Weigh Your Truck &amp; RV on a 3-Pad CAT Scale (3-Pass Method)</h2>
+          <p>Brochure dry weights ignore propane tanks, dual 12V/LiFePO4 batteries, dealer options, fresh water (8.34 lbs/gal), and family gear. A 15-minute, \$14 CAT Scale weigh-in at any Love's, Pilot, or Flying J truck stop gives you indisputable real-world axle loads. Use the <strong>Weigh My Truck</strong> app so you never need to leave the cab:</p>
+          <ol style="display:grid;gap:0.45rem;">
+            <li><strong>Pass 1 — Hitched With WDH Engaged (Normal Road Trim):</strong> Pull onto the 3 platform pads so your truck front tires sit on <strong>Pad 1 (Steer Axle)</strong>, truck rear tires sit on <strong>Pad 2 (Drive Axle)</strong>, and trailer tires sit on <strong>Pad 3 (Trailer Axles)</strong>. Keep fuel full and all normal passengers/gear inside.</li>
+            <li><strong>Pass 2 — Hitched With WDH Bars Dropped (Optional WDH Audit):</strong> Pull off, unhook the spring bars (trailer still resting on the hitch ball), and reweigh (reweighs cost ~\$4). Comparing Pass 1 vs. Pass 2 steer axle weight reveals exactly how many pounds your Weight Distribution Hitch is restoring back onto the front steering tires.</li>
+            <li><strong>Pass 3 — Truck Only (Unhitched):</strong> Drop the trailer in the parking lot and weigh the loaded truck alone (same passengers, fuel, and bed cargo, keeping the WDH shank in the receiver). This gives your true <strong>Truck Only Weight</strong> and <strong>Unloaded Steer Axle Weight</strong>.</li>
+          </ol>
+
+          <h3>Worked Real-World CAT Scale Example (Half-Ton 4×4 + 28-Foot Bunkhouse)</h3>
+          <p>Consider a 2024 half-ton Crew Cab (7,050 lb GVWR / 3,800 lb RAWR / 16,200 lb GCWR) pulling a 7,360 lb loaded travel trailer:</p>
+          <pre style="background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.75rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.82rem;">Pass 1 (Hitched w/ WDH):  Steer = 3,180 lbs | Drive = 3,640 lbs | Trailer Axles = 6,420 lbs
+Pass 3 (Truck Only):      Steer = 3,260 lbs | Drive = 2,620 lbs | Total Truck = 5,880 lbs
+
+1. Actual Tongue Weight  = (3,180 + 3,640) - 5,880 = 940 lbs
+2. True Loaded Trailer   = 6,420 + 940             = 7,360 lbs GTW
+3. Tongue Weight Ratio   = 940 ÷ 7,360             = 12.8% (Ideal 12%–15% anti-sway zone)
+4. Truck GVWR Margin     = 7,050 - 6,820           = +230 lbs legal headroom
+5. Rear Axle (RAWR)      = 3,800 - 3,640           = +160 lbs margin (closest bottleneck!)
+6. Steer Axle Deficit    = 3,260 - 3,180           = -80 lbs (WDH restoring ~75% — dial 1 washer tighter if needed)</pre>
+          <p>Notice why weighing matters: even though this truck advertises an 11,500+ lb brochure tow rating, its <strong>Rear Axle (RAWR)</strong> has only <strong>160 lbs of margin left</strong> at 7,360 lbs GTW. Adding a 180 lb generator to the tailgate bed would legally overload the rear axle tires and bearings before ever approaching Max Tow.</p>
+
+          <h3>4 Common CAT Scale &amp; WDH Adjustment Mistakes</h3>
+          <ul>
+            <li><strong>Forgetting Trailer Tire Load Limits:</strong> Compare Pad 3 against the sum of your ST trailer tire sidewall cold-inflation max loads — never just the trailer axle stamp.</li>
+            <li><strong>Over-Tensioning Spring Bars Past 100% FALR:</strong> Cranking bars until front fender height drops lower than unloaded unloads the truck rear axle unevenly and puts extreme bending stress on the camper tongue frame.</li>
+            <li><strong>Weighing With Empty Holding Tanks:</strong> 40 gallons of fresh water weighs <strong>334 lbs</strong> — if the tank sits ahead of the trailer axles, it adds ~250+ lbs straight to tongue weight.</li>
+            <li><strong>Ignoring Tire Sidewall Speed Ratings:</strong> Standard Load Range C/D ST trailer tires are often speed-capped at 65–75 MPH; verify your <a href="/tires/">ST Trailer Tire Load Range on TireRatioMatrix →</a>.</li>
+          </ul>
+        </section>
+        ${renderToolFaqs('Frequently Asked Questions — CAT Scale & WDH Verification', catFaqs)}
       `
     }),
     sitemapUrls
   );
 
   // TOOL 2: SAE J2807 Altitude & Mountain Grade Towing Derating (/tools/altitude-mountain-towing/)
+  const altFaqs = [
+    {
+      '@type': 'Question',
+      name: 'How much towing capacity does a truck lose at high altitude?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Naturally aspirated gas V8 and V6 engines lose roughly 3% of horsepower and torque per 1,000 feet of elevation—equaling a 21% to 33% power loss crossing 7,000 to 11,000 ft Rockies passes. Modern turbocharged gas (EcoBoost, Hurricane, i-FORCE) and turbo-diesel engines compensate with boost, losing roughly 0.8% to 1.0% per 1,000 ft.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Why does SAE J2807 test trucks on the Davis Dam 6% grade?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The SAE J2807 Davis Dam test forces every tow vehicle to pull its full rated load up an 11.4-mile, 6% desert grade in 100°F+ ambient heat with the air conditioning blasting at max cold while maintaining at least 40 MPH (35 MPH for duallys) without overheating coolant, engine oil, or transmission fluid.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is a safe automatic transmission temperature when towing up a mountain pass?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Normal towing transmission fluid temperature (TFT) sits between 185°F and 215°F. Sustained climbs between 220°F and 230°F warrant downshifting one gear manually to lock the torque converter and spin the cooling fan faster; exceeding 240°F risks rapid synthetic ATF oxidation and clutch glazing.'
+      }
+    }
+  ];
   writePage(
     'tools/altitude-mountain-towing',
     renderLayout({
@@ -2510,7 +2655,8 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
       ],
       schemaJson: [
         { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Mountain Grade & Elevation Towing Derating Calculator', url: `${SITE_URL}/tools/altitude-mountain-towing/`, applicationCategory: 'UtilitiesApplication' },
-        { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Elevation & Grade Towing Derating Dataset', description: 'Atmospheric air-density power loss and grade gravity drag calculations for towing vehicles.', url: `${SITE_URL}/tools/altitude-mountain-towing/`, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/', creator: datasetCreator }
+        { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Elevation & Grade Towing Derating Dataset', description: 'Atmospheric air-density power loss and grade gravity drag calculations for towing vehicles.', url: `${SITE_URL}/tools/altitude-mountain-towing/`, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/', creator: datasetCreator },
+        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: altFaqs }
       ],
       totalPagesCount,
       mainContent: `
@@ -2549,6 +2695,31 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
             </div>
           </section>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>The Physics of High-Altitude Towing (Why a 10,500 lb V8 Feels Like 7,000 lbs on I-70)</h2>
+          <p>Barometric air pressure drops from <strong>14.7 PSI at sea level</strong> down to <strong>9.7 PSI at the 11,158 ft Eisenhower Tunnel</strong> on Colorado's I-70 — a 34% loss in oxygen molecules per intake stroke. Worse, thinner mountain air simultaneously reduces radiator heat rejection capacity by 15%–25%, right when a 7% highway grade adds <strong>1,050 lbs of continuous rearward gravity drag</strong> to a 15,000 lb combined rig.</p>
+
+          <h3>Worked Mountain Pass Comparison: 7,500 lb Travel Trailer @ 10,000 ft Elevation (7% Grade)</h3>
+          <pre style="background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.75rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.82rem;">Sea-Level Factory Tow Rating: 10,500 lbs | Ambient Temp: 85°F | Grade: 7%
+
+1. Naturally Aspirated 5.3L/5.7L V8 (-3%/1,000 ft):
+   Retained Power = ~70%  -> Effective Safe Mountain Tow Limit ≈ 7,350 lbs (SCREAMING AT 4,800 RPM)
+2. Twin-Turbo Gas 3.5L EcoBoost (-1%/1,000 ft):
+   Retained Power = ~90%  -> Effective Safe Mountain Tow Limit ≈ 9,450 lbs (Watch coolant/intercooler temps)
+3. Heavy-Duty Turbo-Diesel 6.7L (-0.8%/1,000 ft):
+   Retained Power = ~92%  -> Effective Safe Mountain Tow Limit ≈ 9,660+ lbs + Exhaust Brake for descent!</pre>
+
+          <h3>5 Proven Mountain-Pass Towing Survival Rules</h3>
+          <ul>
+            <li><strong>Lock Out Overdrive Gears Early:</strong> On 10-speed half-tons, lock out gears 8–10 before the climb starts so the transmission stays locked in 5th or 6th gear (3,200–3,800 RPM) instead of gear-hunting and slipping the torque converter.</li>
+            <li><strong>Run Premium 91–93 Octane Fuel on Turbo Gas Trucks:</strong> Ford, GM, and Ram explicitly recommend 91+ octane when towing heavy in summer heat to prevent knock-sensor timing pull (which slashes turbo horsepower 10%–15% right when you need it).</li>
+            <li><strong>Respect Oversized Tires on Grades:</strong> Upgrading from 32" to 35" tires effectively lowers a 3.73 axle ratio to 3.41, multiplying torque converter heat on climbs — verify your effective ratio on <a href="/tires/">TireRatioMatrix →</a>.</li>
+            <li><strong>Descend One Gear Lower Than You Climbed:</strong> Use Tow/Haul engine braking (and diesel exhaust brake on full) to hold 45–50 MPH downhill. Stab your service brakes firmly for 3 seconds to shed 5 MPH, then release completely to let rotors cool — never ride the brake pedal continuously.</li>
+            <li><strong>Watch Coolant + Oil + Trans Simultaneously:</strong> If coolant climbs above 232°F or transmission fluid passes 230°F, drop speed to 45 MPH in the slow truck lane and switch off cab A/C (turning cabin heat on max sheds emergency engine heat if critical).</li>
+          </ul>
+        </section>
+        ${renderToolFaqs('Frequently Asked Questions — High-Altitude & Mountain Towing', altFaqs)}
       `
     }),
     sitemapUrls
@@ -2569,6 +2740,32 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
     ['mirrors', 'Tow mirrors extended & adjusted for full blind-spot + trailer tire visibility'],
     ['sticker', 'Loaded cargo verified below yellow door-jamb payload sticker & rear axle rating']
   ];
+  const chkFaqs = [
+    {
+      '@type': 'Question',
+      name: 'Why must trailer safety chains be crossed in an X pattern under the tongue?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Crossing safety chains underneath the coupler creates a steel cradle that catches the trailer tongue if the coupler ever pops off the hitch ball, preventing the tongue from digging into the asphalt and flipping the trailer. Leave just enough slack for tight turns without letting links scrape sparks on pavement.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Where should the trailer emergency breakaway cable attach?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Clip the breakaway lanyard directly to a solid, independent loop on the truck hitch receiver frame—never to the safety chain hook or hitch ball. If the trailer separates, the breakaway pin must pull cleanly before the safety chains hit maximum tension so the trailer onboard 12V battery locks the electric brakes.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How do you properly set an electric trailer brake controller gain?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Roll at 20–25 MPH in an empty parking lot and squeeze the manual override slide fully. Increase gain until the trailer tires just begin to chirp/lock, then dial gain back 0.5 to 1.0 units so the trailer applies firm, smooth stopping force without skidding on wet pavement.'
+      }
+    }
+  ];
   writePage(
     'tools/tow-checklist',
     renderLayout({
@@ -2580,7 +2777,10 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
         { label: 'Towing Tools', url: '/tools/tow-checklist/' },
         { label: 'Pre-Trip Hitch Checklist', url: '/tools/tow-checklist/' }
       ],
-      schemaJson: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pre-Trip RV & Trailer Hitch Safety Checklist', url: `${SITE_URL}/tools/tow-checklist/`, applicationCategory: 'UtilitiesApplication' },
+      schemaJson: [
+        { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pre-Trip RV & Trailer Hitch Safety Checklist', url: `${SITE_URL}/tools/tow-checklist/`, applicationCategory: 'UtilitiesApplication' },
+        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: chkFaqs }
+      ],
       totalPagesCount,
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
@@ -2606,12 +2806,42 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
               </div>`).join('')}
           </div>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>Why Every Step on This 12-Point Walk-Around Prevents Real Roadside Disasters</h2>
+          <p>Most RV towing accidents don't happen because a driver lacks skill — they happen during a distracted campsite pack-up when one step in the hitching sequence gets interrupted by a phone call or conversation. Follow the <strong>"No-Interruptions Hitch Walk"</strong> every single departure:</p>
+          <ul>
+            <li><strong>The Lift Test (Step 1):</strong> After clamping the coupler latch and pinning it, crank the tongue jack back down 1–2 inches so it lifts the rear bumper of your truck slightly. If the ball stays locked inside the coupler as the truck rises, you eliminated the #1 cause of false-latching drop-offs.</li>
+            <li><strong>Cold Tire Inflation &amp; Lug Nut Re-Torque (Steps 7–8):</strong> ST (Special Trailer) tires run at <strong>50, 65, 80, or 110 PSI cold</strong> depending on Load Range C/D/E/G. Under-inflating an ST tire by just 10 PSI builds catastrophic sidewall heat at 65 MPH. Always check lug torque with a calibrated click torque wrench (never an impact gun) before departure and again after the first 25–50 miles on newly mounted wheels.</li>
+            <li><strong>The 5 MPH Tug Test (Step 6):</strong> Pulling out of the campground at 5 MPH and pinching the manual brake lever proves two critical things simultaneously: your 7-way plug isn't corroded, and your trailer brakes actually grab smoothly before you merge onto a 65 MPH interstate.</li>
+            <li><strong>Campsite Shore-Power &amp; Blackout Backup Prep:</strong> Before dry camping, confirm your portable power station or generator handles your RV roof AC and fridge surge on <a href="/wattsurge/">WattSurgeMatrix →</a>, and check your 30A/50A pedestal wire sizing on <a href="/wiresize/">WireSizeMatrix →</a>.</li>
+          </ul>
+        </section>
+        ${renderToolFaqs('Frequently Asked Questions — Pre-Trip Hitch Safety', chkFaqs)}
       `
     }),
     sitemapUrls
   );
 
   // TOOL 4: My Garage Side-by-Side Comparison Hub (/tools/garage-compare/)
+  const garFaqs = [
+    {
+      '@type': 'Question',
+      name: 'Why do two identical truck trims on a dealer lot have different payload stickers?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every factory-installed option—panoramic sunroof (~65 lbs), power running boards (~80 lbs), spray-in bedliner (~50 lbs), heavy off-road skid plates and 33-inch tires (~120 lbs), and 4WD transfer cases (~250 lbs)—adds directly to Curb Weight and subtracts pound-for-pound from the yellow door-jamb payload sticker.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How much unused payload buffer should I leave when shopping for a tow vehicle?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Aim for at least 15% to 20% unused payload headroom (typically 300 to 500+ lbs remaining) after subtracting your family weight, pets, truck bed gear, 85–100 lb WDH hitch, and 13% loaded trailer tongue weight. Kids grow and camping gear accumulates over ownership.'
+      }
+    }
+  ];
   writePage(
     'tools/garage-compare',
     renderLayout({
@@ -2622,7 +2852,10 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
         { label: 'Home', url: '/' },
         { label: 'My Garage Shortlist', url: '/tools/garage-compare/' }
       ],
-      schemaJson: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'My Garage Saved Trucks Side-by-Side Comparison', url: `${SITE_URL}/tools/garage-compare/`, applicationCategory: 'UtilitiesApplication' },
+      schemaJson: [
+        { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'My Garage Saved Trucks Side-by-Side Comparison', url: `${SITE_URL}/tools/garage-compare/`, applicationCategory: 'UtilitiesApplication' },
+        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: garFaqs }
+      ],
       totalPagesCount,
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
@@ -2631,6 +2864,17 @@ function buildDedicatedToolPages(sitemapUrls, totalPagesCount) {
           <p class="subtitle">Every truck you bookmark with <strong>📌 Save to My Garage</strong> appears below in a clean side-by-side comparison table so you can compare payloads right on the dealership lot.</p>
           <div id="tool-garage-compare"></div>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>How to Audit a Truck's Real Payload Sticker on the Dealership Lot</h2>
+          <p>Never trust a sales brochure or window-sticker "Max Tow Package" badge alone. Two half-ton pickup trucks parked side by side with the exact same engine can differ by <strong>500+ lbs of legal payload</strong> — which translates to nearly <strong>4,000 lbs of real travel trailer weight difference</strong> at a 13% tongue ratio.</p>
+          <ol style="display:grid;gap:0.45rem;">
+            <li><strong>Open the Driver Door Jamb:</strong> Locate the yellow-and-white <em>Tire and Loading Information</em> sticker and read the bold line: <code>The combined weight of occupants and cargo should never exceed: X,XXX lbs</code>. That exact VIN-specific number overrides every brochure chart.</li>
+            <li><strong>Check the White FMVSS Certification Label Right Next to It:</strong> Record <strong>GVWR</strong>, <strong>Front GAWR</strong>, and <strong>Rear GAWR (RAWR)</strong>. Heavy diesel 3/4-ton trucks frequently have lower payload stickers (2,100–2,400 lbs) than gas 3/4-ton trucks (3,200–3,800 lbs) because the cast-iron diesel engine + transmission weighs ~800 lbs more inside the same 10,000 lb Class 2B GVWR cap.</li>
+            <li><strong>Apply the 13% Tongue Rule Before Signing:</strong> Subtract your passengers + bed gear + 100 lb hitch from the door-jamb sticker, then divide what remains by <code>0.13</code> (or <code>0.20</code> for fifth-wheels). Use the <a href="/tools/cat-scale-calculator/">CAT Scale Calculator →</a> after delivery to confirm your real-world axle weights.</li>
+          </ol>
+        </section>
+        ${renderToolFaqs('Frequently Asked Questions — Comparing Tow Vehicles on the Lot', garFaqs)}
       `
     }),
     sitemapUrls
@@ -2656,6 +2900,14 @@ function runBuild() {
   fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedJsFilename), minifiedJs, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', hashedCssFilename), criticalCss, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'assets', 'vehicles-jump.json'), quickJumpJson, 'utf8');
+  const ogSrcDir = path.join(SRC_DIR, 'og');
+  if (fs.existsSync(ogSrcDir)) {
+    for (const f of fs.readdirSync(ogSrcDir)) {
+      if (f.endsWith('.png')) {
+        fs.copyFileSync(path.join(ogSrcDir, f), path.join(DIST_DIR, 'assets', f));
+      }
+    }
+  }
   const fullTableJson = JSON.stringify(
     [...vehicles]
       .sort((a, b) => b.year - a.year || b.maxTowLbs - a.maxTowLbs)

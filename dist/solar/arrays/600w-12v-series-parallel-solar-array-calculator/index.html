@@ -19,6 +19,13 @@
   <link rel="stylesheet" href="/solar/assets/styles.9b797cf9.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"600W Solar Array on 12V (3S1P Series-Parallel): MPPT, Cold Voc & Wire Size","url":"https://townmatrix.com/solar/arrays/600w-12v-series-parallel-solar-array-calculator/","applicationCategory":"UtilitiesApplication"},{"@type":"Dataset","name":"600W Solar Array on 12V (3S1P Series-Parallel): MPPT, Cold Voc & Wire Size","description":"NEC 690.7 cold-weather Voc, MPPT amperage, and seasonal kWh harvest dataset for 600W 12V Solar Array (3S1P S-P)","url":"https://townmatrix.com/solar/arrays/600w-12v-series-parallel-solar-array-calculator/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"},"dateModified":"2026-12-17"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What MPPT charge controller size do I need for a 600W solar array on 12V (3S1P)?","acceptedAnswer":{"@type":"Answer","text":"A 600W solar array wired in 3S1P (3 × 200W panels) on a 12V battery bank requires a minimum 53-amp MPPT controller rated for at least 100V DC input to survive a 0°F cold-weather Voc spike of 83.2V (vs 72.9V at 77°F)."}},{"@type":"Question","name":"How many kWh per day does a 600W solar array produce in winter vs summer?","acceptedAnswer":{"@type":"Answer","text":"Factoring in 80% real-world MPPT and wiring efficiency, a 600W array harvests roughly 1.2 kWh/day during winter (2.5 Peak Sun Hours) and 2.5 kWh/day in summer (5.2 Peak Sun Hours)."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"SolarArrayMatrix","item":"https://townmatrix.com/solar/"},{"@type":"ListItem","position":3,"name":"600W 12V Solar Array (3S1P S-P)","item":"https://townmatrix.com/solar/arrays/600w-12v-series-parallel-solar-array-calculator/"}]}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"solar-prefetch","where":{"and":[{"href_matches":"/solar/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+  <meta property="og:image" content="https://townmatrix.com/assets/og-solar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="600W 12V Solar Array (3S1P S-P): Cold Voc &amp; MPPT Chart">
+  <meta name="twitter:description" content="Wiring a 600W 12V Series-Parallel String (Balanced Voc) (3S1P) solar array? 0°F cold-snap Voc spikes to 83.2V (100V/53A MPPT needed). Check winter kWh &amp; PV wire size →">
+  <meta name="twitter:image" content="https://townmatrix.com/assets/og-solar.png">
 </head>
 <body>
   <header class="site-header">
@@ -123,6 +130,16 @@
   </section>
 
     <div class="ad-slot ad-incontent" data-ad-slot="incontent-1" aria-hidden="true"></div>
+
+    <section class="card deferred-section">
+      <h2 style="margin-top:0">NEC 690.7 &amp; System Engineering Notes for 600W (3S1P @ 12V)</h2>
+      <ul style="display:grid;gap:0.5rem;padding-left:1.15rem;">
+        <li><strong>Safe Low-to-Mid Voltage String Window (83.2V @ 0°F):</strong> Keeping 0°F open-circuit voltage at 83.2V allows broad compatibility with 100V Victron SmartSolar, Renogy, and portable power station XT60/MC4 inputs while staying well under NEC 690.7 cold-weather derating limits.</li>
+        <li><strong>NEC 690.9 Fusing Simplified (1 Parallel String):</strong> With a single series string, NEC 690.9 does not require individual string combiner fuses (assuming wire ampacity exceeds 1.56× combined Isc), though a dedicated dual-pole DC PV isolator switch at the MPPT input is mandatory for safe maintenance.</li>
+        <li><strong>24V Off-Grid Balance (RV, Van &amp; Cabin Standard):</strong> A 24V (25.6V LiFePO4) architecture halves charge current compared to 12V (53A MPPT vs. 106A at 12V), letting standard 6–2 AWG copper wiring handle 600W cleanly without stepping up to high-voltage 48V switchgear.</li>
+        <li><strong>LiFePO4 Winter Charging Protection:</strong> Lithium iron phosphate cells suffer permanent lithium plating if charged below 32°F (0°C). Ensure your 12V bank includes low-temp BMS charge cutoff or self-heating pads if installed in an unheated shed, garage, or RV basement.</li>
+      </ul>
+    </section>
 
     <section class="card deferred-section">
       <h2 style="margin-top:0">Related 12V Off-Grid Solar Array Sizes</h2>

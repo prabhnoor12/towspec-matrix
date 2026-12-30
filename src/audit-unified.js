@@ -77,7 +77,9 @@ function runAudit() {
   const canonicals = new Map();
   const titles = new Map();
   const adj = new Map();
+  const livePaths = new Set();
   const indexablePaths = new Set();
+  const shieldedPaths = new Set();
 
   let brokenHrefs = 0;
   let brokenSrcs = 0;
@@ -88,16 +90,31 @@ function runAudit() {
   let canonicalMismatch = 0;
   let brokenMetaQuotes = 0;
   let hiddenFaqPages = 0;
+  let missingOgImages = 0;
   const referencedAssets = new Set();
 
   for (const f of htmlFiles) {
     const urlPath = urlPathFromHtmlFile(f);
     const html = fs.readFileSync(f, 'utf8');
     const is404 = urlPath === '/404.html';
-    if (!is404) indexablePaths.add(urlPath);
+    const isNoindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+    if (!is404) {
+      livePaths.add(urlPath);
+      if (isNoindex) shieldedPaths.add(urlPath);
+      else indexablePaths.add(urlPath);
+    }
 
-    if (is404 && !/<meta\s+name="robots"\s+content="noindex"/i.test(html)) {
+    if (is404 && !isNoindex) {
       errors.push('404.html missing noindex meta tag');
+    }
+
+    // Verify og:image meta tag & target PNG file existence on disk
+    if (!is404) {
+      const ogM = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
+      if (!ogM || !ogM[1].startsWith(`${SITE_URL}/assets/og-`) || !resolveDiskTarget(ogM[1].slice(SITE_URL.length))) {
+        missingOgImages++;
+        if (missingOgImages <= 5) errors.push(`Missing or broken og:image on ${urlPath}: ${ogM ? ogM[1] : 'NONE'}`);
+      }
     }
 
     // Dead domains check
@@ -296,7 +313,9 @@ function runAudit() {
           continue;
         }
         const p = u.slice(SITE_URL.length);
-        if (!indexablePaths.has(p)) {
+        if (shieldedPaths.has(p)) {
+          errors.push(`Shielded noindex page leaked into ${relMap}: ${p}`);
+        } else if (!indexablePaths.has(p)) {
           errors.push(`Sitemap URL not found on disk (${relMap}): ${p}`);
         }
         allSitemapPaths.add(p);
@@ -327,7 +346,7 @@ function runAudit() {
     }
   }
 
-  // 7. BFS Reachability (Orphan Check starting from '/')
+  // 7. BFS Reachability (Orphan Check across ALL live HTML pages starting from '/')
   const visited = new Set(['/']);
   const queue = ['/'];
   while (queue.length > 0) {
@@ -335,13 +354,13 @@ function runAudit() {
     const nbrs = adj.get(cur);
     if (!nbrs) continue;
     for (const n of nbrs) {
-      if (!visited.has(n) && indexablePaths.has(n)) {
+      if (!visited.has(n) && livePaths.has(n)) {
         visited.add(n);
         queue.push(n);
       }
     }
   }
-  const orphans = [...indexablePaths].filter((p) => !visited.has(p));
+  const orphans = [...livePaths].filter((p) => !visited.has(p));
   if (orphans.length > 0) {
     errors.push(`Found ${orphans.length} orphan page(s) unreachable from '/': ${orphans.slice(0, 5).join(', ')}`);
   }
@@ -350,15 +369,15 @@ function runAudit() {
   console.log('================================================================');
   console.log(`UNIFIED TOWNMATRIX AUDIT SUMMARY (${ms}ms)`);
   console.log(`  Mounted Subfolders : ${mounted.length} (${mounted.map((m) => '/' + m.slug + '/').join(', ') || 'Phase 0 baseline'})`);
-  console.log(`  Indexable HTML     : ${indexablePaths.size}`);
+  console.log(`  Live HTML Pages    : ${livePaths.size} (${indexablePaths.size} indexed in sitemaps + ${shieldedPaths.size} shielded noindex,follow)`);
   console.log(`  Total Dist Files   : ${allFiles.length} / 20,000 Cloudflare cap`);
   console.log(`  Homepage Weight    : ${(homeBytes / 1024).toFixed(1)} KB (max file: ${(maxFileBytes / 1024).toFixed(1)} KB ${maxFileName})`);
-  console.log(`  Reachable from '/' : ${visited.size} / ${indexablePaths.size} (Orphans: ${orphans.length})`);
+  console.log(`  Reachable from '/' : ${visited.size} / ${livePaths.size} (Orphans: ${orphans.length})`);
   console.log(`  Broken hrefs/srcs  : ${brokenHrefs} / ${brokenSrcs}`);
   console.log(`  Dead Domains       : ${deadDomainHits}`);
   console.log(`  Query Hrefs        : ${queryHrefHits}`);
   console.log(`  JSON-LD / Dataset  : ${invalidJsonLd} invalid / ${missingDatasetMeta} missing meta / ${hiddenFaqPages} hidden FAQ`);
-  console.log(`  Canonical / Meta"  : ${canonicalMismatch} canonical / ${brokenMetaQuotes} broken meta quotes`);
+  console.log(`  Canonical / Meta"  : ${canonicalMismatch} canonical / ${brokenMetaQuotes} broken meta quotes / ${missingOgImages} missing og:image`);
   console.log(`  Total Errors       : ${errors.length}`);
   console.log('================================================================');
 

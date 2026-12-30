@@ -21,7 +21,15 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WattSurgeMatrix","item":"https://townmatrix.com/wattsurge/"},{"@type":"ListItem","position":3,"name":"Power Tools","item":"https://townmatrix.com/wattsurge/tools/power-station-finder/"},{"@type":"ListItem","position":4,"name":"Upgrade Auto-Finder","item":"https://townmatrix.com/wattsurge/tools/power-station-finder/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Power Station & Generator Surge Auto-Finder","url":"https://townmatrix.com/wattsurge/tools/power-station-finder/","applicationCategory":"UtilitiesApplication"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Power Station & Inverter Generator Sizing Catalog","description":"Filterable database of 80 LiFePO4 power stations and inverter generators ranked by surge capacity and price per Wh.","url":"https://townmatrix.com/wattsurge/tools/power-station-finder/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a 1,000W power station trip on a 600W sump pump or 150W refrigerator?","acceptedAnswer":{"@type":"Answer","text":"Induction motors and compressors draw a brief Locked-Rotor Amperage (LRA) starting surge of 3× to 5× their running wattage for 0.2 to 0.8 seconds at startup. A 1/2 HP sump pump runs at ~800W but demands 2,000W–2,400W of instantaneous surge—tripping any inverter whose pure-sine surge ceiling sits below that spike."}},{"@type":"Question","name":"Does EcoFlow X-Boost or Anker SurgePad work for inductive motors like sump pumps and RV air conditioners?","acceptedAnswer":{"@type":"Answer","text":"No—voltage-lowering boost modes (X-Boost, Power Lifting, SurgePad) intentionally drop output voltage from 120V toward 90V–100V so resistive heating elements (toasters, kettles, hair dryers) draw fewer watts. Dropping voltage on an inductive motor or compressor causes windings to overheat and stall; always size motors strictly by native rated continuous and peak pure-sine surge watts."}}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"wattsurge-prefetch","where":{"and":[{"href_matches":"/wattsurge/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+  <meta property="og:image" content="https://townmatrix.com/assets/og-wattsurge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Smart Power Station & Generator Auto-Finder (Filter by Surge Watts, Runtime & Budget) — WattSurgeMatrix">
+  <meta name="twitter:description" content="Enter your exact running watts, peak starting surge watts, desired runtime hours, and max budget to auto-rank all 80 power stations and generators by lowest cost per Wh.">
+  <meta name="twitter:image" content="https://townmatrix.com/assets/og-wattsurge.png">
 </head>
 <body>
   <header class="site-header">
@@ -99,6 +107,23 @@
             </div>
           </section>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>How to Size a Power Station Without Overpaying (The 3-Number Rule)</h2>
+          <p>Most buyers make one of two expensive mistakes: either buying a 500Wh–768Wh battery that immediately trips on a refrigerator or sump pump startup spike, or buying a $3,500 240V split-phase unit when a $799 1,000Wh LiFePO4 battery + 200W panel would have covered their entire blackout list.</p>
+          <ol style="display:grid;gap:0.45rem;">
+            <li><strong>Size Inverter Output for the Largest Single Starting Surge:</strong> Add up all continuous loads running simultaneously, then add the <em>single largest</em> motor startup spike (e.g., Fridge 1,200W surge or 1/2 HP Sump Pump 2,150W surge). Ensure your unit's <strong>native surge rating</strong> (NOT X-Boost/voltage-drop mode) beats that combined peak with at least 15% margin.</li>
+            <li><strong>Size Battery Wh for 12–18 Overnight Hours (Not 72 Hours):</strong> Trying to store 3 full days of power purely in batteries costs 3× more than pairing a 1,500–2,048 Wh LiFePO4 unit (~$0.45–$0.65/Wh) with 400W of portable solar panels or a small 2,200W inverter generator.</li>
+            <li><strong>Check Soft-Start Upgrades Before Buying a Bigger Generator:</strong> Installing a $300 Micro-Air EasyStart or SoftStartRV capacitor on a 13,500–15,000 BTU RV roof AC slashes starting surge by ~65% (from ~3,400W down to ~1,350W), letting a compact 2,200W Honda or 1,800W power station run an RV air conditioner effortlessly.</li>
+          </ol>
+        </section>
+        
+        <section class="panel deferred-section" aria-label="Frequently Asked Questions">
+          <h2>Frequently Asked Questions — Choosing a Power Station or Generator</h2>
+          <div class="faq-list">
+            <details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">Why does a 1,000W power station trip on a 600W sump pump or 150W refrigerator?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">Induction motors and compressors draw a brief Locked-Rotor Amperage (LRA) starting surge of 3× to 5× their running wattage for 0.2 to 0.8 seconds at startup. A 1/2 HP sump pump runs at ~800W but demands 2,000W–2,400W of instantaneous surge—tripping any inverter whose pure-sine surge ceiling sits below that spike.</p></details><details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">Does EcoFlow X-Boost or Anker SurgePad work for inductive motors like sump pumps and RV air conditioners?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">No—voltage-lowering boost modes (X-Boost, Power Lifting, SurgePad) intentionally drop output voltage from 120V toward 90V–100V so resistive heating elements (toasters, kettles, hair dryers) draw fewer watts. Dropping voltage on an inductive motor or compressor causes windings to overheat and stall; always size motors strictly by native rated continuous and peak pure-sine surge watts.</p></details>
+          </div>
+        </section>
       
       <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
         <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>

@@ -1249,3 +1249,43 @@ tbody tr {
   font-size: 0.92rem;
   line-height: 1.55;
 }
+
+/* Unified 10-Tool Engineering Suite Ribbon */
+.suite-ribbon {
+  background: #0f172a;
+  border-block-end: 1px solid #1e293b;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.suite-ribbon-inner {
+  max-inline-size: 1280px;
+  margin: 0 auto;
+  padding: 0.32rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.suite-ribbon-label {
+  color: #94a3b8;
+  font-weight: 700;
+  margin-inline-end: 0.2rem;
+}
+.suite-ribbon a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  transition: background 0.12s, border-color 0.12s;
+}
+.suite-ribbon a:hover, .suite-ribbon a.active {
+  background: #1d4ed8;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+@media print {
+  .suite-ribbon { display: none !important; }
+}

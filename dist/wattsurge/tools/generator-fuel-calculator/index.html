@@ -21,7 +21,15 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TownMatrix","item":"https://townmatrix.com/"},{"@type":"ListItem","position":2,"name":"WattSurgeMatrix","item":"https://townmatrix.com/wattsurge/"},{"@type":"ListItem","position":3,"name":"Power Tools","item":"https://townmatrix.com/wattsurge/tools/generator-fuel-calculator/"},{"@type":"ListItem","position":4,"name":"Storm Fuel & Cord Calculator","item":"https://townmatrix.com/wattsurge/tools/generator-fuel-calculator/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Multi-Day Generator Fuel & Transfer Cord Calculator","url":"https://townmatrix.com/wattsurge/tools/generator-fuel-calculator/","applicationCategory":"UtilitiesApplication"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Generator Fuel Burn & Inlet Cord Sizing Matrix","description":"Gasoline and propane fuel consumption per kWh for inverter and open-frame generators.","url":"https://townmatrix.com/wattsurge/tools/generator-fuel-calculator/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"TownMatrix","url":"https://townmatrix.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does a 20 lb propane tank run a dual-fuel generator?","acceptedAnswer":{"@type":"Answer","text":"A standard 20 lb BBQ cylinder holds ~4.7 gallons of liquid propane (18–20 lbs net). On a 3,500W–4,500W inverter generator running at a 1,500W–1,800W average household load, one 20 lb cylinder lasts roughly 9 to 13 hours—meaning a 3-day outage running 14 hours/day requires 4 to 5 full 20 lb cylinders."}},{"@type":"Question","name":"What gauge generator cord do I need for a 30-amp L14-30 vs 50-amp SS2-50 inlet box?","acceptedAnswer":{"@type":"Answer","text":"A 30-amp 240V L14-30 transfer-switch cord (up to 7,200W) requires heavy-duty 10/4 AWG SOOW/STW copper cable. A 50-amp 240V SS2-50 / CS6365 cord (up to 12,000W) requires 6/3+8/1 AWG copper cable—never undersize to 12 AWG or 8 AWG on long outdoor runs."}},{"@type":"Question","name":"Why do open-frame 3600 RPM generators burn nearly twice as much gas as inverter generators?","acceptedAnswer":{"@type":"Answer","text":"Conventional open-frame generators must spin at a locked 3,600 RPM continuously to maintain 60 Hz AC frequency, even when only powering a 200W refrigerator. Inverter generators throttle their engine RPM down to ~2,000 RPM under light load, cutting fuel consumption by 35% to 50%."}}]}</script>
   <script type="speculationrules">{"prefetch":[{"tag":"wattsurge-prefetch","where":{"and":[{"href_matches":"/wattsurge/*"},{"not":{"href_matches":"/sitemap*"}},{"not":{"href_matches":"/robots.txt"}}]},"eagerness":"moderate"}]}</script>
+  <meta property="og:image" content="https://townmatrix.com/assets/og-wattsurge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generator Fuel Consumption Calculator (Gas Gallons, 20lb Propane Tanks & Transfer Cord) — WattSurgeMatrix">
+  <meta name="twitter:description" content="Calculate exact multi-day blackout fuel reserves in Gasoline Gallons and 20 lb BBQ Propane Tanks plus the required L14-30 or SS2-50 generator inlet cord gauge.">
+  <meta name="twitter:image" content="https://townmatrix.com/assets/og-wattsurge.png">
 </head>
 <body>
   <header class="site-header">
@@ -96,6 +104,24 @@
             </div>
           </section>
         </article>
+
+        <section class="panel deferred-section">
+          <h2>Gasoline vs. Propane Engineering Tradeoffs &amp; Winter Tank Freeze-Up</h2>
+          <p>Propane stores indefinitely without gumming up carburetors, making dual-fuel generators hugely popular for emergency backup. However, two physics penalties apply whenever switching from gasoline to LPG:</p>
+          <ul>
+            <li><strong>~10% Peak Output Derating &amp; ~25% Higher Volume Burn:</strong> Liquid propane holds ~91,500 BTU/gal compared to ~115,000 BTU/gal for gasoline. Expect roughly 10% lower running/surge watts and ~25% more gallons consumed per kWh.</li>
+            <li><strong>The Winter 20 lb Tank Freeze-Up Trap:</strong> Below 35°F ambient temperature, a single 20 lb BBQ cylinder cannot vaporize liquid propane fast enough to feed a 5,000W+ generator under heavy load — frost forms on the cylinder and the engine starves out. In winter ice storms, either manifold two 20 lb tanks together, step up to a 100 lb cylinder, or run ethanol-free gasoline.</li>
+            <li><strong>The Hybrid Battery + Generator Fuel Hack:</strong> Instead of idling a gas generator 24 hours a day (burning 10+ gal/day), run the generator at 70% peak efficiency for just <strong>2 hours morning &amp; evening</strong> to fast-charge a 2,000 Wh LiFePO4 battery station — slashing total storm fuel consumption by <strong>60% to 75%</strong> while keeping nights completely silent.</li>
+            <li><strong>Safe Permanent Inlet Wiring:</strong> Never use a deadly male-to-male "suicide cord" into a dryer outlet. Install a UL-listed 30A (10 AWG copper) or 50A (6 AWG copper) outdoor power inlet box with a mechanical panel interlock kit — confirm exact feeder gauge and conduit size on <a href="/wiresize/" rel="noopener">WireSizeMatrix →</a>.</li>
+          </ul>
+        </section>
+        
+        <section class="panel deferred-section" aria-label="Frequently Asked Questions">
+          <h2>Frequently Asked Questions — Generator Fuel & Transfer Cords</h2>
+          <div class="faq-list">
+            <details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">How long does a 20 lb propane tank run a dual-fuel generator?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">A standard 20 lb BBQ cylinder holds ~4.7 gallons of liquid propane (18–20 lbs net). On a 3,500W–4,500W inverter generator running at a 1,500W–1,800W average household load, one 20 lb cylinder lasts roughly 9 to 13 hours—meaning a 3-day outage running 14 hours/day requires 4 to 5 full 20 lb cylinders.</p></details><details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">What gauge generator cord do I need for a 30-amp L14-30 vs 50-amp SS2-50 inlet box?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">A 30-amp 240V L14-30 transfer-switch cord (up to 7,200W) requires heavy-duty 10/4 AWG SOOW/STW copper cable. A 50-amp 240V SS2-50 / CS6365 cord (up to 12,000W) requires 6/3+8/1 AWG copper cable—never undersize to 12 AWG or 8 AWG on long outdoor runs.</p></details><details open style="margin-block-end:0.65rem;padding:0.65rem 0.8rem;border:1px solid var(--border-strong);background:var(--surface-alt);"><summary style="font-weight:700;cursor:pointer;">Why do open-frame 3600 RPM generators burn nearly twice as much gas as inverter generators?</summary><p style="margin:0.45rem 0 0;font-size:0.88rem;">Conventional open-frame generators must spin at a locked 3,600 RPM continuously to maintain 60 Hz AC frequency, even when only powering a 200W refrigerator. Inverter generators throttle their engine RPM down to ~2,000 RPM under light load, cutting fuel consumption by 35% to 50%.</p></details>
+          </div>
+        </section>
       
       <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
         <h3 style="margin:0;font-size:0.96rem;">🔗 Complete Your Build — TownMatrix Engineering Calculators</h3>
