@@ -292,6 +292,7 @@ function runAudit() {
     const childMaps = [...idxXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const expectedMaps = [
       `${SITE_URL}/sitemap-towing.xml`,
+      `${SITE_URL}/sitemap-studies.xml`,
       ...mounted.map((m) => `${SITE_URL}/sitemap-${m.slug}.xml`)
     ];
     if (childMaps.length !== expectedMaps.length) {

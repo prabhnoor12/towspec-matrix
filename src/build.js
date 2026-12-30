@@ -8,6 +8,7 @@ const SRC_DIR = path.join(ROOT_DIR, 'src');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 const { getMountedSubfolders, LEAN_INDEX_SHIELD } = require('./subfolders-config');
+const { buildStudiesPages } = require('./build-studies');
 
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
@@ -161,7 +162,7 @@ function escapeAttr(str) {
   return String(str || '').replace(/"/g, '&quot;');
 }
 
-function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJson, mainContent, sidebarLinks = [], totalPagesCount = 2000, noindex = false }) {
+function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJson, mainContent, sidebarLinks = [], totalPagesCount = 2000, noindex = false, ogImage = `${SITE_URL}/assets/og-home.png` }) {
   const canonicalUrl = canonicalPath ? `${SITE_URL}/${canonicalPath.replace(/^\/+|\/+$/g, '')}/` : `${SITE_URL}/`;
 
   const breadcrumbHtml = breadcrumbs && breadcrumbs.length
@@ -250,13 +251,13 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <meta property="og:description" content="${escapeAttr(description)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${SITE_URL}/assets/og-home.png">
+  <meta property="og:image" content="${ogImage}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttr(title)}">
   <meta name="twitter:description" content="${escapeAttr(description)}">
-  <meta name="twitter:image" content="${SITE_URL}/assets/og-home.png">
+  <meta name="twitter:image" content="${ogImage}">
   <meta property="article:modified_time" content="${BUILD_DATE}">${noindex ? '\n  <meta name="robots" content="noindex, follow">' : ''}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
@@ -272,6 +273,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
     <div class="suite-ribbon-inner">
       <span class="suite-ribbon-label">SUITE:</span>
       <a href="/" class="active">🚛 Towing &amp; Payload</a>
+      <a href="/studies/">📊 Research Studies</a>
       ${mountedTools.map((t) => `<a href="/${t.slug}/">${t.icon} ${t.name.replace('Matrix', '')}</a>`).join('\n      ')}
     </div>
   </nav>`
@@ -367,7 +369,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       </div>
       <div style="font-family:var(--font-mono);font-size:0.76rem;">
         <div>Database Coverage: <strong>2015–2026 OEM Towing Guides (${vehicles.length} Trims)</strong></div>
-        <div><a href="/about/">Methodology &amp; SAE J2807</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+        <div><a href="/about/">Methodology &amp; SAE J2807</a> • <a href="/studies/">Research Studies</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
       </div>
     </div>
   </footer>
@@ -1991,11 +1993,37 @@ function buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount) {
   }
 }
 
-function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
+function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount, studyHighlights = null) {
   const brands = [...new Set(vehicles.map((v) => v.brand))].sort();
   const years = [...new Set(vehicles.map((v) => v.year))].sort((a, b) => b - a);
   const sortedVehicles = [...vehicles].sort((a, b) => b.year - a.year || b.maxTowLbs - a.maxTowLbs);
   const featuredVehicles = sortedVehicles.slice(0, 45);
+
+  const studiesSection = studyHighlights
+    ? `<section class="panel" id="research-studies" aria-label="Original 2026 Engineering Data Studies">
+      <span class="brand-badge">FIRST-PARTY ENGINEERING BENCHMARKS • CC BY 4.0 OPEN DATA</span>
+      <h2>Original 2026 Engineering Research &amp; Data Studies</h2>
+      <p class="subtitle">Reproducible quantitative reports compiled directly from SAE J2807 OEM charts, USGS 50-state groundwater temps, and locked-rotor motor surge physics:</p>
+      <div class="link-cluster-grid">
+        <a href="/studies/half-ton-payload-gap/" class="cluster-card">
+          <span class="cluster-card-title">📊 2026 Half-Ton Payload Lie Study</span>
+          <span class="cluster-card-meta">Avg -${fmt.format(studyHighlights.avgHalfTonGap)} lb unusable gap between brochure Max Tow &amp; real camper limits →</span>
+        </a>
+        <a href="/studies/50-state-tankless-winter-trap/" class="cluster-card">
+          <span class="cluster-card-title">❄️ 50-State Tankless Winter Trap Report</span>
+          <span class="cluster-card-meta">${studyHighlights.sub2ShowerElec36Count} of 50 states fail the 2-shower 36kW (160A) electric tankless test in January →</span>
+        </a>
+        <a href="/studies/power-station-surge-survival/" class="cluster-card">
+          <span class="cluster-card-title">⚡ 80-Unit Power Station Surge Audit</span>
+          <span class="cluster-card-meta">${studyHighlights.battFailSumpPct}% of batteries fail a 1/2 HP sump pump; Soft-Start jumps RV AC survival ${studyHighlights.rvNoSoftPct}% → ${studyHighlights.rvWithSoftPct}% →</span>
+        </a>
+        <a href="/studies/" class="cluster-card">
+          <span class="cluster-card-title">🔬 All TownMatrix Research Studies</span>
+          <span class="cluster-card-meta">Full open datasets, SVG comparison charts &amp; journalist citation policy →</span>
+        </a>
+      </div>
+    </section>`
+    : '';
 
   const hubPortalSection = mountedTools.length
     ? `<section class="panel" id="engineering-hub" aria-label="TownMatrix Home, Garage & Off-Grid Engineering Calculators">
@@ -2108,6 +2136,7 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
     </section>
 
     ${hubPortalSection}
+    ${studiesSection}
 
     ${renderAdUnit('midtool', 'home-mid-ad', 3)}
 
@@ -2217,7 +2246,7 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount) {
   writePage('', html, sitemapUrls);
 }
 
-function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
+function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount, studySitemapUrls = []) {
   const subfolderHeaders = mountedTools
     .map(
       (t) => `/${t.slug}/assets/*
@@ -2249,6 +2278,11 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount) {
   Content-Type: application/xml; charset=utf-8
 
 /sitemap-towing.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
+/sitemap-studies.xml
   ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: application/xml; charset=utf-8
@@ -2310,8 +2344,16 @@ ${uniqueSitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${BUILD_DATE}</la
 </urlset>`;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap-towing.xml'), towingSitemapXml, 'utf8');
 
+  const uniqueStudyUrls = [...new Set(studySitemapUrls)];
+  const studiesSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${uniqueStudyUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n')}
+</urlset>`;
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-studies.xml'), studiesSitemapXml, 'utf8');
+
   const childSitemaps = [
     `${SITE_URL}/sitemap-towing.xml`,
+    `${SITE_URL}/sitemap-studies.xml`,
     ...mountedTools.map((t) => `${SITE_URL}/sitemap-${t.slug}.xml`)
   ];
   const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -2933,7 +2975,14 @@ function runBuild() {
   const yearsCount = new Set(vehicles.map((v) => v.year)).size;
   const totalPagesCount = 9 + vehicles.length + comparisonPairs.length + trailers.length + brandsCount + yearsCount;
 
-  buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount);
+  const { studySitemapUrls, highlights } = buildStudiesPages({
+    vehicles,
+    calcRealWorldMaxTrailer,
+    renderLayout,
+    writePage,
+    totalPagesCount
+  });
+  buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount, highlights);
   buildVehiclePages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildComparisonPages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildTrailerClassPages(sitemapUrls, totalPagesCount);
@@ -2941,7 +2990,7 @@ function runBuild() {
   buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildDedicatedToolPages(sitemapUrls, totalPagesCount);
   buildCompliancePages(sitemapUrls, totalPagesCount);
-  buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount);
+  buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount, studySitemapUrls);
 
   const elapsedMs = Date.now() - startTime;
   console.log(`[TowSpecMatrix Trajectory B SSG] Built ${sitemapUrls.length} static HTML pages in ${elapsedMs}ms!`);

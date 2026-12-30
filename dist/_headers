@@ -20,6 +20,11 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: application/xml; charset=utf-8
 
+/sitemap-studies.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml; charset=utf-8
+
 /tankless/assets/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
