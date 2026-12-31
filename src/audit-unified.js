@@ -91,6 +91,8 @@ function runAudit() {
   let brokenMetaQuotes = 0;
   let hiddenFaqPages = 0;
   let missingOgImages = 0;
+  let doubleEncodedHits = 0;
+  let seoJargonHits = 0;
   const referencedAssets = new Set();
 
   for (const f of htmlFiles) {
@@ -163,9 +165,17 @@ function runAudit() {
       }
     }
 
-    // JSON-LD check + FAQPage visible parity check
+    // JSON-LD check + FAQPage visible parity check + double-encoding & visible SEO jargon checks
     const noScripts = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    if (/&amp;(?:amp|quot|lt|gt|nbsp|#\d+);/i.test(noScripts)) {
+      doubleEncodedHits++;
+      if (doubleEncodedHits <= 5) errors.push(`Double-encoded HTML entity on ${urlPath}`);
+    }
     const bodyVis = noScripts.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
+    if (/\b(?:E-E-A-T|EEAT|High-Intent)\b/i.test(bodyVis)) {
+      seoJargonHits++;
+      if (seoJargonHits <= 5) errors.push(`Visible SEO jargon leak on ${urlPath}`);
+    }
     const ldRegex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
     let ldm;
     while ((ldm = ldRegex.exec(html)) !== null) {
@@ -379,6 +389,7 @@ function runAudit() {
   console.log(`  Query Hrefs        : ${queryHrefHits}`);
   console.log(`  JSON-LD / Dataset  : ${invalidJsonLd} invalid / ${missingDatasetMeta} missing meta / ${hiddenFaqPages} hidden FAQ`);
   console.log(`  Canonical / Meta"  : ${canonicalMismatch} canonical / ${brokenMetaQuotes} broken meta quotes / ${missingOgImages} missing og:image`);
+  console.log(`  Hygiene Gates      : ${doubleEncodedHits} double-encoded / ${seoJargonHits} SEO jargon leaks`);
   console.log(`  Total Errors       : ${errors.length}`);
   console.log('================================================================');
 

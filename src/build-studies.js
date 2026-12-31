@@ -17,7 +17,7 @@ function esc(s) {
 
 function renderCiteBox(studyTitle, studyUrl) {
   const plainCite = `${SITE_NAME} Engineering Research (${BUILD_DATE.slice(0, 4)}). "${studyTitle}." Available at: ${studyUrl} (Licensed CC BY 4.0).`;
-  const htmlCite = `<a href="${studyUrl}">${esc(studyTitle)} — ${SITE_NAME} Research</a>`;
+  const htmlCite = `<a href="${studyUrl}">${studyTitle} — ${SITE_NAME} Research</a>`;
   return `
     <section class="panel deferred-section" aria-label="Cite This Study">
       <h2>Cite or Embed This Study (Open Data — CC BY 4.0)</h2>

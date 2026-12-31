@@ -340,7 +340,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
             .map((y) => `<a href="/years/${y}/" class="year-pill">${y}</a>`)
             .join('')}
         </div>
-        <h3 style="margin-block-start:0;">High-Intent Trailer Brackets</h3>
+        <h3 style="margin-block-start:0;">Popular Trailer Weight Classes</h3>
         <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
           ${trailers
             .map(
@@ -2215,14 +2215,30 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount, studyHighl
         name: SITE_NAME,
         alternateName: 'TownMatrix Engineering Calculators',
         url: `${SITE_URL}/`,
-        description: 'Interactive SAE J2807 towing/payload, electrical, concrete, HVAC, plumbing, structural lumber, solar, tire, and backup power calculators.'
+        description: 'Interactive SAE J2807 towing/payload, electrical, concrete, HVAC, plumbing, structural lumber, solar, tire, and backup power calculators.',
+        hasPart: mountedTools.map((t) => ({
+          '@type': 'WebApplication',
+          name: t.name,
+          url: `${SITE_URL}/${t.slug}/`,
+          applicationCategory: 'UtilitiesApplication',
+          description: t.summary
+        }))
       },
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/assets/og-home.png`
+        logo: `${SITE_URL}/assets/og-home.png`,
+        founder: {
+          '@type': 'Person',
+          name: 'Prabhnoor',
+          url: 'https://github.com/prabhnoor12'
+        },
+        sameAs: [
+          'https://github.com/prabhnoor12/towspec-matrix',
+          'https://github.com/prabhnoor12'
+        ]
       },
       {
         '@context': 'https://schema.org',
@@ -2420,21 +2436,64 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
   writePage(
     'about',
     renderLayout({
-      title: `About ${SITE_NAME} — SAE J2807 Towing & Payload Engineering Methodology`,
-      description: `How ${SITE_NAME} calculates real-world payload bottlenecks, tongue weight ratios, GVWR, and SAE J2807 towing capacities across 2015–2026 trucks and SUVs.`,
+      title: `About ${SITE_NAME} — Engineering Methodology, Standards & Founder`,
+      description: `How ${SITE_NAME} models real-world towing payload, NEC electrical wire sizing, ACI concrete yields, IRC deck spans, solar cold-Voc, tankless GPM, and motor surge physics across 10 open calculators.`,
       canonicalPath: 'about',
       breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Methodology & About', url: '/about/' }],
-      schemaJson: null,
+      schemaJson: {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: `About ${SITE_NAME}`,
+        url: `${SITE_URL}/about/`,
+        mainEntity: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          founder: {
+            '@type': 'Person',
+            name: 'Prabhnoor',
+            url: 'https://github.com/prabhnoor12'
+          },
+          sameAs: [
+            'https://github.com/prabhnoor12/towspec-matrix',
+            'https://github.com/prabhnoor12'
+          ]
+        }
+      },
       totalPagesCount,
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
-          <span class="brand-badge">EDITORIAL & ENGINEERING METHODOLOGY (E-E-A-T)</span>
-          <h1>About ${SITE_NAME} & Our SAE J2807 Calculation Methodology</h1>
-          <p class="subtitle">Why brochure "Maximum Towing Capacity" numbers mislead 90% of RV and trailer buyers—and how ${SITE_NAME} models real-world GVWR payload bottlenecks.</p>
-          <h2>1. Data Sources &amp; Engineering Code Standards</h2>
-          <p>${SITE_NAME} compiles verified technical specification matrices across towing, electrical, structural, HVAC, plumbing, solar, tire, and off-grid power engineering—including <strong>SAE J2807</strong> OEM towing guides (${vehicles.length} truck/SUV trims, 2015–2026), <strong>NEC 2023 Table 310.16 &amp; 690.7</strong>, <strong>ACI 318</strong> concrete yield tables, <strong>ACCA Manual J</strong> HVAC load sizing, <strong>IRC R507</strong> lumber spans, <strong>NRCA</strong> roof slope multipliers, and <strong>TRA</strong> tire load-range standards.</p>
-          <h2>2. The Real-World Bottleneck Formula</h2>
-          <p>Marketing brochure specs routinely hide the real limiting bottleneck—whether GVWR payload running out before Max Tow, appliance 3x–5x inrush starting surge tripping an inverter, winter groundwater ΔT choking a tankless water heater, or cold-weather Voc over-volting an MPPT controller. Every ${SITE_NAME} calculator computes real-world margins 100% locally in your browser.</p>
+          <span class="brand-badge">ENGINEERING STANDARDS &amp; METHODOLOGY</span>
+          <h1>About ${SITE_NAME}: Open Engineering Calculators &amp; Codebook Standards</h1>
+          <p class="subtitle">Why marketing brochure specs routinely hide the real limiting bottleneck—and how ${SITE_NAME} builds transparent, client-side sizing calculators directly from published technical standards.</p>
+
+          <h2>1. Who Builds &amp; Maintains ${SITE_NAME}</h2>
+          <p><strong>${SITE_NAME}</strong> is founded, developed, and maintained by <strong>Prabhnoor</strong> (<a href="https://github.com/prabhnoor12" rel="noopener" target="_blank">github.com/prabhnoor12</a>), an independent software developer focused on reproducible, zero-paywall engineering calculators and open benchmark datasets. Every calculator on ${SITE_URL} runs 100% locally in your browser with visible formulas so homeowners, RV owners, and tradespeople can audit every intermediate number rather than trusting a black-box result.</p>
+
+          <h2>2. Published Technical Standards &amp; Codebook Reference Table</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Calculator Suite</th><th>Primary Technical Standards &amp; Reference Sources</th><th>Real-World Bottleneck Modeled</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="/">Towing &amp; Payload</a></th><td>SAE J2807, OEM Towing Guides (${vehicles.length} trims, 2015–2026)</td><td>GVWR door-jamb payload running out before brochure Max Tow</td></tr>
+                <tr><th scope="row"><a href="/wattsurge/">WattSurge</a></th><td>Locked-Rotor Amperage (LRA) motor physics, 85% AC inverter efficiency</td><td>3×–5× inductive motor surge tripping undersized power stations</td></tr>
+                <tr><th scope="row"><a href="/wiresize/">WireSize</a></th><td>NEC 2023 (NFPA 70) Table 310.16, 210.19, 250.122 &amp; Ch. 9 Annex C</td><td>3% voltage drop, 125% continuous load &amp; 40% conduit fill</td></tr>
+                <tr><th scope="row"><a href="/tankless/">TanklessGPM</a></th><td>DOE UEF ratings, USGS 50-state January groundwater thermal data</td><td>Winter ΔT flow collapse &amp; 120A–160A electric panel overload</td></tr>
+                <tr><th scope="row"><a href="/solar/">SolarArray</a></th><td>NEC 690.7 cold-weather Voc correction &amp; NEC 690.9 string fusing</td><td>Freezing morning Voc spikes frying 100V–150V MPPT controllers</td></tr>
+                <tr><th scope="row"><a href="/slabyard/">SlabYard</a></th><td>ACI 318 concrete yield tables &amp; regional ready-mix short-load pricing</td><td>80 lb bag labor vs. ready-mix truck break-even &amp; rebar grids</td></tr>
+                <tr><th scope="row"><a href="/minisplit/">MiniSplitBTU</a></th><td>ACCA Manual J load factors &amp; ASHRAE climate-zone multipliers</td><td>Oversized short-cycling &amp; uninsulated garage ceiling-height loads</td></tr>
+                <tr><th scope="row"><a href="/deckspan/">DeckSpan</a></th><td>IRC Table R507.6 / R507.5 &amp; NDS structural wood span tables</td><td>Species/grade joist &amp; beam deflection and cantilever limits</td></tr>
+                <tr><th scope="row"><a href="/roofpitch/">RoofPitch</a></th><td>NRCA geometric slope multipliers &amp; shingle/metal waste factors</td><td>Steep-slope area growth &amp; low-slope exposed-fastener leak traps</td></tr>
+                <tr><th scope="row"><a href="/tires/">TireRatio</a></th><td>Tire &amp; Rim Association (TRA) sizing &amp; ST Load Range C–H tables</td><td>Effective axle gear ratio loss &amp; trailer tire speed/load caps</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. Original Open-Data Research Studies (CC BY 4.0)</h2>
+          <p>In addition to interactive calculators, ${SITE_NAME} publishes reproducible quantitative audits in our <a href="/studies/">Research Studies Hub →</a>—including our 60-vehicle <a href="/studies/half-ton-payload-gap/">2026 Payload Gap Study</a>, <a href="/studies/50-state-tankless-winter-trap/">50-State Tankless Winter Trap Report</a>, and <a href="/studies/power-station-surge-survival/">80-Unit Power Station Surge Audit</a>—licensed openly under CC BY 4.0 for journalists, educators, and trade writers.</p>
+
+          <h2>4. Verification, Corrections &amp; Safety Scope</h2>
+          <p>${SITE_NAME} is an independent engineering reference, not a licensed PE stamping service or local building inspector (AHJ). Physical vehicle options, local NEC/IRC amendments, and site conditions vary—always confirm your physical yellow door-jamb sticker, manufacturer installation manual, and local permitting authority before towing, wiring, or building. Spot a trim update or formula correction? Submit it via our <a href="/contact/">Contact &amp; Data Desk →</a> or our public <a href="https://github.com/prabhnoor12/towspec-matrix" rel="noopener" target="_blank">GitHub repository</a>.</p>
         </article>
       `
     }),
