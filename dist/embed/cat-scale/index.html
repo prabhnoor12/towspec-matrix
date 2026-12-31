@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>⚖️ CAT Scale Ticket &amp; Tongue Weight Audit — Embed Widget | TownMatrix</title>
+  <link rel="canonical" href="https://townmatrix.com/embed/cat-scale/">
+  <style>
+    :root{--bg:#ffffff;--surf:#f8fafc;--text:#0f172a;--muted:#475569;--bdr:#cbd5e1;--brand:#1d4ed8;--ok-bg:#dcfce7;--ok-fg:#166534;--warn-bg:#fef3c7;--warn-fg:#92400e;--bad-bg:#fee2e2;--bad-fg:#991b1b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    body.dark{--bg:#0f172a;--surf:#1e293b;--text:#f8fafc;--muted:#94a3b8;--bdr:#334155;--brand:#38bdf8;--ok-bg:#052e16;--ok-fg:#86efac;--warn-bg:#451a03;--warn-fg:#fde68a;--bad-bg:#450a0a;--bad-fg:#fca5a5}
+    *{box-sizing:border-box}
+    body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.4}
+    .w-card{border:1px solid var(--bdr);border-radius:8px;background:var(--surf);padding:14px}
+    .w-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdr)}
+    .w-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.01em}
+    .w-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px}
+    .w-fld label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;font-family:var(--mono)}
+    .w-fld input,.w-fld select{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:4px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px}
+    .w-verdict{padding:9px 11px;border-radius:6px;font-size:13px;font-weight:700;margin-bottom:10px;border:1px solid transparent}
+    .w-verdict.ok{background:var(--ok-bg);color:var(--ok-fg)}
+    .w-verdict.warn{background:var(--warn-bg);color:var(--warn-fg)}
+    .w-verdict.bad{background:var(--bad-bg);color:var(--bad-fg)}
+    .w-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+    .w-kpi{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:8px;text-align:center}
+    .w-kpi span{display:block;font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase}
+    .w-kpi strong{display:block;font-size:16px;font-family:var(--mono);margin-top:2px;color:var(--text)}
+    .w-ftr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--bdr);font-size:11px;color:var(--muted);font-family:var(--mono)}
+    .w-ftr a{color:var(--brand);font-weight:700;text-decoration:none}
+    .w-ftr a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="w-card">
+    <div class="w-hdr">
+      <h1 class="w-title">⚖️ CAT Scale Ticket &amp; Tongue Weight Audit</h1>
+      <span style="font-family:var(--mono);font-size:10px;padding:2px 6px;border:1px solid var(--bdr);border-radius:4px;color:var(--muted);">FREE TOOL</span>
+    </div>
+    
+        <div class="w-grid">
+          <div class="w-fld"><label for="c-s">Steer Pad (lbs)</label><input id="c-s" type="number" value="3180"></div>
+          <div class="w-fld"><label for="c-d">Drive Pad (lbs)</label><input id="c-d" type="number" value="3640"></div>
+          <div class="w-fld"><label for="c-t">Trailer Pad (lbs)</label><input id="c-t" type="number" value="6420"></div>
+          <div class="w-fld"><label for="c-u">Truck Only (lbs)</label><input id="c-u" type="number" value="5880"></div>
+          <div class="w-fld"><label for="c-g">Truck GVWR (lbs)</label><input id="c-g" type="number" value="7050"></div>
+        </div>
+        <div id="c-v" class="w-verdict ok">Calculating...</div>
+        <div class="w-kpis">
+          <div class="w-kpi"><span>Actual Tongue</span><strong id="co-t">--</strong></div>
+          <div class="w-kpi"><span>Tongue %</span><strong id="co-p">--</strong></div>
+          <div class="w-kpi"><span>GVWR Margin</span><strong id="co-g">--</strong></div>
+        </div>
+    <div class="w-ftr">
+      <span>100% Client-Side • Zero Ads</span>
+      <span>Powered by <a href="https://townmatrix.com/tools/cat-scale-calculator/" target="_blank" rel="noopener">TownMatrix ↗</a></span>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.body.classList.add('dark');
+    
+        function run(){
+          const s=+document.getElementById('c-s').value||0, d=+document.getElementById('c-d').value||0,
+                t=+document.getElementById('c-t').value||0, u=+document.getElementById('c-u').value||0, g=+document.getElementById('c-g').value||0;
+          const trk=s+d, tng=Math.max(0,trk-u), gtw=t+tng, pct=gtw>0?(tng/gtw*100):0, gm=g-trk;
+          document.getElementById('co-t').textContent=tng.toLocaleString()+' lbs';
+          document.getElementById('co-p').textContent=pct.toFixed(1)+'%';
+          document.getElementById('co-g').textContent=(gm>=0?'+':'')+gm.toLocaleString()+' lbs';
+          const v=document.getElementById('c-v');
+          if(gm<0){v.className='w-verdict bad';v.textContent='OVER GVWR by '+Math.abs(gm).toLocaleString()+' lbs (Loaded truck: '+trk.toLocaleString()+' lbs).';}
+          else if(pct<10||pct>16){v.className='w-verdict warn';v.textContent='GVWR OK, but tongue ratio ('+pct.toFixed(1)+'%) is outside ideal 12%–15% anti-sway zone.';}
+          else{v.className='w-verdict ok';v.textContent='COMPLIANT: Within GVWR (+'+gm.toLocaleString()+' lbs) and ideal '+pct.toFixed(1)+'% tongue ratio.';}
+        }
+        ['c-s','c-d','c-t','c-u','c-g'].forEach(i=>document.getElementById(i).addEventListener('input',run)); run();
+  </script>
+</body>
+</html>

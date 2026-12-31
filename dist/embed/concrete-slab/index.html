@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>🧱 Concrete Slab Yards &amp; 80 lb Bags Calculator — Embed Widget | TownMatrix</title>
+  <link rel="canonical" href="https://townmatrix.com/embed/concrete-slab/">
+  <style>
+    :root{--bg:#ffffff;--surf:#f8fafc;--text:#0f172a;--muted:#475569;--bdr:#cbd5e1;--brand:#1d4ed8;--ok-bg:#dcfce7;--ok-fg:#166534;--warn-bg:#fef3c7;--warn-fg:#92400e;--bad-bg:#fee2e2;--bad-fg:#991b1b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    body.dark{--bg:#0f172a;--surf:#1e293b;--text:#f8fafc;--muted:#94a3b8;--bdr:#334155;--brand:#38bdf8;--ok-bg:#052e16;--ok-fg:#86efac;--warn-bg:#451a03;--warn-fg:#fde68a;--bad-bg:#450a0a;--bad-fg:#fca5a5}
+    *{box-sizing:border-box}
+    body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.4}
+    .w-card{border:1px solid var(--bdr);border-radius:8px;background:var(--surf);padding:14px}
+    .w-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdr)}
+    .w-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.01em}
+    .w-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px}
+    .w-fld label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;font-family:var(--mono)}
+    .w-fld input,.w-fld select{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:4px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px}
+    .w-verdict{padding:9px 11px;border-radius:6px;font-size:13px;font-weight:700;margin-bottom:10px;border:1px solid transparent}
+    .w-verdict.ok{background:var(--ok-bg);color:var(--ok-fg)}
+    .w-verdict.warn{background:var(--warn-bg);color:var(--warn-fg)}
+    .w-verdict.bad{background:var(--bad-bg);color:var(--bad-fg)}
+    .w-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+    .w-kpi{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:8px;text-align:center}
+    .w-kpi span{display:block;font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase}
+    .w-kpi strong{display:block;font-size:16px;font-family:var(--mono);margin-top:2px;color:var(--text)}
+    .w-ftr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--bdr);font-size:11px;color:var(--muted);font-family:var(--mono)}
+    .w-ftr a{color:var(--brand);font-weight:700;text-decoration:none}
+    .w-ftr a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="w-card">
+    <div class="w-hdr">
+      <h1 class="w-title">🧱 Concrete Slab Yards &amp; 80 lb Bags Calculator</h1>
+      <span style="font-family:var(--mono);font-size:10px;padding:2px 6px;border:1px solid var(--bdr);border-radius:4px;color:var(--muted);">FREE TOOL</span>
+    </div>
+    
+        <div class="w-grid">
+          <div class="w-fld"><label for="s-l">Length (ft)</label><input id="s-l" type="number" value="12" min="1" max="200"></div>
+          <div class="w-fld"><label for="s-w">Width (ft)</label><input id="s-w" type="number" value="16" min="1" max="200"></div>
+          <div class="w-fld"><label for="s-t">Thickness (in)</label><input id="s-t" type="number" value="4" min="2" max="24" step="0.5"></div>
+          <div class="w-fld"><label for="s-wst">Waste Factor (%)</label><input id="s-wst" type="number" value="10" min="0" max="25"></div>
+        </div>
+        <div id="s-v" class="w-verdict ok">Calculating...</div>
+        <div class="w-kpis">
+          <div class="w-kpi"><span>Cubic Yards</span><strong id="so-yd">--</strong></div>
+          <div class="w-kpi"><span>80 lb Bags</span><strong id="so-b80">--</strong></div>
+          <div class="w-kpi"><span>Total Bag Weight</span><strong id="so-wt">--</strong></div>
+        </div>
+    <div class="w-ftr">
+      <span>100% Client-Side • Zero Ads</span>
+      <span>Powered by <a href="https://townmatrix.com/slabyard/" target="_blank" rel="noopener">TownMatrix SlabYard ↗</a></span>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.body.classList.add('dark');
+    
+        function run(){
+          const l=+document.getElementById('s-l').value||0, w=+document.getElementById('s-w').value||0,
+                t=+document.getElementById('s-t').value||4, wst=(+document.getElementById('s-wst').value||10)/100;
+          const cuft=l*w*(t/12)*(1+wst), yds=cuft/27, bags80=Math.ceil(cuft/0.6), lbs=bags80*80;
+          document.getElementById('so-yd').textContent=yds.toFixed(2)+' yd³';
+          document.getElementById('so-b80').textContent=bags80.toLocaleString()+' bags';
+          document.getElementById('so-wt').textContent=(lbs/2000).toFixed(2)+' tons';
+          const v=document.getElementById('s-v');
+          if(yds>=1.75){v.className='w-verdict warn';v.textContent='ORDER READY-MIX TRUCK: '+bags80+' bags ('+lbs.toLocaleString()+' lbs) exceeds DIY mixing sweet spot.';}
+          else{v.className='w-verdict ok';v.textContent='DIY BAG SWEET SPOT: '+bags80+' × 80 lb bags beats ready-mix short-load delivery fees.';}
+        }
+        ['s-l','s-w','s-t','s-wst'].forEach(i=>document.getElementById(i).addEventListener('input',run)); run();
+  </script>
+</body>
+</html>

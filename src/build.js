@@ -9,6 +9,7 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 const { getMountedSubfolders, LEAN_INDEX_SHIELD } = require('./subfolders-config');
 const { buildStudiesPages } = require('./build-studies');
+const { buildEmbedPages } = require('./build-embeds');
 
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
@@ -274,6 +275,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       <span class="suite-ribbon-label">SUITE:</span>
       <a href="/" class="active">🚛 Towing &amp; Payload</a>
       <a href="/studies/">📊 Research Studies</a>
+      <a href="/embed/">&lt;/&gt; Free Embeds</a>
       ${mountedTools.map((t) => `<a href="/${t.slug}/">${t.icon} ${t.name.replace('Matrix', '')}</a>`).join('\n      ')}
     </div>
   </nav>`
@@ -369,7 +371,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       </div>
       <div style="font-family:var(--font-mono);font-size:0.76rem;">
         <div>Database Coverage: <strong>2015–2026 OEM Towing Guides (${vehicles.length} Trims)</strong></div>
-        <div><a href="/about/">Methodology &amp; SAE J2807</a> • <a href="/studies/">Research Studies</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+        <div><a href="/about/">Methodology &amp; SAE J2807</a> • <a href="/studies/">Research Studies</a> • <a href="/embed/">Free Embeds</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
       </div>
     </div>
   </footer>
@@ -2307,6 +2309,10 @@ ${subfolderHeaders ? '\n' + subfolderHeaders + '\n' : ''}
   ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Type: text/plain; charset=utf-8
+
+/embed/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
 `;
   fs.writeFileSync(path.join(DIST_DIR, '_headers'), headersTxt, 'utf8');
 
@@ -3049,6 +3055,13 @@ function runBuild() {
   buildYearPages(comparisonPairs, sitemapUrls, totalPagesCount);
   buildDedicatedToolPages(sitemapUrls, totalPagesCount);
   buildCompliancePages(sitemapUrls, totalPagesCount);
+  const { embedSitemapUrls } = buildEmbedPages({
+    renderLayout,
+    writePage,
+    totalPagesCount,
+    distDir: DIST_DIR
+  });
+  sitemapUrls.push(...embedSitemapUrls);
   buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount, studySitemapUrls);
 
   const elapsedMs = Date.now() - startTime;

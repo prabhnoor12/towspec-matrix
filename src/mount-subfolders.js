@@ -33,6 +33,8 @@ const ROOT_PRESERVED_PATHS = new Set([
   '/privacy-policy/',
   '/terms/',
   '/contact/',
+  '/embed/',
+  '/studies/',
   '/sitemap.xml',
   '/favicon.svg',
   '/manifest.json',
@@ -272,13 +274,13 @@ function transformHtml({ html, relPath, tool, mountedTools, mountedOriginMap, mo
     `$1<a href="/">TownMatrix</a><span>/</span><a href="/${slug}/">${tool.name}</a>`
   );
 
-  // 8. Prepend a 1-click return link to TownMatrix Hub in the top header nav
+  // 8. Prepend a 1-click return link to TownMatrix Hub & Free Embeds in the top header nav
   let navInjected = false;
   html = html.replace(
     /(<nav\s+class="(?:site-nav|nav-links)"[^>]*>)/i,
     (m) => {
       navInjected = true;
-      return `${m}<a href="/">← All Tools</a>`;
+      return `${m}<a href="/">← All Tools</a><a href="/embed/">&lt;/&gt; Embed</a>`;
     }
   );
   if (!navInjected) {

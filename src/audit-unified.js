@@ -110,8 +110,9 @@ function runAudit() {
       errors.push('404.html missing noindex meta tag');
     }
 
-    // Verify og:image meta tag & target PNG file existence on disk
-    if (!is404) {
+    // Verify og:image meta tag & target PNG file existence on disk (skip raw iframe /embed/<slug>/ fragments)
+    const isRawEmbedWidget = urlPath.startsWith('/embed/') && urlPath !== '/embed/';
+    if (!is404 && !isRawEmbedWidget) {
       const ogM = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
       if (!ogM || !ogM[1].startsWith(`${SITE_URL}/assets/og-`) || !resolveDiskTarget(ogM[1].slice(SITE_URL.length))) {
         missingOgImages++;
@@ -236,7 +237,7 @@ function runAudit() {
     }
     adj.set(urlPath, neighbors);
 
-    // Check asset src
+    // Check asset src (and include /embed/<slug>/ iframes in BFS reachability)
     const srcRegex = /src="([^"]+)"/g;
     let sm;
     while ((sm = srcRegex.exec(html)) !== null) {
@@ -246,6 +247,8 @@ function runAudit() {
         if (!resolveDiskTarget(s)) {
           brokenSrcs++;
           if (brokenSrcs <= 10) errors.push(`Broken src "${s}" on ${urlPath}`);
+        } else if (s.startsWith('/embed/') && s.endsWith('/')) {
+          neighbors.add(s);
         }
       }
     }
@@ -339,8 +342,11 @@ function runAudit() {
     }
   }
 
-  // 6. Validate _headers for all mounted subfolders
+  // 6. Validate _headers for all mounted subfolders and /embed/* iframe CSP
   const headersTxt = fs.readFileSync(path.join(DIST_DIR, '_headers'), 'utf8');
+  if (!headersTxt.includes('/embed/*') || !headersTxt.includes('! X-Frame-Options') || !headersTxt.includes('frame-ancestors *')) {
+    errors.push('Root _headers missing /embed/* ! X-Frame-Options / frame-ancestors * override');
+  }
   for (const m of mounted) {
     if (!headersTxt.includes(`/${m.slug}/assets/*`) || !headersTxt.includes(`/sitemap-${m.slug}.xml`)) {
       errors.push(`Root _headers missing cache/XML rules for /${m.slug}/`);

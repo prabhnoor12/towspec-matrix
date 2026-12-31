@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>⚡ NEC Wire Gauge &amp; 3% Voltage Drop Calculator — Embed Widget | TownMatrix</title>
+  <link rel="canonical" href="https://townmatrix.com/embed/wire-size/">
+  <style>
+    :root{--bg:#ffffff;--surf:#f8fafc;--text:#0f172a;--muted:#475569;--bdr:#cbd5e1;--brand:#1d4ed8;--ok-bg:#dcfce7;--ok-fg:#166534;--warn-bg:#fef3c7;--warn-fg:#92400e;--bad-bg:#fee2e2;--bad-fg:#991b1b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    body.dark{--bg:#0f172a;--surf:#1e293b;--text:#f8fafc;--muted:#94a3b8;--bdr:#334155;--brand:#38bdf8;--ok-bg:#052e16;--ok-fg:#86efac;--warn-bg:#451a03;--warn-fg:#fde68a;--bad-bg:#450a0a;--bad-fg:#fca5a5}
+    *{box-sizing:border-box}
+    body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.4}
+    .w-card{border:1px solid var(--bdr);border-radius:8px;background:var(--surf);padding:14px}
+    .w-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bdr)}
+    .w-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.01em}
+    .w-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px}
+    .w-fld label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;font-family:var(--mono)}
+    .w-fld input,.w-fld select{width:100%;padding:6px 8px;border:1px solid var(--bdr);border-radius:4px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px}
+    .w-verdict{padding:9px 11px;border-radius:6px;font-size:13px;font-weight:700;margin-bottom:10px;border:1px solid transparent}
+    .w-verdict.ok{background:var(--ok-bg);color:var(--ok-fg)}
+    .w-verdict.warn{background:var(--warn-bg);color:var(--warn-fg)}
+    .w-verdict.bad{background:var(--bad-bg);color:var(--bad-fg)}
+    .w-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+    .w-kpi{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:8px;text-align:center}
+    .w-kpi span{display:block;font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase}
+    .w-kpi strong{display:block;font-size:16px;font-family:var(--mono);margin-top:2px;color:var(--text)}
+    .w-ftr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--bdr);font-size:11px;color:var(--muted);font-family:var(--mono)}
+    .w-ftr a{color:var(--brand);font-weight:700;text-decoration:none}
+    .w-ftr a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="w-card">
+    <div class="w-hdr">
+      <h1 class="w-title">⚡ NEC Wire Gauge &amp; 3% Voltage Drop Calculator</h1>
+      <span style="font-family:var(--mono);font-size:10px;padding:2px 6px;border:1px solid var(--bdr);border-radius:4px;color:var(--muted);">FREE TOOL</span>
+    </div>
+    
+        <div class="w-grid">
+          <div class="w-fld"><label for="w-a">Load Amps</label><input id="w-a" type="number" value="50" min="5" max="200"></div>
+          <div class="w-fld"><label for="w-d">One-Way Feet</label><input id="w-d" type="number" value="100" min="5" max="500"></div>
+          <div class="w-fld"><label for="w-v">Voltage</label><select id="w-v"><option value="240" selected>240V AC</option><option value="120">120V AC</option><option value="12">12V DC</option></select></div>
+          <div class="w-fld"><label for="w-c">Continuous (&gt;3h)</label><select id="w-c"><option value="0" selected>No (100%)</option><option value="1">Yes (125% NEC)</option></select></div>
+        </div>
+        <div id="w-out-v" class="w-verdict ok">Calculating...</div>
+        <div class="w-kpis">
+          <div class="w-kpi"><span>Copper AWG</span><strong id="wo-cu">--</strong></div>
+          <div class="w-kpi"><span>Aluminum AWG</span><strong id="wo-al">--</strong></div>
+          <div class="w-kpi"><span>Voltage Drop</span><strong id="wo-vd">--</strong></div>
+        </div>
+    <div class="w-ftr">
+      <span>100% Client-Side • Zero Ads</span>
+      <span>Powered by <a href="https://townmatrix.com/wiresize/" target="_blank" rel="noopener">TownMatrix WireSize ↗</a></span>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.body.classList.add('dark');
+    
+        const tbl=[
+          {g:'14 AWG',cu:15,al:0,cm:4110},{g:'12 AWG',cu:20,al:15,cm:6530},{g:'10 AWG',cu:30,al:25,cm:10380},
+          {g:'8 AWG',cu:50,al:40,cm:16510},{g:'6 AWG',cu:65,al:50,cm:26240},{g:'4 AWG',cu:85,al:65,cm:41740},
+          {g:'3 AWG',cu:100,al:75,cm:52620},{g:'2 AWG',cu:115,al:90,cm:66360},{g:'1 AWG',cu:130,al:100,cm:83690},
+          {g:'1/0 AWG',cu:150,al:120,cm:105600},{g:'2/0 AWG',cu:175,al:135,cm:133100},{g:'3/0 AWG',cu:200,al:155,cm:167800},{g:'4/0 AWG',cu:230,al:180,cm:211600}
+        ];
+        function run(){
+          const a=+document.getElementById('w-a').value||20, d=+document.getElementById('w-d').value||50,
+                v=+document.getElementById('w-v').value||240, cont=document.getElementById('w-c').value==='1';
+          const reqA=cont?a*1.25:a;
+          const cu=tbl.find(x=>x.cu>=reqA&&((2*12.9*a*d)/x.cm)/v*100<=3.0)||tbl[tbl.length-1];
+          const al=tbl.find(x=>x.al>=reqA&&((2*21.2*a*d)/x.cm)/v*100<=3.0)||tbl[tbl.length-1];
+          const vd=((2*12.9*a*d)/cu.cm)/v*100;
+          document.getElementById('wo-cu').textContent=cu.g;
+          document.getElementById('wo-al').textContent=al.g;
+          document.getElementById('wo-vd').textContent=vd.toFixed(2)+'%';
+          const el=document.getElementById('w-out-v');
+          el.className=vd<=3?'w-verdict ok':'w-verdict warn';
+          el.textContent=(vd<=3?'NEC COMPLIANT (≤3% Drop): ':'HIGH DROP: ')+'Use '+cu.g+' Copper or '+al.g+' Aluminum ('+reqA.toFixed(0)+'A design ampacity).';
+        }
+        ['w-a','w-d','w-v','w-c'].forEach(i=>document.getElementById(i).addEventListener('input',run)); run();
+  </script>
+</body>
+</html>
