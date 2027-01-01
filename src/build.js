@@ -13,7 +13,8 @@ const { buildEmbedPages } = require('./build-embeds');
 
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
-const BUILD_DATE = '2026-12-29';
+const BUILD_DATE = '2027-01-01';
+const BUILD_DATE_LABEL = 'Updated Jan 2027';
 const mountedTools = getMountedSubfolders();
 
 const vehicles = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'vehicles.json'), 'utf8'));
@@ -163,8 +164,35 @@ function escapeAttr(str) {
   return String(str || '').replace(/"/g, '&quot;');
 }
 
-function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJson, mainContent, sidebarLinks = [], totalPagesCount = 2000, noindex = false, ogImage = `${SITE_URL}/assets/og-home.png` }) {
+function renderLayout({
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs,
+  schemaJson,
+  mainContent,
+  sidebarLinks = [],
+  totalPagesCount = 2000,
+  noindex = false,
+  ogImage = `${SITE_URL}/assets/og-home.png`,
+  verifyBadge = 'SAE J2807 &amp; OEM Guide Verified',
+  headerBadge = '2015–2026 SAE J2807',
+  activeSuiteTab = 'towing',
+  footerTitle = null,
+  footerDesc = null
+}) {
   const canonicalUrl = canonicalPath ? `${SITE_URL}/${canonicalPath.replace(/^\/+|\/+$/g, '')}/` : `${SITE_URL}/`;
+  const resolvedFooterTitle =
+    footerTitle || `${SITE_NAME} — 2015–2026 SAE J2807 Towing Capacity, Payload &amp; GVWR Engineering Database`;
+  const resolvedFooterDesc =
+    footerDesc ||
+    `Independent towing, payload, tongue-weight, and CAT Scale axle reference across ${vehicles.length} truck and SUV configurations. Always verify your vehicle's physical yellow door-jamb Tire and Loading Information sticker before towing.`;
+  const renderedMain = verifyBadge
+    ? mainContent.replace(
+        '</h1>',
+        `</h1>\n        <div class="verify-stamp"><span>✓ <strong>${verifyBadge}</strong></span><span>•</span><time datetime="${BUILD_DATE}">${BUILD_DATE_LABEL}</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>`
+      )
+    : mainContent;
 
   const breadcrumbHtml = breadcrumbs && breadcrumbs.length
     ? `<nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -273,9 +301,9 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
       ? `<nav class="suite-ribbon" aria-label="TownMatrix Engineering Suite">
     <div class="suite-ribbon-inner">
       <span class="suite-ribbon-label">SUITE:</span>
-      <a href="/" class="active">🚛 Towing &amp; Payload</a>
-      <a href="/studies/">📊 Research Studies</a>
-      <a href="/embed/">&lt;/&gt; Free Embeds</a>
+      <a href="/"${activeSuiteTab === 'towing' ? ' class="active"' : ''}>🚛 Towing &amp; Payload</a>
+      <a href="/studies/"${activeSuiteTab === 'studies' ? ' class="active"' : ''}>📊 Research Studies</a>
+      <a href="/embed/"${activeSuiteTab === 'embed' ? ' class="active"' : ''}>&lt;/&gt; Free Embeds</a>
       ${mountedTools.map((t) => `<a href="/${t.slug}/">${t.icon} ${t.name.replace('Matrix', '')}</a>`).join('\n      ')}
     </div>
   </nav>`
@@ -285,7 +313,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
     <div class="header-inner">
       <a href="/" class="brand-logo">
         <span>TOWNMATRIX</span>
-        <span class="brand-badge">2015–2026 SAE J2807</span>
+        <span class="brand-badge">${headerBadge}</span>
       </a>
       <div class="header-tools">
         <search class="quick-search-box" aria-label="Quick Jump to Any Vehicle">
@@ -321,10 +349,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
 
   <div class="layout-shell">
     <main id="main-content">
-      ${mainContent.replace(
-        '</h1>',
-        `</h1>\n        <div class="eeat-stamp"><span>✓ <strong>SAE J2807 &amp; OEM Guide Verified</strong></span><span>•</span><time datetime="${BUILD_DATE}">Updated Dec 2026</time><span>•</span><a href="/about/">Engineering Methodology →</a></div>`
-      )}
+      ${renderedMain}
       <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
         <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage, Home &amp; Off-Grid Engineering Setup</h3>
         <div class="sister-grid">
@@ -366,12 +391,12 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, schemaJs
   <footer class="site-footer">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
       <div>
-        <strong>${SITE_NAME} — 2015–2026 SAE J2807 Towing Capacity, Payload &amp; GVWR Engineering Database</strong>
-        <p style="margin:0.35rem 0 0;">Independent towing, payload, tongue-weight, and CAT Scale axle reference across ${vehicles.length} truck and SUV configurations. Always verify your vehicle's physical yellow door-jamb Tire and Loading Information sticker before towing.</p>
+        <strong>${resolvedFooterTitle}</strong>
+        <p style="margin:0.35rem 0 0;">${resolvedFooterDesc}</p>
       </div>
       <div style="font-family:var(--font-mono);font-size:0.76rem;">
-        <div>Database Coverage: <strong>2015–2026 OEM Towing Guides (${vehicles.length} Trims)</strong></div>
-        <div><a href="/about/">Methodology &amp; SAE J2807</a> • <a href="/studies/">Research Studies</a> • <a href="/embed/">Free Embeds</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
+        <div>Press &amp; Data Desk: <a href="mailto:press@townmatrix.com"><strong>press@townmatrix.com</strong></a> • <strong>10-Suite Open Reference</strong></div>
+        <div><a href="/about/">Methodology &amp; Standards</a> • <a href="/studies/">Research Studies</a> • <a href="/embed/">Free Embeds</a> • <a href="/privacy-policy/">Privacy Policy</a> • <a href="/terms/">Terms &amp; Safety Disclaimer</a> • <a href="/contact/">Contact</a> • <a href="/sitemap.xml">XML Sitemap</a></div>
       </div>
     </div>
   </footer>
@@ -2290,6 +2315,15 @@ function buildCloudflareEdgeFiles(sitemapUrls, totalPagesCount, studySitemapUrls
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/studies/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/studies/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+  Content-Type: text/csv; charset=utf-8
+
 /sitemap.xml
   ! Cache-Control
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
@@ -2335,6 +2369,9 @@ ${legacyLines ? '\n# Historically accurate model-year engine slug redirects\n' +
     schemaJson: null,
     totalPagesCount,
     noindex: true,
+    verifyBadge: false,
+    headerBadge: '10-SUITE ENGINEERING',
+    activeSuiteTab: '',
     mainContent: `
       <section id="hero-panel" class="panel isolated-widget">
         <span class="brand-badge">404 • SPECIFICATION ENDPOINT NOT FOUND</span>
@@ -2467,6 +2504,11 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
         }
       },
       totalPagesCount,
+      verifyBadge: '10-Suite Engineering Standards &amp; Codebook Verified',
+      headerBadge: '10-SUITE ENGINEERING',
+      activeSuiteTab: '',
+      footerTitle: `${SITE_NAME} — Independent 10-Suite Engineering Calculators &amp; Open Data Studies`,
+      footerDesc: 'Client-side, zero-paywall sizing calculators and CC BY 4.0 benchmark research compiled directly from SAE J2807, NEC 2023, ACI 318, IRC R507, ACCA Manual J, USGS, and OEM engineering tables.',
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
           <span class="brand-badge">ENGINEERING STANDARDS &amp; METHODOLOGY</span>
@@ -2516,6 +2558,11 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
       breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Privacy Policy', url: '/privacy-policy/' }],
       schemaJson: null,
       totalPagesCount,
+      verifyBadge: false,
+      headerBadge: '10-SUITE ENGINEERING',
+      activeSuiteTab: '',
+      footerTitle: `${SITE_NAME} — Independent 10-Suite Engineering Calculators &amp; Open Data Studies`,
+      footerDesc: 'Client-side, zero-paywall engineering calculators and CC BY 4.0 open research datasets.',
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
           <span class="brand-badge">LEGAL &amp; PRIVACY COMPLIANCE</span>
@@ -2547,6 +2594,11 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
       breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Terms & Safety Disclaimer', url: '/terms/' }],
       schemaJson: null,
       totalPagesCount,
+      verifyBadge: false,
+      headerBadge: '10-SUITE ENGINEERING',
+      activeSuiteTab: '',
+      footerTitle: `${SITE_NAME} — Independent 10-Suite Engineering Calculators &amp; Open Data Studies`,
+      footerDesc: 'Client-side, zero-paywall engineering calculators and CC BY 4.0 open research datasets.',
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
           <span class="brand-badge">SAFETY & LIABILITY DISCLAIMER</span>
@@ -2572,15 +2624,22 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
       breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Contact Us', url: '/contact/' }],
       schemaJson: null,
       totalPagesCount,
+      verifyBadge: false,
+      headerBadge: 'PRESS &amp; DATA DESK',
+      activeSuiteTab: '',
+      footerTitle: `${SITE_NAME} — Editorial, Press &amp; Engineering Data Desk`,
+      footerDesc: 'Direct press contact for TownMatrix open-data research studies, custom dataset exports, embeddable widgets, and specification updates.',
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
-          <span class="brand-badge">EDITORIAL & ADVERTISING CONTACT</span>
+          <span class="brand-badge">EDITORIAL, PRESS &amp; DATA DESK</span>
           <h1>Contact ${SITE_NAME}</h1>
-          <p class="subtitle">Have a yellow door-jamb payload submission, an OEM towing guide update, or an advertising partnership inquiry?</p>
-          <h2>1. Specification & Door-Jamb Data Submissions</h2>
-          <p>To submit a verified VIN door-jamb payload photo or request an additional truck/SUV trim configuration for our next build release, email our data desk at: <strong>data@townmatrix.com</strong></p>
-          <h2>2. Media &amp; Partnership Inquiries</h2>
-          <p>For editorial press inquiries or direct sponsorship partnerships on ${SITE_URL}, contact: <strong>contact@townmatrix.com</strong></p>
+          <p class="subtitle">Journalist seeking custom CSV cuts or commentary on our research studies, webmaster requesting a custom widget embed, or submitting an OEM specification update?</p>
+          <h2>1. Press, Journalists &amp; Research Study Inquiries</h2>
+          <p>For media commentary, custom regional/brand dataset cuts from our <a href="/studies/">CC BY 4.0 Research Studies</a>, or high-resolution press charts, email our editorial desk directly at: <a href="mailto:press@townmatrix.com"><strong>press@townmatrix.com</strong></a></p>
+          <h2>2. Specification &amp; Door-Jamb Data Submissions</h2>
+          <p>To submit a verified VIN door-jamb payload photo or request an additional vehicle/equipment specification for our next build release, email: <a href="mailto:data@townmatrix.com"><strong>data@townmatrix.com</strong></a></p>
+          <h2>3. Partnerships, Embeds &amp; General Inquiries</h2>
+          <p>For dealership/contractor calculator embeds (<a href="/embed/">see all 7 free widgets →</a>) or direct sponsorship inquiries on ${SITE_URL}, contact: <a href="mailto:contact@townmatrix.com"><strong>contact@townmatrix.com</strong></a></p>
         </article>
       `
     }),
@@ -3045,7 +3104,8 @@ function runBuild() {
     calcRealWorldMaxTrailer,
     renderLayout,
     writePage,
-    totalPagesCount
+    totalPagesCount,
+    distDir: DIST_DIR
   });
   buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount, highlights);
   buildVehiclePages(comparisonPairs, sitemapUrls, totalPagesCount);

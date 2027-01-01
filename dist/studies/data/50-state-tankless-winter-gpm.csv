@@ -1,0 +1,51 @@
+State,Abbr,Climate_Band,January_Groundwater_F,Summer_Groundwater_F,Delta_T_at_120F_Setpoint,Gas_199k_Condensing_GPM,Gas_199k_NonCondensing_GPM,Electric_27kW_120A_GPM,Electric_36kW_160A_GPM,Passes_2_Showers_4GPM_36kW,Panel_200A_Verdict,State_Page_URL
+Alaska,AK,Arctic Extreme,37,46,83,4.6,3.93,2.22,2.96,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/alaska-tankless-water-heater-sizing/
+North Dakota,ND,Arctic Plains,39,52,81,4.72,4.03,2.28,3.04,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/north-dakota-tankless-water-heater-sizing/
+Minnesota,MN,Arctic Upper Midwest,40,54,80,4.78,4.08,2.31,3.07,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/minnesota-tankless-water-heater-sizing/
+Wyoming,WY,Cold High-Altitude,40,52,80,4.78,4.08,2.31,3.07,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/wyoming-tankless-water-heater-sizing/
+Maine,ME,Sub-Arctic Northeast,41,53,79,4.84,4.13,2.33,3.11,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/maine-tankless-water-heater-sizing/
+Montana,MT,Cold Mountain,41,52,79,4.84,4.13,2.33,3.11,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/montana-tankless-water-heater-sizing/
+South Dakota,SD,Cold Plains,41,54,79,4.84,4.13,2.33,3.11,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/south-dakota-tankless-water-heater-sizing/
+Vermont,VT,Cold Northeast,41,53,79,4.84,4.13,2.33,3.11,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/vermont-tankless-water-heater-sizing/
+Wisconsin,WI,Cold Great Lakes,41,55,79,4.84,4.13,2.33,3.11,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/wisconsin-tankless-water-heater-sizing/
+Michigan,MI,Cold Great Lakes,42,56,78,4.9,4.18,2.36,3.15,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/michigan-tankless-water-heater-sizing/
+New Hampshire,NH,Cold Northeast,42,55,78,4.9,4.18,2.36,3.15,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/new-hampshire-tankless-water-heater-sizing/
+Colorado,CO,Cold High-Altitude,43,55,77,4.96,4.24,2.39,3.19,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/colorado-tankless-water-heater-sizing/
+Iowa,IA,Cold Upper Midwest,43,56,77,4.96,4.24,2.39,3.19,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/iowa-tankless-water-heater-sizing/
+Idaho,ID,Cold Mountain,44,56,76,5.03,4.29,2.43,3.24,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/idaho-tankless-water-heater-sizing/
+Illinois,IL,Cold Midwest,44,59,76,5.03,4.29,2.43,3.24,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/illinois-tankless-water-heater-sizing/
+Massachusetts,MA,Cold Northeast,44,57,76,5.03,4.29,2.43,3.24,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/massachusetts-tankless-water-heater-sizing/
+New York,NY,Cold Northeast,44,58,76,5.03,4.29,2.43,3.24,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/new-york-tankless-water-heater-sizing/
+Connecticut,CT,Cold Northeast,45,58,75,5.09,4.35,2.46,3.28,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/connecticut-tankless-water-heater-sizing/
+Utah,UT,Cold Mountain,45,57,75,5.09,4.35,2.46,3.28,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/utah-tankless-water-heater-sizing/
+Nebraska,NE,Cold Plains,46,59,74,5.16,4.41,2.49,3.32,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/nebraska-tankless-water-heater-sizing/
+Rhode Island,RI,Cold Coastal,46,59,74,5.16,4.41,2.49,3.32,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/rhode-island-tankless-water-heater-sizing/
+Indiana,IN,Cold Midwest,47,60,73,5.23,4.47,2.53,3.37,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/indiana-tankless-water-heater-sizing/
+Ohio,OH,Cold Midwest,47,60,73,5.23,4.47,2.53,3.37,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/ohio-tankless-water-heater-sizing/
+Pennsylvania,PA,Cold Mid-Atlantic,47,60,73,5.23,4.47,2.53,3.37,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/pennsylvania-tankless-water-heater-sizing/
+Washington,WA,Cool Pacific NW,47,57,73,5.23,4.47,2.53,3.37,FAIL,Not Recommended (Severe Winter GPM Collapse),https://townmatrix.com/tankless/states/washington-tankless-water-heater-sizing/
+New Jersey,NJ,Cold-Moderate,49,62,71,5.38,4.6,2.6,3.46,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/new-jersey-tankless-water-heater-sizing/
+Oregon,OR,Cool Pacific NW,49,59,71,5.38,4.6,2.6,3.46,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/oregon-tankless-water-heater-sizing/
+Kansas,KS,Continental Plains,50,63,70,5.46,4.66,2.63,3.51,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/kansas-tankless-water-heater-sizing/
+West Virginia,WV,Cold-Moderate Appalachian,50,62,70,5.46,4.66,2.63,3.51,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/west-virginia-tankless-water-heater-sizing/
+Maryland,MD,Moderate Mid-Atlantic,51,64,69,5.54,4.73,2.67,3.56,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/maryland-tankless-water-heater-sizing/
+Missouri,MO,Moderate-Cold,51,64,69,5.54,4.73,2.67,3.56,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/missouri-tankless-water-heater-sizing/
+Delaware,DE,Moderate Mid-Atlantic,52,64,68,5.62,4.8,2.71,3.62,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/delaware-tankless-water-heater-sizing/
+Kentucky,KY,Moderate Valley,53,66,67,5.7,4.87,2.75,3.67,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/kentucky-tankless-water-heater-sizing/
+New Mexico,NM,High Desert,53,66,67,5.7,4.87,2.75,3.67,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/new-mexico-tankless-water-heater-sizing/
+Virginia,VA,Moderate Mid-Atlantic,53,66,67,5.7,4.87,2.75,3.67,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/virginia-tankless-water-heater-sizing/
+Tennessee,TN,Moderate South,56,68,64,5.97,5.1,2.88,3.84,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/tennessee-tankless-water-heater-sizing/
+Nevada,NV,Arid Mixed,57,70,63,6.06,5.18,2.93,3.9,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/nevada-tankless-water-heater-sizing/
+North Carolina,NC,Moderate Southeast,57,69,63,6.06,5.18,2.93,3.9,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/north-carolina-tankless-water-heater-sizing/
+Oklahoma,OK,Moderate-Warm,57,70,63,6.06,5.18,2.93,3.9,FAIL,Marginal (1–2 Showers Max on 36kW),https://townmatrix.com/tankless/states/oklahoma-tankless-water-heater-sizing/
+Arkansas,AR,Moderate,58,70,62,6.16,5.26,2.97,3.97,FAIL,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/arkansas-tankless-water-heater-sizing/
+California,CA,Mild-Moderate,58,69,62,6.16,5.26,2.97,3.97,FAIL,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/california-tankless-water-heater-sizing/
+Georgia,GA,Warm Southeast,60,72,60,6.37,5.44,3.07,4.1,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/georgia-tankless-water-heater-sizing/
+South Carolina,SC,Warm Coastal,61,73,59,6.48,5.53,3.13,4.17,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/south-carolina-tankless-water-heater-sizing/
+Alabama,AL,Moderate-Warm,62,74,58,6.59,5.63,3.18,4.24,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/alabama-tankless-water-heater-sizing/
+Texas,TX,Warm South-Central,62,76,58,6.59,5.63,3.18,4.24,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/texas-tankless-water-heater-sizing/
+Mississippi,MS,Warm South,63,75,57,6.7,5.73,3.24,4.31,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/mississippi-tankless-water-heater-sizing/
+Arizona,AZ,Warm Desert,65,79,55,6.95,5.93,3.35,4.47,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/arizona-tankless-water-heater-sizing/
+Louisiana,LA,Warm Gulf,66,78,54,7.08,6.04,3.42,4.55,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/louisiana-tankless-water-heater-sizing/
+Florida,FL,Tropical Warm,72,80,48,7.96,6.8,3.84,5.12,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/florida-tankless-water-heater-sizing/
+Hawaii,HI,Tropical Island,74,78,46,8.31,7.09,4.01,5.35,PASS,Viable on 200A Panel (27kW–36kW),https://townmatrix.com/tankless/states/hawaii-tankless-water-heater-sizing/

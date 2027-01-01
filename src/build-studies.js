@@ -4,8 +4,13 @@ const path = require('path');
 const SCRATCH_ROOT = path.resolve(__dirname, '..', '..');
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
-const BUILD_DATE = '2026-12-30';
+const PRESS_EMAIL = 'press@townmatrix.com';
+const BUILD_DATE = '2027-01-01';
 const fmt = new Intl.NumberFormat('en-US');
+
+const RESEARCH_FOOTER_TITLE = `${SITE_NAME} Research — Open Engineering Studies &amp; Reproducible Benchmark Datasets (CC BY 4.0)`;
+const RESEARCH_FOOTER_DESC =
+  'Independent quantitative audits compiled directly from SAE J2807 OEM towing guides, USGS 50-state groundwater thermal records, DOE UEF tables, NEC 2023 electrical standards, and locked-rotor motor surge physics. Free to cite, embed, and republish with attribution.';
 
 function esc(s) {
   return String(s ?? '')
@@ -15,14 +20,80 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
-function renderCiteBox(studyTitle, studyUrl) {
+function csvCell(val) {
+  const s = String(val ?? '');
+  if (/[",\r\n]/.test(s)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function toCsv(headers, rows) {
+  const lines = [headers.map(csvCell).join(',')];
+  for (const row of rows) {
+    lines.push(row.map(csvCell).join(','));
+  }
+  return lines.join('\n') + '\n';
+}
+
+function shortTruckLabel(v) {
+  const brand = v.brand === 'Chevrolet' ? 'Chevy' : v.brand;
+  const t = v.trim || '';
+  const e = v.engine || '';
+  if (/Platinum/i.test(t) && /Hybrid/i.test(t)) return `${brand} ${v.model} Platinum Hybrid`;
+  if (/Duramax/i.test(t) || /Duramax/i.test(e)) {
+    return /AT4/i.test(t) ? `${brand} ${v.model} AT4 3.0L Duramax` : `${brand} ${v.model} 3.0L Duramax`;
+  }
+  if (/Denali/i.test(t)) return `${brand} ${v.model} Denali 6.2L V8`;
+  if (/Max Trailering/i.test(t)) return `${brand} ${v.model} 6.2L Max Trailering`;
+  if (/PowerBoost/i.test(t)) return `${brand} ${v.model} 3.5L PowerBoost`;
+  if (/Hurricane/i.test(t)) return `${brand} ${v.model} Limited 3.0L HO`;
+  if (/Extended Range/i.test(t)) return `${brand} ${v.model} RST/4WT Ext.`;
+  if (/Large Pack/i.test(t)) return `${brand} ${v.model} Dual-Motor Large`;
+  if (/i-FORCE/i.test(t)) return `${brand} ${v.model} 3.4L Twin-Turbo`;
+  return `${brand} ${v.model} ${t.split(' ')[0]}`.slice(0, 32);
+}
+
+function renderHeroPressStrip({ chartRelPath, chartDownloadName, csvRelPath, csvDownloadName, csvRowLabel }) {
+  return `
+      <div class="study-actions-bar" aria-label="Open Data Downloads and Press Contact">
+        <a href="${chartRelPath}" download="${chartDownloadName}" class="garage-btn">📥 Download Chart (PNG, 1600×920)</a>
+        <a href="${csvRelPath}" download="${csvDownloadName}" class="preset-btn">📊 Download Raw Data (CSV • ${esc(csvRowLabel)})</a>
+        <a href="mailto:${PRESS_EMAIL}" class="preset-btn">✉️ Press Desk: ${PRESS_EMAIL}</a>
+      </div>`;
+}
+
+function renderChartDownloadsBar({ chartRelPath, chartDownloadName, csvRelPath, csvDownloadName, csvRowLabel, chartAlt, studyUrl, studyShortTitle }) {
+  const fullChartUrl = `${SITE_URL}${chartRelPath}`;
+  const embedHtml = `<figure style="margin:1.25rem 0;"><img src="${fullChartUrl}" alt="${chartAlt}" width="1600" height="920" style="width:100%;height:auto;border-radius:6px;" loading="lazy"><figcaption style="font-size:13px;margin-top:6px;">Source: <a href="${studyUrl}">${studyShortTitle} — ${SITE_NAME} Research</a> (Open Data, CC BY 4.0)</figcaption></figure>`;
+  return `
+      <div class="study-actions-bar">
+        <a href="${chartRelPath}" download="${chartDownloadName}" class="garage-btn">📥 Download High-Res Chart (PNG)</a>
+        <a href="${csvRelPath}" download="${csvDownloadName}" class="preset-btn">📊 Download Full CSV (${esc(csvRowLabel)})</a>
+        <button type="button" class="preset-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.embed);this.textContent='✓ Chart Embed Copied!';setTimeout(()=>this.textContent='&lt;/&gt; Copy Chart Embed HTML',2200);" data-embed="${esc(embedHtml)}">&lt;/&gt; Copy Chart Embed HTML</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin:0.35rem 0 0;font-family:var(--font-mono);">Free for journalists, bloggers &amp; YouTubers to republish under <strong>CC BY 4.0</strong> with a source link. Direct PNG URL: <a href="${chartRelPath}">${fullChartUrl}</a></p>`;
+}
+
+function renderCiteBox({ studyTitle, studyUrl, chartRelPath, chartDownloadName, csvRelPath, csvDownloadName, csvRowLabel, chartAlt }) {
+  const fullChartUrl = `${SITE_URL}${chartRelPath}`;
   const plainCite = `${SITE_NAME} Engineering Research (${BUILD_DATE.slice(0, 4)}). "${studyTitle}." Available at: ${studyUrl} (Licensed CC BY 4.0).`;
   const htmlCite = `<a href="${studyUrl}">${studyTitle} — ${SITE_NAME} Research</a>`;
+  const chartEmbedCode = `<figure><img src="${fullChartUrl}" alt="${chartAlt}" width="1600" height="920" loading="lazy"><figcaption>Source: <a href="${studyUrl}">${SITE_NAME} Research</a> (CC BY 4.0)</figcaption></figure>`;
   return `
-    <section class="panel deferred-section" aria-label="Cite This Study">
-      <h2>Cite or Embed This Study (Open Data — CC BY 4.0)</h2>
-      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">Journalists, RV/DIY bloggers, YouTubers, and educators are free to quote statistics, tables, and charts from this engineering study with a source link back to this page:</p>
+    <section class="panel deferred-section" aria-label="Press Kit, Open Data Downloads and Citation">
+      <h2>Press Kit, Open Data Downloads &amp; Citation (CC BY 4.0)</h2>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">Journalists, editors, RV/DIY bloggers, YouTubers, and educators are free to republish statistics, tables, CSV data, and the 1600×920 high-resolution PNG chart from this study with a source link back to this page:</p>
+      <div class="study-actions-bar" style="margin-bottom:0.85rem;">
+        <a href="${chartRelPath}" download="${chartDownloadName}" class="garage-btn">📥 High-Res Chart (PNG, 1600×920)</a>
+        <a href="${csvRelPath}" download="${csvDownloadName}" class="preset-btn">📊 Open Dataset (CSV • ${esc(csvRowLabel)})</a>
+        <a href="mailto:${PRESS_EMAIL}" class="preset-btn">✉️ Email Press Desk (${PRESS_EMAIL})</a>
+      </div>
       <div style="display:grid;gap:0.65rem;">
+        <div>
+          <strong style="font-size:0.78rem;font-family:var(--font-mono);">EMBED HIGH-RES PNG CHART (WITH ATTRIBUTION):</strong>
+          <pre style="margin:0.25rem 0 0;background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.65rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.76rem;white-space:pre-wrap;">${esc(chartEmbedCode)}</pre>
+        </div>
         <div>
           <strong style="font-size:0.78rem;font-family:var(--font-mono);">PLAIN TEXT CITATION:</strong>
           <pre style="margin:0.25rem 0 0;background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.65rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.78rem;white-space:pre-wrap;">${esc(plainCite)}</pre>
@@ -31,6 +102,9 @@ function renderCiteBox(studyTitle, studyUrl) {
           <strong style="font-size:0.78rem;font-family:var(--font-mono);">HTML ATTRIBUTION LINK:</strong>
           <pre style="margin:0.25rem 0 0;background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.65rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.78rem;white-space:pre-wrap;">${esc(htmlCite)}</pre>
         </div>
+      </div>
+      <div class="press-desk-box">
+        <strong>Press &amp; Journalist Inquiries:</strong> Need a custom brand, state, or equipment slice from our raw dataset, methodology verification, or founder commentary for an article or video? Email <strong>Prabhnoor</strong> at the TownMatrix Editorial &amp; Data Desk: <a href="mailto:${PRESS_EMAIL}"><strong>${PRESS_EMAIL}</strong></a> (typical response within 24 hours).
       </div>
     </section>`;
 }
@@ -50,14 +124,28 @@ function renderFaqSection(heading, faqs) {
     </section>`;
 }
 
-function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, writePage, totalPagesCount }) {
+function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, writePage, totalPagesCount, distDir }) {
   const statesPath = path.join(SCRATCH_ROOT, 'tanklessgpm-matrix', 'data', 'states.json');
   const unitsPath = path.join(SCRATCH_ROOT, 'wattsurge-matrix', 'data', 'power_units.json');
-  const appsPath = path.join(SCRATCH_ROOT, 'wattsurge-matrix', 'data', 'appliances.json');
 
   const states = JSON.parse(fs.readFileSync(statesPath, 'utf8'));
   const powerUnits = JSON.parse(fs.readFileSync(unitsPath, 'utf8'));
-  const appliances = JSON.parse(fs.readFileSync(appsPath, 'utf8'));
+
+  // Prepare dist/studies/assets (high-res PNG charts) & dist/studies/data (RFC-4180 CSVs)
+  const resolvedDist = distDir || path.resolve(__dirname, '..', 'dist');
+  const outAssetsDir = path.join(resolvedDist, 'studies', 'assets');
+  const outDataDir = path.join(resolvedDist, 'studies', 'data');
+  fs.mkdirSync(outAssetsDir, { recursive: true });
+  fs.mkdirSync(outDataDir, { recursive: true });
+
+  const chartsSrcDir = path.join(__dirname, 'studies-charts');
+  if (fs.existsSync(chartsSrcDir)) {
+    for (const f of fs.readdirSync(chartsSrcDir)) {
+      if (f.endsWith('.png')) {
+        fs.copyFileSync(path.join(chartsSrcDir, f), path.join(outAssetsDir, f));
+      }
+    }
+  }
 
   const studySitemapUrls = [];
   const orgCreator = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` };
@@ -76,6 +164,50 @@ function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, wr
     })
     .sort((a, b) => b.gapLbs - a.gapLbs);
 
+  const s1ChartRel = '/studies/assets/chart-2026-half-ton-payload-gap.png';
+  const s1CsvRel = '/studies/data/2026-truck-suv-payload-gap.csv';
+  const s1CsvContent = toCsv(
+    [
+      'Year',
+      'Brand',
+      'Model',
+      'Trim',
+      'Category',
+      'Engine',
+      'Drivetrain',
+      'Axle_Ratio',
+      'Brochure_Max_Tow_lbs',
+      'Max_Payload_lbs',
+      'GVWR_lbs',
+      'GCWR_lbs',
+      'Curb_Weight_lbs',
+      'Real_Camper_Limit_550lb_13pct_lbs',
+      'Unusable_Payload_Gap_lbs',
+      'Payload_Gap_Pct',
+      'Vehicle_Page_URL'
+    ],
+    fleet2026.map((v) => [
+      v.year,
+      v.brand,
+      v.model,
+      v.trim,
+      v.category,
+      v.engine,
+      v.drivetrain,
+      v.axleRatio,
+      v.maxTowLbs,
+      v.maxPayloadLbs,
+      v.gvwrLbs,
+      v.gcwrLbs,
+      v.curbWeightLbs,
+      v.realMax,
+      v.gapLbs,
+      v.gapPct,
+      `${SITE_URL}/towing/${v.slug}/`
+    ])
+  );
+  fs.writeFileSync(path.join(outDataDir, '2026-truck-suv-payload-gap.csv'), s1CsvContent, 'utf8');
+
   const halfTons = fleet2026.filter((v) => v.category === 'Half-Ton Truck');
   const cappedHalfTons = halfTons.filter((v) => v.gapLbs > 0);
   const avgHalfTonGap = Math.round(halfTons.reduce((s, v) => s + v.gapLbs, 0) / Math.max(1, halfTons.length));
@@ -93,7 +225,7 @@ function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, wr
   const maxBarTow = Math.max(...chartTrucks.map((v) => v.maxTowLbs), 14000);
   const svgH1 = 58 + chartTrucks.length * 36 + 24;
   const payloadChartSvg = `
-    <div style="overflow-x:auto;margin:1rem 0;">
+    <div style="overflow-x:auto;margin:1rem 0 0.5rem;">
       <svg viewBox="0 0 760 ${svgH1}" role="img" aria-labelledby="study1-chart-title" style="inline-size:100%;max-inline-size:760px;height:auto;background:#0f172a;border:1px solid #334155;border-radius:6px;display:block;">
         <title id="study1-chart-title">2026 Half-Ton &amp; Electric Truck Brochure Max Tow vs Real Payload-Capped Camper Limit</title>
         <text x="20" y="26" fill="#f8fafc" font-family="monospace" font-size="13" font-weight="bold">2026 BROCHURE MAX TOW vs. REAL PAYLOAD-CAPPED CAMPER LIMIT (550 lb Cab + 13% Tongue)</text>
@@ -103,13 +235,13 @@ function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, wr
         ${chartTrucks
           .map((v, i) => {
             const y = 62 + i * 36;
-            const barX = 250;
-            const barMaxW = 390;
+            const barX = 255;
+            const barMaxW = 385;
             const wBroch = Math.max(8, Math.round((v.maxTowLbs / maxBarTow) * barMaxW));
             const wReal = Math.max(8, Math.round((v.realMax / maxBarTow) * barMaxW));
-            const shortLabel = `${v.brand} ${v.model} ${v.trim.split(' ')[0]} ${v.engine.split(' ')[0]}`.slice(0, 31);
+            const shortLabel = shortTruckLabel(v);
             return `
-              <text x="20" y="${y + 15}" fill="#e2e8f0" font-family="monospace" font-size="10.5">${esc(shortLabel)}</text>
+              <text x="20" y="${y + 15}" fill="#e2e8f0" font-family="monospace" font-size="10.2">${esc(shortLabel)}</text>
               <rect x="${barX}" y="${y + 2}" width="${wBroch}" height="18" rx="2" fill="#475569"/>
               <rect x="${barX + wReal}" y="${y + 2}" width="${Math.max(0, wBroch - wReal)}" height="18" rx="2" fill="#ef4444" opacity="0.55"/>
               <rect x="${barX}" y="${y + 2}" width="${wReal}" height="18" rx="2" fill="#38bdf8"/>
@@ -149,11 +281,20 @@ function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, wr
 
   const study1Url = `${SITE_URL}/studies/half-ton-payload-gap/`;
   const study1Title = `2026 Truck & SUV Payload Gap Study: Why Half-Tons Lose ${fmt.format(avgHalfTonGap)} lbs of Camper Capacity`;
+  const study1ChartAlt = `2026 Half-Ton and EV Pickup Payload Gap chart comparing SAE J2807 brochure max tow vs. real 13% tongue-weight camper limit across 10 models — TownMatrix Research`;
   const study1Main = `
     <article id="hero-panel" class="panel isolated-widget">
       <span class="brand-badge">TOWNMATRIX ORIGINAL RESEARCH • 2026 SAE J2807 FLEET AUDIT</span>
       <h1>The 2026 Half-Ton Payload Lie: Real Camper Limits Drop an Average of ${fmt.format(avgHalfTonGap)} lbs Below Brochure Tow Ratings</h1>
       <p class="subtitle">We audited all <strong>${fleet2026.length} model-year 2026 trucks and SUVs</strong> in the TownMatrix SAE J2807 database against a realistic family towing load (350 lb passengers + 115 lb bed gear + 85 lb WDH hitch = 550 lbs, at a standard 13% travel-trailer tongue weight). Here is the exact data showing why <strong>${cappedHalfTons.length} of ${halfTons.length} half-ton trucks (${Math.round((cappedHalfTons.length / Math.max(1, halfTons.length)) * 100)}%)</strong> run out of legal GVWR payload thousands of pounds before hitting advertised Max Tow.</p>
+
+      ${renderHeroPressStrip({
+        chartRelPath: s1ChartRel,
+        chartDownloadName: 'townmatrix-2026-half-ton-payload-gap-chart.png',
+        csvRelPath: s1CsvRel,
+        csvDownloadName: 'townmatrix-2026-truck-suv-payload-gap.csv',
+        csvRowLabel: `${fleet2026.length} Vehicles`
+      })}
 
       <div class="snippet-box">
         <h2>Key Finding: How Much Real Camper Capacity Do 2026 Half-Ton Trucks Lose to Payload?</h2>
@@ -172,6 +313,16 @@ function buildStudiesPages({ vehicles, calcRealWorldMaxTrailer, renderLayout, wr
       <h2>Visual Breakdown: Brochure Max Tow vs. Real Payload-Capped Camper Limit (Top 10 Gaps)</h2>
       <p style="font-size:0.88rem;">The red segment on every bar below represents <strong>unusable brochure tow capacity</strong>—weight you cannot legally tow with a bumper-pull travel trailer once 550 lbs of family/hitch load sits in the truck:</p>
       ${payloadChartSvg}
+      ${renderChartDownloadsBar({
+        chartRelPath: s1ChartRel,
+        chartDownloadName: 'townmatrix-2026-half-ton-payload-gap-chart.png',
+        csvRelPath: s1CsvRel,
+        csvDownloadName: 'townmatrix-2026-truck-suv-payload-gap.csv',
+        csvRowLabel: `${fleet2026.length} Vehicles`,
+        chartAlt: study1ChartAlt,
+        studyUrl: study1Url,
+        studyShortTitle: '2026 Truck & SUV Payload Gap Study'
+      })}
     </section>
 
     <section class="panel deferred-section">
@@ -226,16 +377,30 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
     </section>
 
     ${renderFaqSection('Frequently Asked Questions — 2026 Payload Gap Study', study1Faqs)}
-    ${renderCiteBox(study1Title, study1Url)}
+    ${renderCiteBox({
+      studyTitle: study1Title,
+      studyUrl: study1Url,
+      chartRelPath: s1ChartRel,
+      chartDownloadName: 'townmatrix-2026-half-ton-payload-gap-chart.png',
+      csvRelPath: s1CsvRel,
+      csvDownloadName: 'townmatrix-2026-truck-suv-payload-gap.csv',
+      csvRowLabel: `${fleet2026.length} Vehicles`,
+      chartAlt: study1ChartAlt
+    })}
   `;
 
   writePage(
     'studies/half-ton-payload-gap',
     renderLayout({
       title: `${study1Title} — ${SITE_NAME} Research`,
-      description: `Original 2026 SAE J2807 audit of ${fleet2026.length} trucks & SUVs: ${Math.round((cappedHalfTons.length / Math.max(1, halfTons.length)) * 100)}% of half-tons run out of payload an average of ${fmt.format(avgHalfTonGap)} lbs before brochure Max Tow. Full ranked chart & open dataset.`,
+      description: `Original 2026 SAE J2807 audit of ${fleet2026.length} trucks & SUVs: ${Math.round((cappedHalfTons.length / Math.max(1, halfTons.length)) * 100)}% of half-tons run out of payload an average of ${fmt.format(avgHalfTonGap)} lbs before brochure Max Tow. Download PNG chart & full CSV dataset.`,
       canonicalPath: 'studies/half-ton-payload-gap',
       ogImage: ogImg,
+      verifyBadge: 'SAE J2807 &amp; 2026 OEM Towing Guides Verified',
+      headerBadge: 'RESEARCH &amp; OPEN DATA',
+      activeSuiteTab: 'studies',
+      footerTitle: RESEARCH_FOOTER_TITLE,
+      footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: 'Research Studies', url: '/studies/' },
@@ -249,8 +414,8 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
           description: `Engineering audit comparing brochure max towing ratings against real-world 13% tongue-weight payload limits across ${fleet2026.length} model-year 2026 trucks and SUVs.`,
           author: orgCreator,
           publisher: { ...orgCreator, logo: { '@type': 'ImageObject', url: ogImg } },
-          image: ogImg,
-          datePublished: BUILD_DATE,
+          image: [ogImg, `${SITE_URL}${s1ChartRel}`],
+          datePublished: '2026-12-30',
           dateModified: BUILD_DATE,
           mainEntityOfPage: study1Url
         },
@@ -263,7 +428,11 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
           dateModified: BUILD_DATE,
           isAccessibleForFree: true,
           license: 'https://creativecommons.org/licenses/by/4.0/',
-          creator: orgCreator
+          creator: orgCreator,
+          distribution: [
+            { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${s1CsvRel}` },
+            { '@type': 'DataDownload', encodingFormat: 'image/png', contentUrl: `${SITE_URL}${s1ChartRel}` }
+          ]
         },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: study1Faqs }
       ],
@@ -285,11 +454,47 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
   const flowLossPct = Math.round(((warmestState.elec36Gpm - coldestState.elec36Gpm) / warmestState.elec36Gpm) * 100);
   const gasFlowLossPct = Math.round(((warmestState.gas199CondGpm - coldestState.gas199CondGpm) / warmestState.gas199CondGpm) * 100);
 
+  const s2ChartRel = '/studies/assets/chart-50-state-tankless-winter-trap.png';
+  const s2CsvRel = '/studies/data/50-state-tankless-winter-gpm.csv';
+  const s2CsvContent = toCsv(
+    [
+      'State',
+      'Abbr',
+      'Climate_Band',
+      'January_Groundwater_F',
+      'Summer_Groundwater_F',
+      'Delta_T_at_120F_Setpoint',
+      'Gas_199k_Condensing_GPM',
+      'Gas_199k_NonCondensing_GPM',
+      'Electric_27kW_120A_GPM',
+      'Electric_36kW_160A_GPM',
+      'Passes_2_Showers_4GPM_36kW',
+      'Panel_200A_Verdict',
+      'State_Page_URL'
+    ],
+    statesSorted.map((s) => [
+      s.name,
+      s.abbr,
+      s.climateBand,
+      s.winterF,
+      s.summerF,
+      s.deltaT,
+      s.gas199CondGpm,
+      s.gas199NonCondGpm,
+      s.elec27Gpm,
+      s.elec36Gpm,
+      s.elec36Gpm >= 4.0 ? 'PASS' : 'FAIL',
+      s.elecViable,
+      `${SITE_URL}/tankless/states/${s.slug}/`
+    ])
+  );
+  fs.writeFileSync(path.join(outDataDir, '50-state-tankless-winter-gpm.csv'), s2CsvContent, 'utf8');
+
   const chartStates = [...statesSorted.slice(0, 8), ...statesSorted.slice(-4)];
   const maxStateGpm = Math.max(...chartStates.map((s) => s.gas199CondGpm), 8.5);
   const svgH2 = 64 + chartStates.length * 32 + 24;
   const tanklessChartSvg = `
-    <div style="overflow-x:auto;margin:1rem 0;">
+    <div style="overflow-x:auto;margin:1rem 0 0.5rem;">
       <svg viewBox="0 0 760 ${svgH2}" role="img" aria-labelledby="study2-chart-title" style="inline-size:100%;max-inline-size:760px;height:auto;background:#0f172a;border:1px solid #334155;border-radius:6px;display:block;">
         <title id="study2-chart-title">Winter Tankless GPM Output: Coldest 8 States vs Warmest 4 States (199k Gas vs 36kW 160A Electric)</title>
         <text x="20" y="26" fill="#f8fafc" font-family="monospace" font-size="12.5" font-weight="bold">JANUARY WINTER GPM OUTPUT: 199k BTU GAS vs. 36kW (160A!) ELECTRIC TANKLESS (120°F Target)</text>
@@ -300,7 +505,8 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
           const barX = 185;
           const barW = 470;
           const line4X = barX + Math.round((4.0 / maxStateGpm) * barW);
-          return `<line x1="${line4X}" y1="56" x2="${line4X}" y2="${svgH2 - 14}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>` +
+          return (
+            `<line x1="${line4X}" y1="56" x2="${line4X}" y2="${svgH2 - 14}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>` +
             chartStates
               .map((s, i) => {
                 const y = 62 + i * 32;
@@ -310,11 +516,12 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
                 return `
                   <text x="20" y="${y + 16}" fill="#e2e8f0" font-family="monospace" font-size="10.5">${esc(s.name)} (${s.winterF}°F)</text>
                   <rect x="${barX}" y="${y + 1}" width="${wGas}" height="10" rx="2" fill="#22c55e"/>
-                  <text x="${barX + wGas + 6}" y="${y + 10}" fill="#86efac" font-family="monospace" font-size="9.5">${s.gas199CondGpm} GPM</text>
+                  <text x="${barX + wGas + 6}" y="${y + 10}" fill="#86efac" font-family="monospace" font-size="9.5">${Number(s.gas199CondGpm).toFixed(2)} GPM</text>
                   <rect x="${barX}" y="${y + 13}" width="${wElec}" height="10" rx="2" fill="${elecColor}"/>
-                  <text x="${barX + wElec + 6}" y="${y + 22}" fill="${s.elec36Gpm < 4.0 ? '#fca5a5' : '#bae6fd'}" font-family="monospace" font-size="9.5">${s.elec36Gpm} GPM</text>`;
+                  <text x="${barX + wElec + 6}" y="${y + 22}" fill="${s.elec36Gpm < 4.0 ? '#fca5a5' : '#bae6fd'}" font-family="monospace" font-size="9.5">${Number(s.elec36Gpm).toFixed(2)} GPM</text>`;
               })
-              .join('');
+              .join('')
+          );
         })()}
       </svg>
     </div>`;
@@ -348,11 +555,20 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
 
   const study2Url = `${SITE_URL}/studies/50-state-tankless-winter-trap/`;
   const study2Title = `50-State Tankless Water Heater Winter Trap: ${sub2ShowerElec36.length} States Fail the 2-Shower Electric Test`;
+  const study2ChartAlt = `50-State Tankless Winter Trap chart comparing 199k BTU gas vs. 36kW 160A electric tankless January GPM across the coldest 8 and warmest 4 US states — TownMatrix Research`;
   const study2Main = `
     <article id="hero-panel" class="panel isolated-widget">
       <span class="brand-badge">TOWNMATRIX ORIGINAL RESEARCH • 50-STATE WINTER ΔT &amp; NEC PANEL AUDIT</span>
       <h1>The 50-State Winter Groundwater Trap: Why Electric Tankless Water Heaters Lose Up to ${flowLossPct}% of Their Flow in January</h1>
       <p class="subtitle">Homeowners routinely buy tankless water heaters based on brochure "Max GPM" numbers tested at warm 65°F–70°F lab water. Using USGS winter municipal groundwater temperatures across <strong>all 50 US states</strong>, we calculated the true January GPM output of 199,000 BTU condensing gas vs. 27kW (120A) and 36kW (160A) electric tankless units at a 120°F shower setpoint.</p>
+
+      ${renderHeroPressStrip({
+        chartRelPath: s2ChartRel,
+        chartDownloadName: 'townmatrix-50-state-tankless-winter-trap-chart.png',
+        csvRelPath: s2CsvRel,
+        csvDownloadName: 'townmatrix-50-state-tankless-winter-gpm.csv',
+        csvRowLabel: 'All 50 States'
+      })}
 
       <div class="snippet-box">
         <h2>Key Finding: Which States Fail the 2-Shower Electric Tankless Winter Test?</h2>
@@ -371,6 +587,16 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
       <h2>Visual Proof: Coldest 8 States vs. Warmest 4 States (Gas 199k BTU vs. 36kW Electric)</h2>
       <p style="font-size:0.88rem;">Bars in <strong style="color:#ef4444;">red</strong> fall below the 4.0 GPM dashed line (two simultaneous 2.0 GPM showers) during January groundwater lows—even while consuming 150–160 Amps of electrical panel capacity:</p>
       ${tanklessChartSvg}
+      ${renderChartDownloadsBar({
+        chartRelPath: s2ChartRel,
+        chartDownloadName: 'townmatrix-50-state-tankless-winter-trap-chart.png',
+        csvRelPath: s2CsvRel,
+        csvDownloadName: 'townmatrix-50-state-tankless-winter-gpm.csv',
+        csvRowLabel: 'All 50 States',
+        chartAlt: study2ChartAlt,
+        studyUrl: study2Url,
+        studyShortTitle: '50-State Tankless Winter Trap Study'
+      })}
     </section>
 
     <section class="panel deferred-section">
@@ -379,7 +605,7 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
 Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F)
 36kW Electric Breaker Draw = 36,000W ÷ 240V = 150.0 Amps Continuous (4× 40A Double-Pole Breakers = 160A!)</pre>
       <ul>
-        <li><strong>The \$5,000 Hidden Electrical Panel Trap:</strong> A 36kW electric tankless requires <strong>four dedicated 40A double-pole breakers (8 panel spaces)</strong> fed by four separate 8 AWG copper circuits. Homes with a 100A or 150A main service cannot run it at all, and most 200A homes with central A/C or an EV charger require a 320A–400A utility upgrade. Verify feeder wire gauges on <a href="/wiresize/">WireSizeMatrix →</a>.</li>
+        <li><strong>The $5,000 Hidden Electrical Panel Trap:</strong> A 36kW electric tankless requires <strong>four dedicated 40A double-pole breakers (8 panel spaces)</strong> fed by four separate 8 AWG copper circuits. Homes with a 100A or 150A main service cannot run it at all, and most 200A homes with central A/C or an EV charger require a 320A–400A utility upgrade. Verify feeder wire gauges on <a href="/wiresize/">WireSizeMatrix →</a>.</li>
         <li><strong>Why 199k BTU Condensing Gas Wins Every Cold State:</strong> A single 199,000 BTU condensing gas tankless (0.96 UEF) delivers <strong>191,040 BTU/hr</strong> into the water—equal to a staggering <strong>56 kW</strong> of electric resistance heat (which would require a 233-amp electric circuit!) while plugging into a normal 15A 120V wall outlet.</li>
         <li><strong>Best All-Electric Alternative in Cold States (≤ 50°F):</strong> Instead of an overloaded 160A electric tankless, pair a <strong>65- or 80-gallon Hybrid Heat-Pump Water Heater</strong> (runs on a single 30A breaker = 10 AWG wire!) with a mixing valve set to 140°F tank / 120°F output. Size your exact household fixture stack on <a href="/tankless/">TanklessGPMMatrix →</a>.</li>
       </ul>
@@ -422,16 +648,30 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
     </section>
 
     ${renderFaqSection('Frequently Asked Questions — 50-State Tankless Winter Study', study2Faqs)}
-    ${renderCiteBox(study2Title, study2Url)}
+    ${renderCiteBox({
+      studyTitle: study2Title,
+      studyUrl: study2Url,
+      chartRelPath: s2ChartRel,
+      chartDownloadName: 'townmatrix-50-state-tankless-winter-trap-chart.png',
+      csvRelPath: s2CsvRel,
+      csvDownloadName: 'townmatrix-50-state-tankless-winter-gpm.csv',
+      csvRowLabel: 'All 50 States',
+      chartAlt: study2ChartAlt
+    })}
   `;
 
   writePage(
     'studies/50-state-tankless-winter-trap',
     renderLayout({
       title: `${study2Title} — ${SITE_NAME} Research`,
-      description: `All 50 US states ranked by January groundwater temperature (${coldestState.winterF}°F to ${warmestState.winterF}°F): ${sub2ShowerElec36.length} of 50 states drop a 36kW (160A) electric tankless below 4.0 GPM in winter. Full open dataset.`,
+      description: `All 50 US states ranked by January groundwater temperature (${coldestState.winterF}°F to ${warmestState.winterF}°F): ${sub2ShowerElec36.length} of 50 states drop a 36kW (160A) electric tankless below 4.0 GPM in winter. Download PNG chart & full 50-state CSV.`,
       canonicalPath: 'studies/50-state-tankless-winter-trap',
       ogImage: ogImg,
+      verifyBadge: 'USGS Winter Groundwater, DOE UEF &amp; NEC 2023 Verified',
+      headerBadge: 'RESEARCH &amp; OPEN DATA',
+      activeSuiteTab: 'studies',
+      footerTitle: RESEARCH_FOOTER_TITLE,
+      footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: 'Research Studies', url: '/studies/' },
@@ -445,8 +685,8 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
           description: `50-state engineering benchmark comparing winter incoming groundwater ΔT and real GPM flow across 199k BTU gas, 27kW electric, and 36kW electric tankless water heaters.`,
           author: orgCreator,
           publisher: { ...orgCreator, logo: { '@type': 'ImageObject', url: ogImg } },
-          image: ogImg,
-          datePublished: BUILD_DATE,
+          image: [ogImg, `${SITE_URL}${s2ChartRel}`],
+          datePublished: '2026-12-30',
           dateModified: BUILD_DATE,
           mainEntityOfPage: study2Url
         },
@@ -459,7 +699,11 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
           dateModified: BUILD_DATE,
           isAccessibleForFree: true,
           license: 'https://creativecommons.org/licenses/by/4.0/',
-          creator: orgCreator
+          creator: orgCreator,
+          distribution: [
+            { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${s2CsvRel}` },
+            { '@type': 'DataDownload', encodingFormat: 'image/png', contentUrl: `${SITE_URL}${s2ChartRel}` }
+          ]
         },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: study2Faqs }
       ],
@@ -510,9 +754,64 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
   const battFailSumpPct = 100 - sumpRes.passBattPct;
   const battFailRvNoSoftPct = 100 - rvNoSoft.passBattPct;
 
+  const sortedUnits = [...powerUnits].sort((a, b) => b.surgeWatts - a.surgeWatts || b.capacityWh - a.capacityWh);
+
+  const s3ChartRel = '/studies/assets/chart-80-unit-power-station-surge.png';
+  const s3CsvRel = '/studies/data/80-unit-power-station-surge-audit.csv';
+  const s3CsvContent = toCsv(
+    [
+      'Model',
+      'Brand',
+      'Type',
+      'Chemistry_Fuel',
+      'Voltage_Out',
+      'Weight_lbs',
+      'Price_USD',
+      'Capacity_Wh',
+      'Usable_AC_Wh_85x90',
+      'Continuous_Watts',
+      'Peak_Surge_Watts',
+      'Fridge_Runtime_Hrs',
+      'Pass_Fridge_1150W',
+      'Pass_Furnace_1550W',
+      'Pass_RV_AC_SoftStart_1850W',
+      'Pass_Sump_Pump_2150W',
+      'Pass_RV_AC_NoSoftStart_3300W',
+      'Pass_Well_Pump_3400W',
+      'Unit_Page_URL'
+    ],
+    sortedUnits.map((u) => {
+      const usableWh = Math.round(u.capacityWh * 0.85 * 0.9);
+      const fridgeHrs = +(usableWh / 60).toFixed(1);
+      const pass = (run, surge) => (u.continuousWatts >= run && u.surgeWatts >= surge ? 'PASS' : 'FAIL');
+      return [
+        u.name,
+        u.brand,
+        u.type,
+        u.chemistry,
+        u.voltageOut,
+        u.weightLbs,
+        u.priceUsd,
+        u.capacityWh,
+        usableWh,
+        u.continuousWatts,
+        u.surgeWatts,
+        fridgeHrs,
+        pass(150, 1150),
+        pass(680, 1550),
+        pass(1420, 1850),
+        pass(800, 2150),
+        pass(1450, 3300),
+        pass(1250, 3400),
+        `${SITE_URL}/wattsurge/generators/${u.slug}/`
+      ];
+    })
+  );
+  fs.writeFileSync(path.join(outDataDir, '80-unit-power-station-surge-audit.csv'), s3CsvContent, 'utf8');
+
   const svgH3 = 64 + benchResults.length * 42 + 24;
   const surgeChartSvg = `
-    <div style="overflow-x:auto;margin:1rem 0;">
+    <div style="overflow-x:auto;margin:1rem 0 0.5rem;">
       <svg viewBox="0 0 760 ${svgH3}" role="img" aria-labelledby="study3-chart-title" style="inline-size:100%;max-inline-size:760px;height:auto;background:#0f172a;border:1px solid #334155;border-radius:6px;display:block;">
         <title id="study3-chart-title">80-Unit Motor Surge Survival Rate: Portable Power Stations vs Gas Inverter Generators</title>
         <text x="20" y="26" fill="#f8fafc" font-family="monospace" font-size="12.5" font-weight="bold">MOTOR SURGE SURVIVAL RATE (% PASSING): ${batteries.length} BATTERY STATIONS vs. ${gasGens.length} GAS GENERATORS</text>
@@ -566,13 +865,21 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
 
   const study3Url = `${SITE_URL}/studies/power-station-surge-survival/`;
   const study3Title = `80-Unit Power Station Surge Audit: ${battFailSumpPct}% Fail a 1/2 HP Sump Pump & ${battFailRvNoSoftPct}% Fail an RV AC`;
-  const sortedUnits = [...powerUnits].sort((a, b) => b.surgeWatts - a.surgeWatts || b.capacityWh - a.capacityWh);
+  const study3ChartAlt = `80-Unit Power Station and Gas Generator Motor Surge Survival Rate chart testing 54 LiFePO4 batteries vs 26 gas generators against 6 inductive motors — TownMatrix Research`;
 
   const study3Main = `
     <article id="hero-panel" class="panel isolated-widget">
       <span class="brand-badge">TOWNMATRIX ORIGINAL RESEARCH • 80-UNIT INRUSH SURGE BENCHMARK</span>
       <h1>Can Portable Power Stations Really Run Home Backup Motors? 80-Unit Starting-Surge &amp; Runtime Audit</h1>
       <p class="subtitle">We modeled <strong>all ${powerUnits.length} tested portable power stations (${batteries.length} LiFePO4 battery units) and fuel generators (${gasGens.length} inverter/dual-fuel models)</strong> across EcoFlow, Jackery, Bluetti, Anker SOLIX, Honda, Predator, Champion, and Generac against 6 real-world inductive blackout and RV motors.</p>
+
+      ${renderHeroPressStrip({
+        chartRelPath: s3ChartRel,
+        chartDownloadName: 'townmatrix-80-unit-power-station-surge-chart.png',
+        csvRelPath: s3CsvRel,
+        csvDownloadName: 'townmatrix-80-unit-power-station-surge-audit.csv',
+        csvRowLabel: `${powerUnits.length} Units`
+      })}
 
       <div class="snippet-box">
         <h2>Key Finding: How Many Portable Power Stations Pass Sump Pumps &amp; RV Air Conditioners?</h2>
@@ -591,13 +898,23 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
       <h2>Visual Surge Survival Chart: ${batteries.length} Battery Stations vs. ${gasGens.length} Gas Generators</h2>
       <p style="font-size:0.88rem;">Pass requires meeting BOTH continuous running watts AND native peak motor-starting surge (LRA inrush) simultaneously:</p>
       ${surgeChartSvg}
+      ${renderChartDownloadsBar({
+        chartRelPath: s3ChartRel,
+        chartDownloadName: 'townmatrix-80-unit-power-station-surge-chart.png',
+        csvRelPath: s3CsvRel,
+        csvDownloadName: 'townmatrix-80-unit-power-station-surge-audit.csv',
+        csvRowLabel: `${powerUnits.length} Units`,
+        chartAlt: study3ChartAlt,
+        studyUrl: study3Url,
+        studyShortTitle: '80-Unit Power Station Surge Audit'
+      })}
     </section>
 
     <section class="panel deferred-section">
       <h2>3 Critical Findings Every Homeowner &amp; RVer Should Know Before Buying Backup Power</h2>
       <ol style="display:grid;gap:0.55rem;">
         <li><strong>The "Running Watts" Marketing Illusion:</strong> A 1/2 HP sump pump only pulls 800W running, yet its capacitor-start motor spikes to <strong>2,150W for 0.5–0.8 seconds</strong> every time the float switch rises. That single spike eliminates <strong>${batteries.length - sumpRes.passBatt} of ${batteries.length} battery stations</strong>—while ${sumpRes.passGasPct}% (${sumpRes.passGas}/${gasGens.length}) of gas inverter generators clear it cleanly.</li>
-        <li><strong>Soft-Start Capacitors Are the Highest-ROI \$300 Upgrade in RVing:</strong> Without soft-start, a 13,500 BTU Dometic/Coleman roof AC demands 3,300W inrush—requiring a \$2,000–\$3,500 3,000W+ battery station. Installing a soft-start kit cuts startup surge to 1,850W, unlocking <strong>${rvWithSoft.passBatt - rvNoSoft.passBatt} additional compact battery stations</strong> (and letting a 2,200W Honda EU2200i run an RV AC!). Test exact combinations on <a href="/wattsurge/">WattSurgeMatrix →</a>.</li>
+        <li><strong>Soft-Start Capacitors Are the Highest-ROI $300 Upgrade in RVing:</strong> Without soft-start, a 13,500 BTU Dometic/Coleman roof AC demands 3,300W inrush—requiring a $2,000–$3,500 3,000W+ battery station. Installing a soft-start kit cuts startup surge to 1,850W, unlocking <strong>${rvWithSoft.passBatt - rvNoSoft.passBatt} additional compact battery stations</strong> (and letting a 2,200W Honda EU2200i run an RV AC!). Test exact combinations on <a href="/wattsurge/">WattSurgeMatrix →</a>.</li>
         <li><strong>240V Well Pumps Remain Heavyweight Territory (${wellRes.passBattPct}% Battery Pass Rate):</strong> Deep well pumps (3/4 HP–1 HP) require 3,400W–4,200W surge AND split-phase 240V wiring. Only ${wellRes.passBatt} flagship split-phase battery systems (like EcoFlow Delta Pro 3 / Anker SOLIX F3800) or 240V transfer-switch generators can handle them safely. Size your generator fuel reserves on our <a href="/wattsurge/tools/generator-fuel-calculator/">Storm Fuel Calculator →</a> or model 24-hour solar recharge on the <a href="/wattsurge/tools/24-hour-blackout-simulator/">24-Hour Blackout Simulator →</a>.</li>
       </ol>
     </section>
@@ -642,16 +959,30 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
     </section>
 
     ${renderFaqSection('Frequently Asked Questions — 80-Unit Power Station Surge Study', study3Faqs)}
-    ${renderCiteBox(study3Title, study3Url)}
+    ${renderCiteBox({
+      studyTitle: study3Title,
+      studyUrl: study3Url,
+      chartRelPath: s3ChartRel,
+      chartDownloadName: 'townmatrix-80-unit-power-station-surge-chart.png',
+      csvRelPath: s3CsvRel,
+      csvDownloadName: 'townmatrix-80-unit-power-station-surge-audit.csv',
+      csvRowLabel: `${powerUnits.length} Units`,
+      chartAlt: study3ChartAlt
+    })}
   `;
 
   writePage(
     'studies/power-station-surge-survival',
     renderLayout({
       title: `${study3Title} — ${SITE_NAME} Research`,
-      description: `80-unit motor surge benchmark: ${battFailSumpPct}% of portable power stations fail a 1/2 HP sump pump (2,150W surge) and ${battFailRvNoSoftPct}% fail a 13,500 BTU RV AC without soft-start. Full open dataset & survival table.`,
+      description: `80-unit motor surge benchmark: ${battFailSumpPct}% of portable power stations fail a 1/2 HP sump pump (2,150W surge) and ${battFailRvNoSoftPct}% fail a 13,500 BTU RV AC without soft-start. Download PNG chart & full 80-unit CSV.`,
       canonicalPath: 'studies/power-station-surge-survival',
       ogImage: ogImg,
+      verifyBadge: '80-Unit OEM Pure-Sine &amp; LRA Motor Physics Verified',
+      headerBadge: 'RESEARCH &amp; OPEN DATA',
+      activeSuiteTab: 'studies',
+      footerTitle: RESEARCH_FOOTER_TITLE,
+      footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: 'Research Studies', url: '/studies/' },
@@ -665,8 +996,8 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
           description: `Engineering audit modeling ${powerUnits.length} portable power stations and inverter generators against locked-rotor inductive motor surges.`,
           author: orgCreator,
           publisher: { ...orgCreator, logo: { '@type': 'ImageObject', url: ogImg } },
-          image: ogImg,
-          datePublished: BUILD_DATE,
+          image: [ogImg, `${SITE_URL}${s3ChartRel}`],
+          datePublished: '2026-12-30',
           dateModified: BUILD_DATE,
           mainEntityOfPage: study3Url
         },
@@ -679,7 +1010,11 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
           dateModified: BUILD_DATE,
           isAccessibleForFree: true,
           license: 'https://creativecommons.org/licenses/by/4.0/',
-          creator: orgCreator
+          creator: orgCreator,
+          distribution: [
+            { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${s3CsvRel}` },
+            { '@type': 'DataDownload', encodingFormat: 'image/png', contentUrl: `${SITE_URL}${s3ChartRel}` }
+          ]
         },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: study3Faqs }
       ],
@@ -696,43 +1031,66 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
     <article id="hero-panel" class="panel isolated-widget">
       <span class="brand-badge">FIRST-PARTY ENGINEERING BENCHMARKS • OPEN DATA (CC BY 4.0)</span>
       <h1>TownMatrix Engineering Research &amp; Benchmark Data Studies</h1>
-      <p class="subtitle">Original, reproducible quantitative studies compiled directly from verified OEM towing guides (SAE J2807), USGS 50-state groundwater records, NEC electrical code tables, and locked-rotor motor surge physics. Free for journalists, bloggers, YouTubers, and educators to cite under <strong>CC BY 4.0</strong>.</p>
+      <p class="subtitle">Original, reproducible quantitative studies compiled directly from verified OEM towing guides (SAE J2807), USGS 50-state groundwater records, DOE UEF tables, NEC 2023 code limits, and locked-rotor motor surge physics. Every study includes a downloadable <strong>1600×920 high-res PNG chart</strong> and <strong>raw CSV dataset</strong> free for journalists, bloggers, YouTubers, and educators under <strong>CC BY 4.0</strong>.</p>
+      <div class="press-desk-box" style="margin-top:0.5rem;">
+        <strong>Media &amp; Press Desk:</strong> Direct journalist inquiries, custom dataset slices, or founder commentary → <a href="mailto:${PRESS_EMAIL}"><strong>${PRESS_EMAIL}</strong></a>
+      </div>
     </article>
 
     <section class="panel">
-      <h2>Published 2026 Research Reports (3 Complete Studies)</h2>
+      <h2>Published Research Reports (3 Complete Studies + PNG Charts &amp; CSV Datasets)</h2>
       <div class="link-cluster-grid" style="grid-template-columns:1fr;">
-        <a href="/studies/half-ton-payload-gap/" class="cluster-card" style="padding:1rem;">
+        <div class="cluster-card" style="padding:1rem;">
           <span class="brand-badge" style="margin-bottom:0.35rem;display:inline-block;">STUDY #1 • AUTOMOTIVE &amp; RV TOWING (${fleet2026.length} VEHICLES)</span>
-          <span class="cluster-card-title" style="font-size:1.05rem;">🚛 ${esc(study1Title)}</span>
-          <span class="cluster-card-meta">Audited all ${fleet2026.length} MY 2026 trucks &amp; SUVs: <strong>${cappedHalfTons.length}/${halfTons.length} half-tons</strong> run out of GVWR payload an average of <strong>${fmt.format(avgHalfTonGap)} lbs</strong> below brochure Max Tow (widest gap: -${fmt.format(worstHalfTon.gapLbs)} lbs). Includes dual-bar SVG chart &amp; sortable 60-vehicle table →</span>
-        </a>
-        <a href="/studies/50-state-tankless-winter-trap/" class="cluster-card" style="padding:1rem;">
+          <a href="/studies/half-ton-payload-gap/" style="display:block;text-decoration:none;"><span class="cluster-card-title" style="font-size:1.05rem;">🚛 ${esc(study1Title)}</span></a>
+          <span class="cluster-card-meta" style="display:block;margin-top:0.3rem;">Audited all ${fleet2026.length} MY 2026 trucks &amp; SUVs: <strong>${cappedHalfTons.length}/${halfTons.length} half-tons</strong> run out of GVWR payload an average of <strong>${fmt.format(avgHalfTonGap)} lbs</strong> below brochure Max Tow (widest gap: -${fmt.format(worstHalfTon.gapLbs)} lbs).</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;font-family:var(--font-mono);font-size:0.78rem;">
+            <a href="/studies/half-ton-payload-gap/">Read Full Study →</a><span>•</span>
+            <a href="${s1ChartRel}" download="townmatrix-2026-half-ton-payload-gap-chart.png">📥 Download PNG Chart</a><span>•</span>
+            <a href="${s1CsvRel}" download="townmatrix-2026-truck-suv-payload-gap.csv">📊 Download CSV (${fleet2026.length} rows)</a>
+          </div>
+        </div>
+        <div class="cluster-card" style="padding:1rem;">
           <span class="brand-badge" style="margin-bottom:0.35rem;display:inline-block;">STUDY #2 • PLUMBING &amp; ELECTRICAL PANELS (50 STATES)</span>
-          <span class="cluster-card-title" style="font-size:1.05rem;">🚿 ${esc(study2Title)}</span>
-          <span class="cluster-card-meta">Ranked all 50 US states by January groundwater temperature (${coldestState.winterF}°F to ${warmestState.winterF}°F): <strong>${sub2ShowerElec36.length} of 50 states</strong> drop even a 36kW (160A!) electric tankless below 4.0 GPM (up to <strong>-${flowLossPct}% flow collapse</strong>). Includes 50-state chart &amp; table →</span>
-        </a>
-        <a href="/studies/power-station-surge-survival/" class="cluster-card" style="padding:1rem;">
+          <a href="/studies/50-state-tankless-winter-trap/" style="display:block;text-decoration:none;"><span class="cluster-card-title" style="font-size:1.05rem;">🚿 ${esc(study2Title)}</span></a>
+          <span class="cluster-card-meta" style="display:block;margin-top:0.3rem;">Ranked all 50 US states by January groundwater temperature (${coldestState.winterF}°F to ${warmestState.winterF}°F): <strong>${sub2ShowerElec36.length} of 50 states</strong> drop even a 36kW (160A!) electric tankless below 4.0 GPM (up to <strong>-${flowLossPct}% flow collapse</strong>).</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;font-family:var(--font-mono);font-size:0.78rem;">
+            <a href="/studies/50-state-tankless-winter-trap/">Read Full Study →</a><span>•</span>
+            <a href="${s2ChartRel}" download="townmatrix-50-state-tankless-winter-trap-chart.png">📥 Download PNG Chart</a><span>•</span>
+            <a href="${s2CsvRel}" download="townmatrix-50-state-tankless-winter-gpm.csv">📊 Download CSV (50 states)</a>
+          </div>
+        </div>
+        <div class="cluster-card" style="padding:1rem;">
           <span class="brand-badge" style="margin-bottom:0.35rem;display:inline-block;">STUDY #3 • BACKUP POWER &amp; OFF-GRID SOLAR (80 UNITS)</span>
-          <span class="cluster-card-title" style="font-size:1.05rem;">🔋 ${esc(study3Title)}</span>
-          <span class="cluster-card-meta">Tested ${batteries.length} LiFePO4 power stations &amp; ${gasGens.length} gas generators against 6 inductive motors: <strong>${battFailSumpPct}% of batteries fail a 1/2 HP sump pump</strong>, while adding a soft-start capacitor jumps RV AC survival from <strong>${rvNoSoft.passBattPct}% → ${rvWithSoft.passBattPct}%</strong> →</span>
-        </a>
+          <a href="/studies/power-station-surge-survival/" style="display:block;text-decoration:none;"><span class="cluster-card-title" style="font-size:1.05rem;">🔋 ${esc(study3Title)}</span></a>
+          <span class="cluster-card-meta" style="display:block;margin-top:0.3rem;">Tested ${batteries.length} LiFePO4 power stations &amp; ${gasGens.length} gas generators against 6 inductive motors: <strong>${battFailSumpPct}% of batteries fail a 1/2 HP sump pump</strong>, while adding a soft-start capacitor jumps RV AC survival from <strong>${rvNoSoft.passBattPct}% → ${rvWithSoft.passBattPct}%</strong>.</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.65rem;font-family:var(--font-mono);font-size:0.78rem;">
+            <a href="/studies/power-station-surge-survival/">Read Full Study →</a><span>•</span>
+            <a href="${s3ChartRel}" download="townmatrix-80-unit-power-station-surge-chart.png">📥 Download PNG Chart</a><span>•</span>
+            <a href="${s3CsvRel}" download="townmatrix-80-unit-power-station-surge-audit.csv">📊 Download CSV (${powerUnits.length} units)</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="panel deferred-section">
       <h2>Press &amp; Data Licensing Policy (CC BY 4.0)</h2>
-      <p>Every study on <strong>TownMatrix Research</strong> is computed deterministically from published engineering standards (SAE J2807, NEC 2023, ACI 318, IRC R507, ACCA Manual J, USGS thermal records) without sponsored brand bias. You may reproduce any statistic, SVG visual, or table excerpt in articles, videos, or academic papers with a direct citation link to the source study page. For custom dataset cuts or press comment, reach our editorial desk via <a href="/contact/">Contact Us →</a>.</p>
+      <p>Every study on <strong>TownMatrix Research</strong> is computed deterministically from published engineering standards (SAE J2807, USGS thermal records, DOE UEF, NEC 2023, ACI 318, IRC R507, ACCA Manual J, and LRA motor physics) without sponsored brand bias. You may reproduce any statistic, PNG chart, CSV excerpt, or table in articles, videos, or academic papers with a direct citation link to the source study page. For custom dataset cuts or press comment, email <a href="mailto:${PRESS_EMAIL}"><strong>${PRESS_EMAIL}</strong></a> or visit our <a href="/contact/">Contact &amp; Press Desk →</a>.</p>
     </section>
   `;
 
   writePage(
     'studies',
     renderLayout({
-      title: `TownMatrix Engineering Research & Data Studies (2026 Open Datasets)`,
-      description: `Original 2026 engineering studies: 60-vehicle Truck Payload Gap Audit, 50-State Tankless Winter Groundwater Trap, and 80-Unit Power Station Motor Surge Survival Benchmark (CC BY 4.0).`,
+      title: `TownMatrix Engineering Research & Data Studies (2026–2027 Open Datasets)`,
+      description: `Original engineering studies with downloadable PNG charts & raw CSV datasets: 59-vehicle Truck Payload Gap Audit, 50-State Tankless Winter Trap, and 80-Unit Power Station Surge Benchmark (CC BY 4.0).`,
       canonicalPath: 'studies',
       ogImage: ogImg,
+      verifyBadge: 'SAE J2807, USGS Thermal, DOE UEF &amp; LRA Physics Verified',
+      headerBadge: 'RESEARCH &amp; OPEN DATA',
+      activeSuiteTab: 'studies',
+      footerTitle: RESEARCH_FOOTER_TITLE,
+      footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: 'Research Studies', url: '/studies/' }
@@ -741,7 +1099,7 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'TownMatrix Engineering Research & Benchmark Data Studies',
-        description: 'Open CC BY 4.0 first-party engineering studies across automotive towing, winter plumbing thermodynamics, and backup power surge physics.',
+        description: 'Open CC BY 4.0 first-party engineering studies with downloadable PNG charts and CSV datasets across automotive towing, winter plumbing thermodynamics, and backup power surge physics.',
         url: `${SITE_URL}/studies/`,
         publisher: orgCreator
       },

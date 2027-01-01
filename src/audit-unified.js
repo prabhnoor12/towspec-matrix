@@ -342,14 +342,82 @@ function runAudit() {
     }
   }
 
-  // 6. Validate _headers for all mounted subfolders and /embed/* iframe CSP
+  // 6. Validate _headers for all mounted subfolders, study downloads, and /embed/* iframe CSP
   const headersTxt = fs.readFileSync(path.join(DIST_DIR, '_headers'), 'utf8');
   if (!headersTxt.includes('/embed/*') || !headersTxt.includes('! X-Frame-Options') || !headersTxt.includes('frame-ancestors *')) {
     errors.push('Root _headers missing /embed/* ! X-Frame-Options / frame-ancestors * override');
   }
+  if (!headersTxt.includes('/studies/assets/*') || !headersTxt.includes('/studies/data/*') || !headersTxt.includes('Content-Type: text/csv; charset=utf-8')) {
+    errors.push('Root _headers missing /studies/assets/* or /studies/data/* CSV Content-Type rules');
+  }
   for (const m of mounted) {
     if (!headersTxt.includes(`/${m.slug}/assets/*`) || !headersTxt.includes(`/sitemap-${m.slug}.xml`)) {
       errors.push(`Root _headers missing cache/XML rules for /${m.slug}/`);
+    }
+  }
+
+  // 6a. Validate Research Studies journalist readiness (domain-accurate stamps, PNG charts, CSVs, press email, DataDownload JSON-LD)
+  const studyChecks = [
+    {
+      path: '/studies/half-ton-payload-gap/',
+      mustStamp: 'SAE J2807',
+      forbidStamp: null,
+      png: '/studies/assets/chart-2026-half-ton-payload-gap.png',
+      csv: '/studies/data/2026-truck-suv-payload-gap.csv',
+      expectedCsvRows: 59
+    },
+    {
+      path: '/studies/50-state-tankless-winter-trap/',
+      mustStamp: 'USGS Winter Groundwater',
+      forbidStamp: 'SAE J2807',
+      png: '/studies/assets/chart-50-state-tankless-winter-trap.png',
+      csv: '/studies/data/50-state-tankless-winter-gpm.csv',
+      expectedCsvRows: 50
+    },
+    {
+      path: '/studies/power-station-surge-survival/',
+      mustStamp: 'LRA Motor Physics',
+      forbidStamp: 'SAE J2807',
+      png: '/studies/assets/chart-80-unit-power-station-surge.png',
+      csv: '/studies/data/80-unit-power-station-surge-audit.csv',
+      expectedCsvRows: 80
+    }
+  ];
+  for (const sc of studyChecks) {
+    const htmlPath = path.join(DIST_DIR, sc.path.replace(/^\/+/, ''), 'index.html');
+    if (!fs.existsSync(htmlPath)) {
+      errors.push(`Missing study HTML: ${sc.path}`);
+      continue;
+    }
+    const sh = fs.readFileSync(htmlPath, 'utf8');
+    const stampM = sh.match(/<div class="verify-stamp">([\s\S]*?)<\/div>/i);
+    if (!stampM) {
+      errors.push(`Missing .verify-stamp on ${sc.path}`);
+    } else {
+      if (!stampM[1].includes(sc.mustStamp)) errors.push(`Study ${sc.path} stamp missing "${sc.mustStamp}"`);
+      if (sc.forbidStamp && stampM[1].includes(sc.forbidStamp)) errors.push(`Study ${sc.path} stamp leaks forbidden "${sc.forbidStamp}"`);
+    }
+    if (!sh.includes('mailto:press@townmatrix.com')) {
+      errors.push(`Study ${sc.path} missing visible clickable press@townmatrix.com email`);
+    }
+    if (!sh.includes(`href="${sc.png}"`) || !sh.includes(`href="${sc.csv}"`)) {
+      errors.push(`Study ${sc.path} missing PNG or CSV download href`);
+    }
+    if (!sh.includes('"DataDownload"') || !sh.includes('text/csv') || !sh.includes('image/png')) {
+      errors.push(`Study ${sc.path} Dataset JSON-LD missing DataDownload distribution`);
+    }
+    const pngDisk = path.join(DIST_DIR, sc.png.replace(/^\/+/, ''));
+    if (!fs.existsSync(pngDisk) || fs.statSync(pngDisk).size < 20000) {
+      errors.push(`Study PNG missing or too small: ${sc.png}`);
+    }
+    const csvDisk = path.join(DIST_DIR, sc.csv.replace(/^\/+/, ''));
+    if (!fs.existsSync(csvDisk)) {
+      errors.push(`Study CSV missing on disk: ${sc.csv}`);
+    } else {
+      const lines = fs.readFileSync(csvDisk, 'utf8').trim().split(/\r?\n/);
+      if (lines.length !== sc.expectedCsvRows + 1) {
+        errors.push(`Study CSV ${sc.csv} has ${lines.length - 1} data rows (expected ${sc.expectedCsvRows})`);
+      }
     }
   }
 

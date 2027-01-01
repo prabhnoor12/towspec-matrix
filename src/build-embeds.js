@@ -484,6 +484,11 @@ function buildEmbedPages({ renderLayout, writePage, totalPagesCount, distDir }) 
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: embedFaqs }
     ],
     totalPagesCount,
+    verifyBadge: '100% Client-Side • Zero Ads • Standards-Verified Widgets',
+    headerBadge: 'FREE WIDGETS',
+    activeSuiteTab: 'embed',
+    footerTitle: `${SITE_NAME} — Free Zero-Ad Embeddable Engineering Calculator Widgets`,
+    footerDesc: 'Lightweight, client-side responsive HTML iframe calculators for RV dealerships, concrete contractors, electricians, solar installers, lumber yards, and tire shops.',
     mainContent: `
       <article id="hero-panel" class="panel isolated-widget">
         <span class="brand-badge">FREE FOR DEALERS, CONTRACTORS &amp; BLOGGERS • ZERO ADS</span>
