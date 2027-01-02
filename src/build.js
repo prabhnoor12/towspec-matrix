@@ -13,7 +13,7 @@ const { buildEmbedPages } = require('./build-embeds');
 
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
-const BUILD_DATE = '2027-01-01';
+const BUILD_DATE = '2027-01-02';
 const BUILD_DATE_LABEL = 'Updated Jan 2027';
 const mountedTools = getMountedSubfolders();
 
@@ -175,9 +175,14 @@ function renderLayout({
   totalPagesCount = 2000,
   noindex = false,
   ogImage = `${SITE_URL}/assets/og-home.png`,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
   verifyBadge = 'SAE J2807 &amp; OEM Guide Verified',
   headerBadge = '2015–2026 SAE J2807',
+  headerMode = 'towing',
   activeSuiteTab = 'towing',
+  customSidebarHtml = null,
+  customRelatedHtml = null,
   footerTitle = null,
   footerDesc = null
 }) {
@@ -281,8 +286,8 @@ function renderLayout({
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="${ogImage}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="${ogImageWidth}">
+  <meta property="og:image:height" content="${ogImageHeight}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttr(title)}">
   <meta name="twitter:description" content="${escapeAttr(description)}">
@@ -316,7 +321,21 @@ function renderLayout({
         <span class="brand-badge">${headerBadge}</span>
       </a>
       <div class="header-tools">
-        <search class="quick-search-box" aria-label="Quick Jump to Any Vehicle">
+        ${
+          headerMode === 'research'
+            ? `<nav class="site-nav" aria-label="Research &amp; Tools Navigation">
+          <a href="/studies/">All Studies</a>
+          <a href="/studies/half-ton-payload-gap/">Payload Study</a>
+          <a href="/studies/50-state-tankless-winter-trap/">Tankless Study</a>
+          <a href="/studies/power-station-surge-survival/">Surge Study</a>
+          <a href="/tankless/">Tankless Sizer</a>
+          <a href="/wattsurge/">WattSurge</a>
+          <a href="/wiresize/">WireSize</a>
+          <a href="/embed/">Free Embeds</a>
+          <a href="/contact/">Press Desk</a>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
+        </nav>`
+            : `<search class="quick-search-box" aria-label="Quick Jump to Any Vehicle">
           <label for="global-vehicle-jump" class="visually-hidden">Quick jump to truck or SUV</label>
           <input type="search" id="global-vehicle-jump" list="global-vehicle-datalist" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="⚡ Quick Jump: Type truck/SUV...">
           <datalist id="global-vehicle-datalist"></datalist>
@@ -336,7 +355,8 @@ function renderLayout({
           <a href="/tools/tow-checklist/">Tow Checklist</a>
           <button type="button" id="btn-open-garage" class="garage-btn" aria-label="Open My Garage shortlist">📌 My Garage (<span id="garage-count">0</span>)</button>
           <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch color scheme">☾ Dark</button>
-        </nav>
+        </nav>`
+        }
       </div>
     </div>
   </header>
@@ -350,17 +370,22 @@ function renderLayout({
   <div class="layout-shell">
     <main id="main-content">
       ${renderedMain}
-      <section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
+      ${
+        customRelatedHtml ||
+        `<section class="sister-widget deferred-section" aria-label="TownMatrix Engineering Calculator Suite">
         <h3 style="margin:0;font-size:0.95rem;">🔗 Complete Your RV, Garage, Home &amp; Off-Grid Engineering Setup</h3>
         <div class="sister-grid">
           ${sisterCardsHtml}
         </div>
-      </section>
+      </section>`
+      }
     </main>
 
     <aside class="ad-rail-sticky" aria-label="Directory Navigation">
       ${renderAdUnit('skyscraper', 'sidebar-skyscraper')}
-      <div class="panel" style="margin:0;">
+      ${
+        customSidebarHtml ||
+        `<div class="panel" style="margin:0;">
         <h3 style="margin-block-start:0;">Browse by Model Year</h3>
         <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-block-end:0.85rem;">
           ${[2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015]
@@ -384,7 +409,8 @@ function renderLayout({
                </ul>`
             : ''
         }
-      </div>
+      </div>`
+      }
     </aside>
   </div>
 

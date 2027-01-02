@@ -5,7 +5,7 @@ const SCRATCH_ROOT = path.resolve(__dirname, '..', '..');
 const SITE_URL = 'https://townmatrix.com';
 const SITE_NAME = 'TownMatrix';
 const PRESS_EMAIL = 'press@townmatrix.com';
-const BUILD_DATE = '2027-01-01';
+const BUILD_DATE = '2027-01-02';
 const fmt = new Intl.NumberFormat('en-US');
 
 const RESEARCH_FOOTER_TITLE = `${SITE_NAME} Research — Open Engineering Studies &amp; Reproducible Benchmark Datasets (CC BY 4.0)`;
@@ -389,16 +389,45 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
     })}
   `;
 
+  const s1SidebarHtml = `
+    <div class="panel" style="margin:0;">
+      <h3 style="margin-block-start:0;">Open Data &amp; Press Kit</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="${s1ChartRel}" download="townmatrix-2026-half-ton-payload-gap-chart.png">📥 Download 1600×920 Chart (PNG)</a></li>
+        <li><a href="${s1CsvRel}" download="townmatrix-2026-truck-suv-payload-gap.csv">📊 Download 59-Vehicle Dataset (CSV)</a></li>
+        <li><a href="mailto:${PRESS_EMAIL}">✉️ Press Desk: ${PRESS_EMAIL}</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">Interactive Towing Calculators</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/">🚛 521-Vehicle Payload Matcher</a></li>
+        <li><a href="/tools/cat-scale-calculator/">⚖️ CAT Scale Ticket Calculator</a></li>
+        <li><a href="/tools/altitude-mountain-towing/">🏔️ Mountain Grade Derating</a></li>
+        <li><a href="/tools/tow-checklist/">✅ 12-Point Pre-Trip Hitch Checklist</a></li>
+        <li><a href="/tires/">🛞 Oversized Tire Gear-Loss Sizer</a></li>
+        <li><a href="/embed/#widget-towing-payload">&lt;/&gt; Free Towing Embed Widget</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">More Research Studies</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/studies/50-state-tankless-winter-trap/">🚿 50-State Tankless Winter Trap (2027)</a></li>
+        <li><a href="/studies/power-station-surge-survival/">🔋 80-Unit Power Station Surge Audit</a></li>
+        <li><a href="/studies/">📊 All Open-Data Studies →</a></li>
+      </ul>
+    </div>`;
+
   writePage(
     'studies/half-ton-payload-gap',
     renderLayout({
       title: `${study1Title} — ${SITE_NAME} Research`,
       description: `Original 2026 SAE J2807 audit of ${fleet2026.length} trucks & SUVs: ${Math.round((cappedHalfTons.length / Math.max(1, halfTons.length)) * 100)}% of half-tons run out of payload an average of ${fmt.format(avgHalfTonGap)} lbs before brochure Max Tow. Download PNG chart & full CSV dataset.`,
       canonicalPath: 'studies/half-ton-payload-gap',
-      ogImage: ogImg,
+      ogImage: `${SITE_URL}${s1ChartRel}`,
+      ogImageWidth: 1600,
+      ogImageHeight: 920,
       verifyBadge: 'SAE J2807 &amp; 2026 OEM Towing Guides Verified',
       headerBadge: 'RESEARCH &amp; OPEN DATA',
+      headerMode: 'research',
       activeSuiteTab: 'studies',
+      customSidebarHtml: s1SidebarHtml,
       footerTitle: RESEARCH_FOOTER_TITLE,
       footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
@@ -445,12 +474,24 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
   // ==========================================================================
   // STUDY 2 DATA COMPUTATION: 50-STATE WINTER TANKLESS WATER HEATER TRAP
   // ==========================================================================
-  const statesSorted = [...states].sort((a, b) => a.winterF - b.winterF || a.name.localeCompare(b.name));
+  const statesSorted = [...states]
+    .map((s) => ({
+      ...s,
+      elecViable:
+        s.elec36Gpm < 4.0 && /viable/i.test(s.elecViable)
+          ? `Borderline (${Number(s.elec36Gpm).toFixed(2)} GPM — Just Under 4.0 GPM)`
+          : s.elecViable
+    }))
+    .sort((a, b) => a.winterF - b.winterF || a.name.localeCompare(b.name));
   const coldestState = statesSorted[0];
   const warmestState = statesSorted[statesSorted.length - 1];
   const sub2ShowerElec36 = statesSorted.filter((s) => s.elec36Gpm < 4.0);
   const sub2ShowerElec27 = statesSorted.filter((s) => s.elec27Gpm < 4.0);
   const severeColdStates = statesSorted.filter((s) => s.winterF <= 45);
+  const cold19MinElec = Number(severeColdStates[0].elec36Gpm).toFixed(2);
+  const cold19MaxElec = Number(severeColdStates[severeColdStates.length - 1].elec36Gpm).toFixed(2);
+  const cold19MinGas = Number(severeColdStates[0].gas199CondGpm).toFixed(2);
+  const cold19MaxGas = Number(severeColdStates[severeColdStates.length - 1].gas199CondGpm).toFixed(2);
   const flowLossPct = Math.round(((warmestState.elec36Gpm - coldestState.elec36Gpm) / warmestState.elec36Gpm) * 100);
   const gasFlowLossPct = Math.round(((warmestState.gas199CondGpm - coldestState.gas199CondGpm) / warmestState.gas199CondGpm) * 100);
 
@@ -554,12 +595,12 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
   ];
 
   const study2Url = `${SITE_URL}/studies/50-state-tankless-winter-trap/`;
-  const study2Title = `50-State Tankless Water Heater Winter Trap: ${sub2ShowerElec36.length} States Fail the 2-Shower Electric Test`;
-  const study2ChartAlt = `50-State Tankless Winter Trap chart comparing 199k BTU gas vs. 36kW 160A electric tankless January GPM across the coldest 8 and warmest 4 US states — TownMatrix Research`;
+  const study2Title = `50-State Tankless Water Heater Winter Trap (2027 Edition): ${sub2ShowerElec36.length} States Fail the 2-Shower Electric Test`;
+  const study2ChartAlt = `50-State Tankless Winter Trap (2027 Edition) chart comparing 199k BTU gas vs. 36kW 160A electric tankless January GPM across the coldest 8 and warmest 4 US states — TownMatrix Research`;
   const study2Main = `
     <article id="hero-panel" class="panel isolated-widget">
-      <span class="brand-badge">TOWNMATRIX ORIGINAL RESEARCH • 50-STATE WINTER ΔT &amp; NEC PANEL AUDIT</span>
-      <h1>The 50-State Winter Groundwater Trap: Why Electric Tankless Water Heaters Lose Up to ${flowLossPct}% of Their Flow in January</h1>
+      <span class="brand-badge">TOWNMATRIX ORIGINAL RESEARCH • 2027 EDITION • 50-STATE WINTER ΔT &amp; NEC 2023 AUDIT</span>
+      <h1>The 50-State Winter Groundwater Trap (2027 Edition): Why Electric Tankless Water Heaters Lose Up to ${flowLossPct}% of Their Flow in January</h1>
       <p class="subtitle">Homeowners routinely buy tankless water heaters based on brochure "Max GPM" numbers tested at warm 65°F–70°F lab water. Using USGS winter municipal groundwater temperatures across <strong>all 50 US states</strong>, we calculated the true January GPM output of 199,000 BTU condensing gas vs. 27kW (120A) and 36kW (160A) electric tankless units at a 120°F shower setpoint.</p>
 
       ${renderHeroPressStrip({
@@ -595,15 +636,58 @@ Unusable Payload Gap (lbs)        = Max Tow Rating - Real-World Max Camper</pre>
         csvRowLabel: 'All 50 States',
         chartAlt: study2ChartAlt,
         studyUrl: study2Url,
-        studyShortTitle: '50-State Tankless Winter Trap Study'
+        studyShortTitle: '50-State Tankless Winter Trap Study (2027 Edition)'
       })}
+    </section>
+
+    <section class="panel" aria-label="2027 Dollar-Cost and What To Buy Instead">
+      <span class="brand-badge">2027 HOMEOWNER BUYING GUIDE • DOLLAR-COST COMPARISON</span>
+      <h2>What To Buy Instead: 2027 Dollar-Cost &amp; Cold-State Performance Breakdown</h2>
+      <p style="font-size:0.88rem;">Before spending thousands installing a whole-home electric tankless in a cold or moderate state, compare the true electrical upgrade cost and January shower flow across the <strong>${severeColdStates.length} coldest US states (≤ 45°F inlet water)</strong>:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Water Heater Option</th>
+              <th scope="col">Electrical / Utility Need</th>
+              <th scope="col">Hidden Panel Upgrade Cost</th>
+              <th scope="col">Coldest ${severeColdStates.length} States Flow (≤ 45°F)</th>
+              <th scope="col">2027 Homeowner Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>36kW Electric Tankless</strong></th>
+              <td><code>4× 40A = 160A</code> breakers (8 panel spaces; 150A draw)</td>
+              <td style="color:var(--danger-text, #dc2626);font-weight:700;">$3,500–$7,500 (200A → 400A service upgrade)</td>
+              <td style="color:var(--danger-text, #dc2626);font-weight:700;">${cold19MinElec}–${cold19MaxElec} GPM (Fails 2 showers)</td>
+              <td>Avoid in cold states — highest electrical cost paired with the lowest winter flow.</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>199k BTU Condensing Gas Tankless</strong></th>
+              <td>Standard <strong>15A / 120V</strong> wall outlet + 3/4" gas line</td>
+              <td style="color:var(--safe-text, #15803d);font-weight:700;">$0 electrical panel upgrade</td>
+              <td style="color:var(--safe-text, #15803d);font-weight:700;">${cold19MinGas}–${cold19MaxGas} GPM (2+ showers cleanly)</td>
+              <td>Best endless-hot-water choice wherever natural gas or propane is available.</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>65–80 Gal Hybrid Heat-Pump Tank</strong></th>
+              <td>Reuses existing <strong>30A / 240V</strong> electric tank circuit (10 AWG)</td>
+              <td style="color:var(--safe-text, #15803d);font-weight:700;">$0 panel upgrade (fits 100A–200A homes)</td>
+              <td style="color:var(--safe-text, #15803d);font-weight:700;">Unaffected by instant winter GPM collapse</td>
+              <td>Best all-electric choice — pre-heats 65–80 gal (add 140°F/120°F mixing valve) at ~70% lower kWh.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="panel deferred-section">
       <h2>The Physics &amp; 200-Amp Electrical Panel Reality</h2>
-      <pre style="background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.75rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.8rem;">Gas Tankless Real GPM      = (Input BTU/hr × UEF Efficiency) ÷ (500 × ΔT °F)
-Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F)
+      <pre style="background:var(--surface-alt);border:1px solid var(--border-strong);padding:0.75rem;overflow-x:auto;font-family:var(--font-mono);font-size:0.8rem;">Gas Tankless Real GPM      = (Input BTU/hr × 0.96 UEF) ÷ (500 × ΔT °F)
+Electric Tankless Real GPM = (kW × 6.83) ÷ ΔT °F   [3,412.14 BTU/kWh ÷ 500 ≈ 6.83 at ~100% immersion thermal efficiency]
 36kW Electric Breaker Draw = 36,000W ÷ 240V = 150.0 Amps Continuous (4× 40A Double-Pole Breakers = 160A!)</pre>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.35rem;">Verification note: Resistive immersion heating elements submerged directly in water transfer ~99.5%–100% of electrical energy into thermal rise; using the standard plumbing conversion constant <code>6.83</code> matches every 27kW and 36kW row in the 50-state table and CSV below to the exact second decimal place (e.g., Alaska <code>ΔT = 83°F</code>: <code>36 × 6.83 ÷ 83 = 2.96 GPM</code>).</p>
       <ul>
         <li><strong>The $5,000 Hidden Electrical Panel Trap:</strong> A 36kW electric tankless requires <strong>four dedicated 40A double-pole breakers (8 panel spaces)</strong> fed by four separate 8 AWG copper circuits. Homes with a 100A or 150A main service cannot run it at all, and most 200A homes with central A/C or an EV charger require a 320A–400A utility upgrade. Verify feeder wire gauges on <a href="/wiresize/">WireSizeMatrix →</a>.</li>
         <li><strong>Why 199k BTU Condensing Gas Wins Every Cold State:</strong> A single 199,000 BTU condensing gas tankless (0.96 UEF) delivers <strong>191,040 BTU/hr</strong> into the water—equal to a staggering <strong>56 kW</strong> of electric resistance heat (which would require a 233-amp electric circuit!) while plugging into a normal 15A 120V wall outlet.</li>
@@ -660,16 +744,68 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
     })}
   `;
 
+  const s2SidebarHtml = `
+    <div class="panel" style="margin:0;">
+      <h3 style="margin-block-start:0;">Open Data &amp; Press Kit</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="${s2ChartRel}" download="townmatrix-50-state-tankless-winter-trap-chart.png">📥 Download 1600×920 Chart (PNG)</a></li>
+        <li><a href="${s2CsvRel}" download="townmatrix-50-state-tankless-winter-gpm.csv">📊 Download 50-State Dataset (CSV)</a></li>
+        <li><a href="mailto:${PRESS_EMAIL}">✉️ Press Desk: ${PRESS_EMAIL}</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">Plumbing &amp; Electrical Tools</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/tankless/">🚿 Tankless GPM &amp; 200A Panel Sizer</a></li>
+        <li><a href="/wiresize/">⚡ WireSize NEC 40A/160A Feeder Sizer</a></li>
+        <li><a href="/minisplit/">❄️ MiniSplitBTU Heat-Pump Sizer</a></li>
+        <li><a href="/embed/#widget-wire-size">&lt;/&gt; Free NEC Wire Size Embed Widget</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">State Tankless Sizing Guides</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.8rem;display:grid;gap:0.3rem;">
+        <li><a href="/tankless/states/alaska-tankless-water-heater-sizing/">Alaska (37°F • 2.96 GPM)</a></li>
+        <li><a href="/tankless/states/minnesota-tankless-water-heater-sizing/">Minnesota (40°F • 3.07 GPM)</a></li>
+        <li><a href="/tankless/states/michigan-tankless-water-heater-sizing/">Michigan (42°F • 3.15 GPM)</a></li>
+        <li><a href="/tankless/states/new-york-tankless-water-heater-sizing/">New York (44°F • 3.24 GPM)</a></li>
+        <li><a href="/tankless/states/pennsylvania-tankless-water-heater-sizing/">Pennsylvania (47°F • 3.37 GPM)</a></li>
+        <li><a href="/tankless/states/california-tankless-water-heater-sizing/">California (58°F • 3.97 GPM)</a></li>
+        <li><a href="/tankless/states/texas-tankless-water-heater-sizing/">Texas (62°F • 4.24 GPM)</a></li>
+        <li><a href="/tankless/states/florida-tankless-water-heater-sizing/">Florida (72°F • 5.12 GPM)</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">More Research Studies</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/studies/power-station-surge-survival/">🔋 80-Unit Power Station Surge Audit</a></li>
+        <li><a href="/studies/half-ton-payload-gap/">🚛 2026 Half-Ton Payload Gap Study</a></li>
+        <li><a href="/studies/">📊 All Open-Data Studies →</a></li>
+      </ul>
+    </div>`;
+
+  const s2RelatedHtml = `
+    <section class="sister-widget deferred-section" aria-label="Related Plumbing, Electrical and Home HVAC Calculators">
+      <h3 style="margin:0;font-size:0.95rem;">🔗 Size Your Home Plumbing, Electrical Panel &amp; HVAC Setup</h3>
+      <div class="sister-grid">
+        <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Size condensing gas vs. electric tankless GPM &amp; 200A panel load for all 50 states →</a>
+        <a class="sister-card" href="/wiresize/"><strong>⚡ WireSizeMatrix</strong>Check NEC 2023 copper/aluminum AWG gauges for 40A tankless circuits &amp; 200A feeders →</a>
+        <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Calculate ACCA Manual J heat-pump BTU &amp; tonnage for garages and home zones →</a>
+        <a class="sister-card" href="/wattsurge/"><strong>🔋 WattSurgeMatrix</strong>Test whether backup batteries &amp; generators survive sump pump and well pump surges →</a>
+        <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Verify NEC 690.7 cold-weather Voc spikes and off-grid LiFePO4 battery autonomy →</a>
+        <a class="sister-card" href="/studies/"><strong>📊 All Research Studies</strong>Browse all TownMatrix CC BY 4.0 datasets, PNG charts &amp; raw CSV downloads →</a>
+      </div>
+    </section>`;
+
   writePage(
     'studies/50-state-tankless-winter-trap',
     renderLayout({
       title: `${study2Title} — ${SITE_NAME} Research`,
-      description: `All 50 US states ranked by January groundwater temperature (${coldestState.winterF}°F to ${warmestState.winterF}°F): ${sub2ShowerElec36.length} of 50 states drop a 36kW (160A) electric tankless below 4.0 GPM in winter. Download PNG chart & full 50-state CSV.`,
+      description: `2027 Edition: All 50 US states ranked by January groundwater temperature (${coldestState.winterF}°F to ${warmestState.winterF}°F). ${sub2ShowerElec36.length} of 50 states drop a 36kW (160A) electric tankless below 4.0 GPM in winter. Download PNG chart & full 50-state CSV.`,
       canonicalPath: 'studies/50-state-tankless-winter-trap',
-      ogImage: ogImg,
-      verifyBadge: 'USGS Winter Groundwater, DOE UEF &amp; NEC 2023 Verified',
+      ogImage: `${SITE_URL}${s2ChartRel}`,
+      ogImageWidth: 1600,
+      ogImageHeight: 920,
+      verifyBadge: 'USGS Groundwater &amp; NEC 2023 Verified',
       headerBadge: 'RESEARCH &amp; OPEN DATA',
+      headerMode: 'research',
       activeSuiteTab: 'studies',
+      customSidebarHtml: s2SidebarHtml,
+      customRelatedHtml: s2RelatedHtml,
       footerTitle: RESEARCH_FOOTER_TITLE,
       footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
@@ -971,16 +1107,59 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
     })}
   `;
 
+  const s3SidebarHtml = `
+    <div class="panel" style="margin:0;">
+      <h3 style="margin-block-start:0;">Open Data &amp; Press Kit</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="${s3ChartRel}" download="townmatrix-80-unit-power-station-surge-chart.png">📥 Download 1600×920 Chart (PNG)</a></li>
+        <li><a href="${s3CsvRel}" download="townmatrix-80-unit-power-station-surge-audit.csv">📊 Download 80-Unit Dataset (CSV)</a></li>
+        <li><a href="mailto:${PRESS_EMAIL}">✉️ Press Desk: ${PRESS_EMAIL}</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">Backup Power &amp; Solar Tools</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/wattsurge/">🔋 80-Unit WattSurge Motor Matrix</a></li>
+        <li><a href="/wattsurge/tools/24-hour-blackout-simulator/">⏱️ 24-Hour Blackout Simulator</a></li>
+        <li><a href="/wattsurge/tools/generator-fuel-calculator/">⛽ Storm Generator Fuel Estimator</a></li>
+        <li><a href="/solar/">☀️ SolarArray Cold-Voc Sizer</a></li>
+        <li><a href="/wiresize/">⚡ NEC Transfer-Switch Wire Gauge</a></li>
+        <li><a href="/embed/#widget-power-surge">&lt;/&gt; Free Power Surge Embed Widget</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">More Research Studies</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/studies/50-state-tankless-winter-trap/">🚿 50-State Tankless Winter Trap (2027)</a></li>
+        <li><a href="/studies/half-ton-payload-gap/">🚛 2026 Half-Ton Payload Gap Study</a></li>
+        <li><a href="/studies/">📊 All Open-Data Studies →</a></li>
+      </ul>
+    </div>`;
+
+  const s3RelatedHtml = `
+    <section class="sister-widget deferred-section" aria-label="Related Backup Power, Solar and Electrical Calculators">
+      <h3 style="margin:0;font-size:0.95rem;">🔗 Size Your Home Blackout, Off-Grid Solar &amp; Electrical Backup</h3>
+      <div class="sister-grid">
+        <a class="sister-card" href="/wattsurge/"><strong>🔋 WattSurgeMatrix</strong>Test 80 portable power stations &amp; generators against fridge, sump pump &amp; RV AC surge →</a>
+        <a class="sister-card" href="/solar/"><strong>☀️ SolarArrayMatrix</strong>Verify NEC 690.7 cold-weather solar Voc spikes, stringing &amp; LiFePO4 battery sizing →</a>
+        <a class="sister-card" href="/wiresize/"><strong>⚡ WireSizeMatrix</strong>Size 30A/50A generator inlet feeders, transfer-switch wiring &amp; 3% voltage drop →</a>
+        <a class="sister-card" href="/tankless/"><strong>🚿 TanklessGPMMatrix</strong>Check 50-state winter groundwater ΔT &amp; 200A electric tankless panel overload →</a>
+        <a class="sister-card" href="/minisplit/"><strong>❄️ MiniSplitBTUMatrix</strong>Calculate ACCA Manual J heat-pump BTU loads for off-grid cabins and workshops →</a>
+        <a class="sister-card" href="/studies/"><strong>📊 All Research Studies</strong>Browse all TownMatrix CC BY 4.0 datasets, PNG charts &amp; raw CSV downloads →</a>
+      </div>
+    </section>`;
+
   writePage(
     'studies/power-station-surge-survival',
     renderLayout({
       title: `${study3Title} — ${SITE_NAME} Research`,
       description: `80-unit motor surge benchmark: ${battFailSumpPct}% of portable power stations fail a 1/2 HP sump pump (2,150W surge) and ${battFailRvNoSoftPct}% fail a 13,500 BTU RV AC without soft-start. Download PNG chart & full 80-unit CSV.`,
       canonicalPath: 'studies/power-station-surge-survival',
-      ogImage: ogImg,
+      ogImage: `${SITE_URL}${s3ChartRel}`,
+      ogImageWidth: 1600,
+      ogImageHeight: 920,
       verifyBadge: '80-Unit OEM Pure-Sine &amp; LRA Motor Physics Verified',
       headerBadge: 'RESEARCH &amp; OPEN DATA',
+      headerMode: 'research',
       activeSuiteTab: 'studies',
+      customSidebarHtml: s3SidebarHtml,
+      customRelatedHtml: s3RelatedHtml,
       footerTitle: RESEARCH_FOOTER_TITLE,
       footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [
@@ -1079,16 +1258,38 @@ Electric Tankless Real GPM = (kW × 3,412 × 0.99 Efficiency) ÷ (500 × ΔT °F
     </section>
   `;
 
+  const hubSidebarHtml = `
+    <div class="panel" style="margin:0;">
+      <h3 style="margin-block-start:0;">Press &amp; Data Desk</h3>
+      <p style="font-size:0.82rem;margin:0 0 0.75rem;">Free to cite, embed, or download under <strong>CC BY 4.0</strong>. Custom data cuts &amp; media inquiries: <a href="mailto:${PRESS_EMAIL}"><strong>${PRESS_EMAIL}</strong></a></p>
+      <h3 style="margin-block-start:0;">Direct CSV Downloads</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.8rem;display:grid;gap:0.35rem;">
+        <li><a href="${s1CsvRel}" download="townmatrix-2026-truck-suv-payload-gap.csv">📊 2026 Truck Payload CSV (59 rows)</a></li>
+        <li><a href="${s2CsvRel}" download="townmatrix-50-state-tankless-winter-gpm.csv">📊 50-State Tankless CSV (50 rows)</a></li>
+        <li><a href="${s3CsvRel}" download="townmatrix-80-unit-power-station-surge-audit.csv">📊 80-Unit Power Surge CSV (80 rows)</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">Flagship Calculators</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/">🚛 Towing &amp; Payload Matrix</a></li>
+        <li><a href="/tankless/">🚿 TanklessGPMMatrix</a></li>
+        <li><a href="/wattsurge/">🔋 WattSurgeMatrix</a></li>
+        <li><a href="/wiresize/">⚡ WireSizeMatrix</a></li>
+        <li><a href="/embed/">&lt;/&gt; 7 Free Embed Widgets</a></li>
+      </ul>
+    </div>`;
+
   writePage(
     'studies',
     renderLayout({
-      title: `TownMatrix Engineering Research & Data Studies (2026–2027 Open Datasets)`,
-      description: `Original engineering studies with downloadable PNG charts & raw CSV datasets: 59-vehicle Truck Payload Gap Audit, 50-State Tankless Winter Trap, and 80-Unit Power Station Surge Benchmark (CC BY 4.0).`,
+      title: `TownMatrix Engineering Research & Data Studies (2027 Open Datasets)`,
+      description: `Original engineering studies with downloadable PNG charts & raw CSV datasets: 59-vehicle Truck Payload Gap Audit, 50-State Tankless Winter Trap (2027 Edition), and 80-Unit Power Station Surge Benchmark (CC BY 4.0).`,
       canonicalPath: 'studies',
       ogImage: ogImg,
       verifyBadge: 'SAE J2807, USGS Thermal, DOE UEF &amp; LRA Physics Verified',
       headerBadge: 'RESEARCH &amp; OPEN DATA',
+      headerMode: 'research',
       activeSuiteTab: 'studies',
+      customSidebarHtml: hubSidebarHtml,
       footerTitle: RESEARCH_FOOTER_TITLE,
       footerDesc: RESEARCH_FOOTER_DESC,
       breadcrumbs: [

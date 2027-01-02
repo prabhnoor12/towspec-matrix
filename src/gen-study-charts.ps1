@@ -202,7 +202,7 @@ $warm4 = $statesSorted | Select-Object -Last 4
 $c2 = New-Canvas $W $H "#22c55e"
 $g = $c2.g
 Draw-HeaderAndFooter $g $W $H "#22c55e" `
-  "TOWNMATRIX RESEARCH  $BUL  50-STATE WINTER GROUNDWATER & NEC 2023 AUDIT" `
+  "TOWNMATRIX RESEARCH  $BUL  2027 EDITION  $BUL  50-STATE WINTER GROUNDWATER & NEC 2023 AUDIT" `
   "50-State Tankless Winter Trap: 199k BTU Gas vs. 36kW (160A) Electric GPM" `
   "January groundwater at 120$($DEG)F setpoint $EMD $fail36Count of 50 US states drop even a 160A 36kW electric tankless below 4.0 GPM (2 showers)" `
   "townmatrix.com/studies/50-state-tankless-winter-trap/"

@@ -114,7 +114,9 @@ function runAudit() {
     const isRawEmbedWidget = urlPath.startsWith('/embed/') && urlPath !== '/embed/';
     if (!is404 && !isRawEmbedWidget) {
       const ogM = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
-      if (!ogM || !ogM[1].startsWith(`${SITE_URL}/assets/og-`) || !resolveDiskTarget(ogM[1].slice(SITE_URL.length))) {
+      const validOgPrefix =
+        ogM && (ogM[1].startsWith(`${SITE_URL}/assets/og-`) || ogM[1].startsWith(`${SITE_URL}/studies/assets/chart-`));
+      if (!validOgPrefix || !resolveDiskTarget(ogM[1].slice(SITE_URL.length))) {
         missingOgImages++;
         if (missingOgImages <= 5) errors.push(`Missing or broken og:image on ${urlPath}: ${ogM ? ogM[1] : 'NONE'}`);
       }
@@ -362,14 +364,16 @@ function runAudit() {
       path: '/studies/half-ton-payload-gap/',
       mustStamp: 'SAE J2807',
       forbidStamp: null,
+      forbidBody: null,
       png: '/studies/assets/chart-2026-half-ton-payload-gap.png',
       csv: '/studies/data/2026-truck-suv-payload-gap.csv',
       expectedCsvRows: 59
     },
     {
       path: '/studies/50-state-tankless-winter-trap/',
-      mustStamp: 'USGS Winter Groundwater',
+      mustStamp: 'USGS Groundwater &amp; NEC 2023 Verified',
       forbidStamp: 'SAE J2807',
+      forbidBody: ['Browse by Model Year', 'Popular Trailer Weight Classes', '0.99 Efficiency'],
       png: '/studies/assets/chart-50-state-tankless-winter-trap.png',
       csv: '/studies/data/50-state-tankless-winter-gpm.csv',
       expectedCsvRows: 50
@@ -378,6 +382,7 @@ function runAudit() {
       path: '/studies/power-station-surge-survival/',
       mustStamp: 'LRA Motor Physics',
       forbidStamp: 'SAE J2807',
+      forbidBody: ['Browse by Model Year', 'Popular Trailer Weight Classes'],
       png: '/studies/assets/chart-80-unit-power-station-surge.png',
       csv: '/studies/data/80-unit-power-station-surge-audit.csv',
       expectedCsvRows: 80
@@ -397,6 +402,14 @@ function runAudit() {
       if (!stampM[1].includes(sc.mustStamp)) errors.push(`Study ${sc.path} stamp missing "${sc.mustStamp}"`);
       if (sc.forbidStamp && stampM[1].includes(sc.forbidStamp)) errors.push(`Study ${sc.path} stamp leaks forbidden "${sc.forbidStamp}"`);
     }
+    if (sc.forbidBody) {
+      for (const badTxt of sc.forbidBody) {
+        if (sh.includes(badTxt)) errors.push(`Study ${sc.path} contains forbidden bleed/mismatch text: "${badTxt}"`);
+      }
+    }
+    if (!sh.includes(`<meta property="og:image" content="${SITE_URL}${sc.png}">`)) {
+      errors.push(`Study ${sc.path} og:image should point to its dedicated chart ${sc.png}`);
+    }
     if (!sh.includes('mailto:press@townmatrix.com')) {
       errors.push(`Study ${sc.path} missing visible clickable press@townmatrix.com email`);
     }
@@ -414,9 +427,17 @@ function runAudit() {
     if (!fs.existsSync(csvDisk)) {
       errors.push(`Study CSV missing on disk: ${sc.csv}`);
     } else {
-      const lines = fs.readFileSync(csvDisk, 'utf8').trim().split(/\r?\n/);
+      const csvRaw = fs.readFileSync(csvDisk, 'utf8').trim();
+      const lines = csvRaw.split(/\r?\n/);
       if (lines.length !== sc.expectedCsvRows + 1) {
         errors.push(`Study CSV ${sc.csv} has ${lines.length - 1} data rows (expected ${sc.expectedCsvRows})`);
+      }
+      if (sc.path === '/studies/50-state-tankless-winter-trap/') {
+        for (const ln of lines.slice(1)) {
+          if (ln.includes(',FAIL,') && /Viable/i.test(ln)) {
+            errors.push(`Study 2 CSV verdict contradiction (FAIL + Viable): ${ln.slice(0, 100)}`);
+          }
+        }
       }
     }
   }
