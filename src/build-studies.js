@@ -104,7 +104,7 @@ function renderCiteBox({ studyTitle, studyUrl, chartRelPath, chartDownloadName, 
         </div>
       </div>
       <div class="press-desk-box">
-        <strong>Press &amp; Journalist Inquiries:</strong> Need a custom brand, state, or equipment slice from our raw dataset, methodology verification, or founder commentary for an article or video? Email <strong>Prabhnoor</strong> at the TownMatrix Editorial &amp; Data Desk: <a href="mailto:${PRESS_EMAIL}"><strong>${PRESS_EMAIL}</strong></a> (typical response within 24 hours).
+        <strong>Press &amp; Journalist Inquiries:</strong> Need a custom brand, state, or equipment slice from our raw dataset, methodology verification, or founder commentary for an article or video? Email founder <strong>Prabhnoor Singh</strong> directly at <a href="mailto:prabhnoorsingh@townmatrix.com"><strong>prabhnoorsingh@townmatrix.com</strong></a> (or <a href="mailto:${PRESS_EMAIL}">${PRESS_EMAIL}</a> — typical response within 24 hours).
       </div>
     </section>`;
 }

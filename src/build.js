@@ -2285,9 +2285,14 @@ function buildHomepage(comparisonPairs, sitemapUrls, totalPagesCount, studyHighl
         logo: `${SITE_URL}/assets/og-home.png`,
         founder: {
           '@type': 'Person',
-          name: 'Prabhnoor',
-          url: 'https://github.com/prabhnoor12'
+          name: 'Prabhnoor Singh',
+          alternateName: 'prabhnoor12',
+          jobTitle: 'Founder & Lead Developer',
+          email: 'mailto:prabhnoorsingh@townmatrix.com',
+          url: 'https://github.com/prabhnoor12',
+          sameAs: ['https://github.com/prabhnoor12']
         },
+        email: 'mailto:prabhnoorsingh@townmatrix.com',
         sameAs: [
           'https://github.com/prabhnoor12/towspec-matrix',
           'https://github.com/prabhnoor12'
@@ -2501,12 +2506,45 @@ Sitemap: ${SITE_URL}/sitemap.xml
 }
 
 function buildCompliancePages(sitemapUrls, totalPagesCount) {
-  // 1. About & SAE J2807 Methodology Page (E-E-A-T Trust Signal)
+  const fleet2026Count = vehicles.filter((v) => v.year === 2026).length;
+  const aboutSidebarHtml = `
+    <div class="panel" style="margin:0;">
+      <h3 style="margin-block-start:0;">Founder &amp; Maintainer</h3>
+      <p style="font-size:0.84rem;margin:0 0 0.65rem;"><strong>Prabhnoor Singh</strong><br><span style="color:var(--text-muted);">Founder &amp; Lead Developer</span></p>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="mailto:prabhnoorsingh@townmatrix.com">✉️ prabhnoorsingh@townmatrix.com</a></li>
+        <li><a href="https://github.com/prabhnoor12" rel="noopener" target="_blank">💻 GitHub: @prabhnoor12 ↗</a></li>
+        <li><a href="https://github.com/prabhnoor12/towspec-matrix" rel="noopener" target="_blank">📦 Open Source Repo ↗</a></li>
+        <li><a href="/contact/">📬 Press &amp; Data Desk →</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">Open-Data Research (CC BY 4.0)</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0 0 1rem;font-size:0.82rem;display:grid;gap:0.35rem;">
+        <li><a href="/studies/half-ton-payload-gap/">🚛 2026 Payload Gap Study</a></li>
+        <li><a href="/studies/50-state-tankless-winter-trap/">🚿 50-State Tankless Trap (2027)</a></li>
+        <li><a href="/studies/power-station-surge-survival/">🔋 80-Unit Power Surge Audit</a></li>
+        <li><a href="/embed/">&lt;/&gt; 7 Free Embed Widgets</a></li>
+      </ul>
+      <h3 style="margin-block-start:0;">All 10 Engineering Suites</h3>
+      <ul style="padding-inline-start:1.1rem;margin:0;font-size:0.8rem;display:grid;gap:0.28rem;">
+        <li><a href="/">🚛 Towing &amp; Payload (${vehicles.length} Trims)</a></li>
+        <li><a href="/wattsurge/">🔋 WattSurgeMatrix</a></li>
+        <li><a href="/wiresize/">⚡ WireSizeMatrix</a></li>
+        <li><a href="/tankless/">🚿 TanklessGPMMatrix</a></li>
+        <li><a href="/solar/">☀️ SolarArrayMatrix</a></li>
+        <li><a href="/slabyard/">🧱 SlabYardMatrix</a></li>
+        <li><a href="/minisplit/">❄️ MiniSplitBTUMatrix</a></li>
+        <li><a href="/deckspan/">🪵 DeckSpanMatrix</a></li>
+        <li><a href="/roofpitch/">🏠 RoofPitchMatrix</a></li>
+        <li><a href="/tires/">🛞 TireRatioMatrix</a></li>
+      </ul>
+    </div>`;
+
+  // 1. About & Engineering Methodology Page
   writePage(
     'about',
     renderLayout({
-      title: `About ${SITE_NAME} — Engineering Methodology, Standards & Founder`,
-      description: `How ${SITE_NAME} models real-world towing payload, NEC electrical wire sizing, ACI concrete yields, IRC deck spans, solar cold-Voc, tankless GPM, and motor surge physics across 10 open calculators.`,
+      title: `About ${SITE_NAME} — Founder Prabhnoor Singh, Engineering Methodology & Standards`,
+      description: `Founded by Prabhnoor Singh (github.com/prabhnoor12). How ${SITE_NAME} models real-world towing payload, NEC electrical wire sizing, ACI concrete yields, IRC deck spans, solar cold-Voc, tankless GPM, and motor surge physics across 10 open calculators.`,
       canonicalPath: 'about',
       breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Methodology & About', url: '/about/' }],
       schemaJson: {
@@ -2518,10 +2556,15 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
           '@type': 'Organization',
           name: SITE_NAME,
           url: `${SITE_URL}/`,
+          email: 'mailto:prabhnoorsingh@townmatrix.com',
           founder: {
             '@type': 'Person',
-            name: 'Prabhnoor',
-            url: 'https://github.com/prabhnoor12'
+            name: 'Prabhnoor Singh',
+            alternateName: 'prabhnoor12',
+            jobTitle: 'Founder & Lead Developer',
+            email: 'mailto:prabhnoorsingh@townmatrix.com',
+            url: 'https://github.com/prabhnoor12',
+            sameAs: ['https://github.com/prabhnoor12']
           },
           sameAs: [
             'https://github.com/prabhnoor12/towspec-matrix',
@@ -2532,19 +2575,40 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
       totalPagesCount,
       verifyBadge: '10-Suite Engineering Standards &amp; Codebook Verified',
       headerBadge: '10-SUITE ENGINEERING',
+      headerMode: 'research',
       activeSuiteTab: '',
+      customSidebarHtml: aboutSidebarHtml,
       footerTitle: `${SITE_NAME} — Independent 10-Suite Engineering Calculators &amp; Open Data Studies`,
-      footerDesc: 'Client-side, zero-paywall sizing calculators and CC BY 4.0 benchmark research compiled directly from SAE J2807, NEC 2023, ACI 318, IRC R507, ACCA Manual J, USGS, and OEM engineering tables.',
+      footerDesc: 'Founded and maintained by Prabhnoor Singh. Client-side, zero-paywall sizing calculators and CC BY 4.0 benchmark research compiled directly from SAE J2807, NEC 2023, ACI 318, IRC R507, ACCA Manual J, USGS, and OEM engineering tables.',
       mainContent: `
         <article id="hero-panel" class="panel isolated-widget">
-          <span class="brand-badge">ENGINEERING STANDARDS &amp; METHODOLOGY</span>
+          <span class="brand-badge">ENGINEERING STANDARDS, FOUNDER &amp; METHODOLOGY</span>
           <h1>About ${SITE_NAME}: Open Engineering Calculators &amp; Codebook Standards</h1>
           <p class="subtitle">Why marketing brochure specs routinely hide the real limiting bottleneck—and how ${SITE_NAME} builds transparent, client-side sizing calculators directly from published technical standards.</p>
 
-          <h2>1. Who Builds &amp; Maintains ${SITE_NAME}</h2>
-          <p><strong>${SITE_NAME}</strong> is founded, developed, and maintained by <strong>Prabhnoor</strong> (<a href="https://github.com/prabhnoor12" rel="noopener" target="_blank">github.com/prabhnoor12</a>), an independent software developer focused on reproducible, zero-paywall engineering calculators and open benchmark datasets. Every calculator on ${SITE_URL} runs 100% locally in your browser with visible formulas so homeowners, RV owners, and tradespeople can audit every intermediate number rather than trusting a black-box result.</p>
+          <h2>1. Founder &amp; Maintainer</h2>
+          <div class="press-desk-box" style="margin:0.5rem 0 0.9rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+              <div>
+                <div style="font-size:1.05rem;font-weight:800;color:var(--text);">Prabhnoor Singh</div>
+                <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-top:0.15rem;">Founder, Lead Developer &amp; Data Maintainer — ${SITE_NAME}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                <a href="mailto:prabhnoorsingh@townmatrix.com" class="garage-btn" style="text-decoration:none;font-size:0.78rem;">✉️ prabhnoorsingh@townmatrix.com</a>
+                <a href="https://github.com/prabhnoor12" rel="noopener" target="_blank" class="preset-btn" style="text-decoration:none;font-size:0.78rem;">💻 github.com/prabhnoor12 ↗</a>
+              </div>
+            </div>
+            <p style="margin:0.65rem 0 0;"><strong>${SITE_NAME}</strong> is founded, engineered, and maintained by <strong>Prabhnoor Singh</strong> (<a href="https://github.com/prabhnoor12" rel="noopener" target="_blank">github.com/prabhnoor12</a>), an independent software developer building reproducible, zero-paywall engineering calculators and open benchmark datasets. Every calculator on <strong>${SITE_URL}</strong> runs 100% locally in your browser with visible formulas—so homeowners, RV owners, journalists, and tradespeople can audit every intermediate calculation instead of trusting a black-box result.</p>
+          </div>
 
-          <h2>2. Published Technical Standards &amp; Codebook Reference Table</h2>
+          <h2>2. Editorial Principles &amp; How We Audit Numbers</h2>
+          <ul>
+            <li><strong>Zero Sponsored Bias:</strong> Rankings, calculators, and pass/fail verdicts are computed deterministically from published codebooks and OEM specification sheets—manufacturers cannot pay to alter a formula or rating.</li>
+            <li><strong>Brochure vs. Real-World Bottleneck Focus:</strong> Every suite models the hidden constraint that marketing brochures omit—such as GVWR door-jamb payload running out before Max Tow, January groundwater ΔT collapsing electric tankless GPM, NEC 690.7 freezing-morning solar Voc spikes, or 3×–5× locked-rotor motor surges tripping portable power stations.</li>
+            <li><strong>Auditable Open Code &amp; Datasets:</strong> Every research study publishes its exact formula, high-resolution chart (PNG), and full raw dataset (CSV) under <strong>CC BY 4.0</strong>, with build source hosted publicly on <a href="https://github.com/prabhnoor12/towspec-matrix" rel="noopener" target="_blank">GitHub (prabhnoor12/towspec-matrix)</a>.</li>
+          </ul>
+
+          <h2>3. Published Technical Standards &amp; Codebook Reference Table</h2>
           <div class="table-wrapper">
             <table>
               <thead><tr><th>Calculator Suite</th><th>Primary Technical Standards &amp; Reference Sources</th><th>Real-World Bottleneck Modeled</th></tr></thead>
@@ -2552,7 +2616,7 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
                 <tr><th scope="row"><a href="/">Towing &amp; Payload</a></th><td>SAE J2807, OEM Towing Guides (${vehicles.length} trims, 2015–2026)</td><td>GVWR door-jamb payload running out before brochure Max Tow</td></tr>
                 <tr><th scope="row"><a href="/wattsurge/">WattSurge</a></th><td>Locked-Rotor Amperage (LRA) motor physics, 85% AC inverter efficiency</td><td>3×–5× inductive motor surge tripping undersized power stations</td></tr>
                 <tr><th scope="row"><a href="/wiresize/">WireSize</a></th><td>NEC 2023 (NFPA 70) Table 310.16, 210.19, 250.122 &amp; Ch. 9 Annex C</td><td>3% voltage drop, 125% continuous load &amp; 40% conduit fill</td></tr>
-                <tr><th scope="row"><a href="/tankless/">TanklessGPM</a></th><td>DOE UEF ratings, USGS 50-state January groundwater thermal data</td><td>Winter ΔT flow collapse &amp; 120A–160A electric panel overload</td></tr>
+                <tr><th scope="row"><a href="/tankless/">TanklessGPM</a></th><td>DOE UEF ratings, USGS 50-state January groundwater thermal data &amp; NEC 2023</td><td>Winter ΔT flow collapse &amp; 120A–160A electric panel overload</td></tr>
                 <tr><th scope="row"><a href="/solar/">SolarArray</a></th><td>NEC 690.7 cold-weather Voc correction &amp; NEC 690.9 string fusing</td><td>Freezing morning Voc spikes frying 100V–150V MPPT controllers</td></tr>
                 <tr><th scope="row"><a href="/slabyard/">SlabYard</a></th><td>ACI 318 concrete yield tables &amp; regional ready-mix short-load pricing</td><td>80 lb bag labor vs. ready-mix truck break-even &amp; rebar grids</td></tr>
                 <tr><th scope="row"><a href="/minisplit/">MiniSplitBTU</a></th><td>ACCA Manual J load factors &amp; ASHRAE climate-zone multipliers</td><td>Oversized short-cycling &amp; uninsulated garage ceiling-height loads</td></tr>
@@ -2563,11 +2627,12 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
             </table>
           </div>
 
-          <h2>3. Original Open-Data Research Studies (CC BY 4.0)</h2>
-          <p>In addition to interactive calculators, ${SITE_NAME} publishes reproducible quantitative audits in our <a href="/studies/">Research Studies Hub →</a>—including our 60-vehicle <a href="/studies/half-ton-payload-gap/">2026 Payload Gap Study</a>, <a href="/studies/50-state-tankless-winter-trap/">50-State Tankless Winter Trap Report</a>, and <a href="/studies/power-station-surge-survival/">80-Unit Power Station Surge Audit</a>—licensed openly under CC BY 4.0 for journalists, educators, and trade writers.</p>
+          <h2>4. Original Open-Data Research Studies (CC BY 4.0)</h2>
+          <p>In addition to interactive calculators, ${SITE_NAME} publishes reproducible quantitative audits in our <a href="/studies/">Research Studies Hub →</a>—including our ${fleet2026Count}-vehicle <a href="/studies/half-ton-payload-gap/">2026 Payload Gap Study</a>, <a href="/studies/50-state-tankless-winter-trap/">50-State Tankless Winter Trap Report (2027 Edition)</a>, and <a href="/studies/power-station-surge-survival/">80-Unit Power Station Surge Audit</a>—each complete with 1600×920 downloadable PNG charts and raw CSV datasets licensed openly under CC BY 4.0 for journalists, educators, and trade writers.</p>
 
-          <h2>4. Verification, Corrections &amp; Safety Scope</h2>
-          <p>${SITE_NAME} is an independent engineering reference, not a licensed PE stamping service or local building inspector (AHJ). Physical vehicle options, local NEC/IRC amendments, and site conditions vary—always confirm your physical yellow door-jamb sticker, manufacturer installation manual, and local permitting authority before towing, wiring, or building. Spot a trim update or formula correction? Submit it via our <a href="/contact/">Contact &amp; Data Desk →</a> or our public <a href="https://github.com/prabhnoor12/towspec-matrix" rel="noopener" target="_blank">GitHub repository</a>.</p>
+          <h2>5. Corrections, Direct Contact &amp; Safety Scope</h2>
+          <p>${SITE_NAME} is an independent engineering reference, not a licensed PE stamping service or local building inspector (AHJ). Physical vehicle options, local NEC/IRC amendments, and site conditions vary—always confirm your physical yellow door-jamb sticker, manufacturer installation manual, and local permitting authority before towing, wiring, or building.</p>
+          <p>Spot a trim update, formula question, or press request? Reach founder <strong>Prabhnoor Singh</strong> directly at <a href="mailto:prabhnoorsingh@townmatrix.com"><strong>prabhnoorsingh@townmatrix.com</strong></a>, open an issue on <a href="https://github.com/prabhnoor12" rel="noopener" target="_blank">github.com/prabhnoor12</a>, or visit our <a href="/contact/">Contact &amp; Press Desk →</a>.</p>
         </article>
       `
     }),
@@ -2652,7 +2717,9 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
       totalPagesCount,
       verifyBadge: false,
       headerBadge: 'PRESS &amp; DATA DESK',
+      headerMode: 'research',
       activeSuiteTab: '',
+      customSidebarHtml: aboutSidebarHtml,
       footerTitle: `${SITE_NAME} — Editorial, Press &amp; Engineering Data Desk`,
       footerDesc: 'Direct press contact for TownMatrix open-data research studies, custom dataset exports, embeddable widgets, and specification updates.',
       mainContent: `
@@ -2660,11 +2727,13 @@ function buildCompliancePages(sitemapUrls, totalPagesCount) {
           <span class="brand-badge">EDITORIAL, PRESS &amp; DATA DESK</span>
           <h1>Contact ${SITE_NAME}</h1>
           <p class="subtitle">Journalist seeking custom CSV cuts or commentary on our research studies, webmaster requesting a custom widget embed, or submitting an OEM specification update?</p>
-          <h2>1. Press, Journalists &amp; Research Study Inquiries</h2>
-          <p>For media commentary, custom regional/brand dataset cuts from our <a href="/studies/">CC BY 4.0 Research Studies</a>, or high-resolution press charts, email our editorial desk directly at: <a href="mailto:press@townmatrix.com"><strong>press@townmatrix.com</strong></a></p>
-          <h2>2. Specification &amp; Door-Jamb Data Submissions</h2>
+          <h2>1. Direct Founder &amp; Editorial Contact</h2>
+          <p>Reach founder &amp; lead developer <strong>Prabhnoor Singh</strong> directly at <a href="mailto:prabhnoorsingh@townmatrix.com"><strong>prabhnoorsingh@townmatrix.com</strong></a> or on GitHub at <a href="https://github.com/prabhnoor12" rel="noopener" target="_blank"><strong>github.com/prabhnoor12</strong></a>.</p>
+          <h2>2. Press, Journalists &amp; Research Study Inquiries</h2>
+          <p>For media commentary, custom regional/brand dataset cuts from our <a href="/studies/">CC BY 4.0 Research Studies</a>, or high-resolution press charts, email <a href="mailto:prabhnoorsingh@townmatrix.com"><strong>prabhnoorsingh@townmatrix.com</strong></a> or our editorial desk at <a href="mailto:press@townmatrix.com"><strong>press@townmatrix.com</strong></a>.</p>
+          <h2>3. Specification &amp; Door-Jamb Data Submissions</h2>
           <p>To submit a verified VIN door-jamb payload photo or request an additional vehicle/equipment specification for our next build release, email: <a href="mailto:data@townmatrix.com"><strong>data@townmatrix.com</strong></a></p>
-          <h2>3. Partnerships, Embeds &amp; General Inquiries</h2>
+          <h2>4. Partnerships, Embeds &amp; General Inquiries</h2>
           <p>For dealership/contractor calculator embeds (<a href="/embed/">see all 7 free widgets →</a>) or direct sponsorship inquiries on ${SITE_URL}, contact: <a href="mailto:contact@townmatrix.com"><strong>contact@townmatrix.com</strong></a></p>
         </article>
       `
